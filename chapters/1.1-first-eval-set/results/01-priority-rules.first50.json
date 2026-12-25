@@ -1,0 +1,24 @@
+{
+  "brief": "Handbook 1.1: Your first eval set in an afternoon",
+  "submission": "/home/claude/handbook/chapters/1.1-first-eval-set/solutions/01-priority-rules",
+  "backend": "inprocess",
+  "quality": 58.79,
+  "category_macro_f1": 48.65,
+  "priority_score": 74.0,
+  "items": 50,
+  "cost_usd": 0.0,
+  "cost_per_1k_usd": 0.0,
+  "p50_latency_s": 0.0,
+  "p95_latency_s": 0.0,
+  "quality_floor": null,
+  "above_floor": true,
+  "failed_items": 0,
+  "over_budget": false,
+  "model_calls": 0,
+  "tokens": {
+    "prompt": 0,
+    "completion": 0
+  },
+  "errors": {},
+  "scored": true
+}

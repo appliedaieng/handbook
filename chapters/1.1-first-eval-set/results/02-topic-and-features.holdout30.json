@@ -1,0 +1,24 @@
+{
+  "brief": "Handbook 1.1: Your first eval set in an afternoon",
+  "submission": "/home/claude/handbook/chapters/1.1-first-eval-set/solutions/02-topic-and-features",
+  "backend": "inprocess",
+  "quality": 73.62,
+  "category_macro_f1": 67.14,
+  "priority_score": 83.33,
+  "items": 30,
+  "cost_usd": 0.0,
+  "cost_per_1k_usd": 0.0,
+  "p50_latency_s": 0.0,
+  "p95_latency_s": 0.0,
+  "quality_floor": null,
+  "above_floor": true,
+  "failed_items": 0,
+  "over_budget": false,
+  "model_calls": 0,
+  "tokens": {
+    "prompt": 0,
+    "completion": 0
+  },
+  "errors": {},
+  "scored": true
+}

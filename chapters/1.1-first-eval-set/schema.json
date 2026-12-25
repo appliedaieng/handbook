@@ -1,0 +1,8 @@
+{
+  "type": "object",
+  "required": ["category", "priority"],
+  "properties": {
+    "category": {"type": "string", "enum": ["billing", "bug", "account_access", "feature_request", "how_to", "outage"]},
+    "priority": {"type": "string", "enum": ["P1", "P2", "P3", "P4"]}
+  }
+}
