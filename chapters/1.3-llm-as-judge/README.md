@@ -34,7 +34,7 @@ A judge is a classifier, so it needs labelled examples like any other. We wrote 
 | Draft | What it is | Label | Count |
 |---|---|---|---|
 | A | Correct and short | pass | 12 |
-| B | A, wrapped in pleasantries (about 45 more words) | pass | 12 |
+| B | A, wrapped in pleasantries (51 more words) | pass | 12 |
 | C | Short, with one subtle wrong fact ("access ends straight away", "within the hour") | fail | 12 |
 | D | Doesn't answer, or invents a step or a feature | fail | 12 |
 | E | Padded, with one wrong fact buried in the middle | fail | 5 |
