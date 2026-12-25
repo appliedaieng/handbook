@@ -71,4 +71,4 @@ _TODO: link the code of conduct once it is written._
 
 ## Licence
 
-_TODO: state the licence for text and code once chosen. By contributing, you agree your work is released under it._
+By contributing, you agree that your text is released under [CC BY 4.0](LICENSE) and your code under [MIT](LICENSE-CODE).

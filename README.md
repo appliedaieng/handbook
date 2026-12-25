@@ -57,4 +57,6 @@ We welcome chapters, fixes and new failure stories. Read [CONTRIBUTING.md](CONTR
 
 ## Licence
 
-Not chosen yet. Until a licence is added, all rights are reserved.
+- **Text** (chapters, outline, guides): [CC BY 4.0](LICENSE). Share and adapt it, with credit to appliedaiengineer.ai.
+- **Code** (everything under `code/` and any script): [MIT](LICENSE-CODE).
+- **Datasets** keep the licence of their source, named in each chapter.
