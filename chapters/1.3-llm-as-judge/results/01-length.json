@@ -1,0 +1,27 @@
+{
+  "brief": "Handbook 1.3: LLM-as-judge without fooling yourself",
+  "submission": "/home/claude/handbook/chapters/1.3-llm-as-judge/solutions/01-length",
+  "backend": "inprocess",
+  "quality": 67.92,
+  "catch_rate": 82.76,
+  "false_pass": 17.24,
+  "fail_precision": 66.67,
+  "kappa": 0.336,
+  "items": 53,
+  "cost_usd": 0.0,
+  "cost_per_1k_usd": 0.0,
+  "p50_latency_s": 0.0,
+  "p95_latency_s": 0.0,
+  "quality_floor": null,
+  "above_floor": true,
+  "failed_items": 0,
+  "over_budget": false,
+  "model_calls": 0,
+  "models": [],
+  "tokens": {
+    "prompt": 0,
+    "completion": 0
+  },
+  "errors": {},
+  "scored": true
+}

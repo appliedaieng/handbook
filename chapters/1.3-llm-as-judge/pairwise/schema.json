@@ -1,0 +1,5 @@
+{
+  "type": "object",
+  "required": ["better"],
+  "properties": {"better": {"type": "string", "enum": ["1", "2", "tie"]}}
+}
