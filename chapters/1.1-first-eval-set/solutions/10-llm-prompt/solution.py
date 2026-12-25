@@ -1,8 +1,10 @@
 """Step 10: one prompt with the labelling rules, one model call (needs your API key)."""
 import json
+import os
 from pathlib import Path
 
-MODEL = "set-me"  # any model the gateway lists: `python -m aae models`
+# Any model the gateway lists (`python -m aae models`). Set it here or export AAE_MODEL.
+MODEL = os.environ.get("AAE_MODEL", "set-me")
 RULES = (Path(__file__).resolve().parents[2] / "LABELS.md").read_text()
 
 PROMPT = """You triage support tickets for Larkspur, a project-management app.

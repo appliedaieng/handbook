@@ -1,0 +1,25 @@
+[project]
+name = "aae-harness"
+version = "0.1.0"
+description = "Scoring harness and sandbox runner for appliedaiengineer.ai briefs"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = []
+
+[project.optional-dependencies]
+modal = ["modal"]
+test = ["pytest"]
+vault = ["cryptography"]
+
+[project.scripts]
+aae = "aae.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["aae"]
+
+[tool.setuptools.package-data]
+aae = ["prices.json", "gateway_profiles.json"]

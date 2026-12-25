@@ -16,10 +16,9 @@ This is the same feature as **Brief #0: Support ticket triage**, with the same r
 
 ## 2. Run it
 
-From a clone of the [briefs repo](https://github.com/appliedaieng/briefs) (for the harness) and this repo:
+From a clone of this repo (the harness is in `harness/`, standard library only):
 
 ```bash
-export PYTHONPATH=/path/to/briefs/harness
 cd chapters/1.1-first-eval-set
 ./run_all.sh
 ```
@@ -105,7 +104,7 @@ This is the most important table in the chapter. On the first 50, step 2 looks n
 
 ### 5.3 One prompt with the rules (to measure before publishing)
 
-Step 10 sends the ticket and the full runbook to a model and asks for JSON (`solutions/10-llm-prompt`, the same as the Brief #0 starter). Set `MODEL` in its `solution.py`, export your key, and `run_all.sh` adds its rows.
+Step 10 sends the ticket and the full runbook to a model and asks for JSON (`solutions/10-llm-prompt`, the same as the Brief #0 starter). Export your key and a model (the settings are at the top of `run_model.sh`), then run `./run_model.sh`. A free Gemini key is enough.
 
 | Step 10 (model: *to fill*) | Quality | Cost per 1,000 tickets | p95 |
 |---|---|---|---|

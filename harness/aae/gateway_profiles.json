@@ -1,0 +1,34 @@
+{
+  "_note": "Per-run caps for the metering gateway. A brief's config can lower these, never raise them. Budget is $0 a month out of pocket, so 'pool' stays switched off until credits or a sponsor fund it.",
+  "providers": {
+    "openai":    {"base_url": "https://api.openai.com/v1"},
+    "anthropic": {"base_url": "https://api.anthropic.com/v1"},
+    "google":    {"base_url": "https://generativelanguage.googleapis.com/v1beta/openai"},
+    "mock":      {"base_url": "http://127.0.0.1:9000/v1"}
+  },
+  "profiles": {
+    "byok": {
+      "_who": "Members on their own API key. The default.",
+      "budget_usd": 2.00,
+      "max_calls": 3000,
+      "max_output_tokens": 4096,
+      "models": "all"
+    },
+    "pool": {
+      "_who": "Starter league members without a key, paid from donated credits. One scored run a day per member.",
+      "enabled": false,
+      "budget_usd": 0.25,
+      "max_calls": 1500,
+      "max_output_tokens": 1024,
+      "models": ["gemini-2.5-flash-lite", "gpt-6-luna", "claude-haiku-5-5", "mock-small"],
+      "pool_monthly_cap_usd": 0
+    },
+    "rerun": {
+      "_who": "Editors' Verified reruns of top builds, on the builder's own key, same caps as byok.",
+      "budget_usd": 2.00,
+      "max_calls": 3000,
+      "max_output_tokens": 4096,
+      "models": "all"
+    }
+  }
+}

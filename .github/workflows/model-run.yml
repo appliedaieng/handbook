@@ -1,0 +1,68 @@
+# Manual. Runs a chapter's model step (chapters/<chapter>/run_model.sh) with the
+# GEMINI_API_KEY repository secret, on Google's free tier, and pushes the
+# results to the model-runs/<chapter> branch for an editor to check and merge.
+# Costs nothing: free GitHub Actions minutes and Gemini's free tier. Chapter data
+# is synthetic or hand-written, so nothing private goes to the provider.
+name: Model run for a chapter
+
+on:
+  workflow_dispatch:
+    inputs:
+      chapter:
+        description: Folder under chapters/
+        required: true
+        default: 1.1-first-eval-set
+      model:
+        description: Model name from harness/aae/prices.json
+        required: true
+        default: gemini-2.5-flash-lite
+
+permissions:
+  contents: write
+
+concurrency:
+  group: model-run
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check the inputs
+        env:
+          CHAPTER: ${{ inputs.chapter }}
+          MODEL: ${{ inputs.model }}
+        run: |
+          [[ "$CHAPTER" =~ ^[0-9]+\.[0-9]+-[a-z0-9-]+$ ]] || { echo "bad chapter name"; exit 1; }
+          [[ "$MODEL" =~ ^[a-z0-9.-]+$ ]] || { echo "bad model name"; exit 1; }
+          test -x "chapters/$CHAPTER/run_model.sh" || { echo "no run_model.sh in that chapter"; exit 1; }
+
+      - name: Run the model step
+        env:
+          CHAPTER: ${{ inputs.chapter }}
+          AAE_MODEL: ${{ inputs.model }}
+          AAE_UPSTREAM_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          AAE_UPSTREAM_BASE_URL: https://generativelanguage.googleapis.com/v1beta/openai
+          AAE_MIN_INTERVAL_S: "4.5"
+        run: |
+          if [ -z "$AAE_UPSTREAM_API_KEY" ]; then echo "The GEMINI_API_KEY secret isn't set yet."; exit 1; fi
+          "chapters/$CHAPTER/run_model.sh"
+
+      - name: Push the results to a branch
+        env:
+          CHAPTER: ${{ inputs.chapter }}
+          MODEL: ${{ inputs.model }}
+        run: |
+          git config user.name "appliedaiengineer.ai runs"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "model-runs/$CHAPTER"
+          git add "chapters/$CHAPTER"
+          git commit -qm "Model run: $CHAPTER with $MODEL" || { echo "no changes"; exit 0; }
+          git push -q -f origin "model-runs/$CHAPTER"
