@@ -1,0 +1,7 @@
+{
+  "name": "Handbook 2.1: Structured extraction that holds up",
+  "quality_floor": null,
+  "budget_usd": 1.0,
+  "item_timeout_s": 120,
+  "total_timeout_s": 3600
+}

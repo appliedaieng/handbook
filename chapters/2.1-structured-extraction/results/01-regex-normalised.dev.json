@@ -1,0 +1,32 @@
+{
+  "brief": "Handbook 2.1: Structured extraction that holds up",
+  "submission": "/home/claude/handbook/chapters/2.1-structured-extraction/solutions/01-regex-normalised",
+  "backend": "inprocess",
+  "quality": 53.78,
+  "vendor_name_acc": 73.0,
+  "invoice_number_acc": 47.5,
+  "invoice_date_acc": 62.0,
+  "due_date_acc": 64.0,
+  "currency_acc": 100.0,
+  "subtotal_acc": 30.5,
+  "tax_acc": 0.0,
+  "total_acc": 48.0,
+  "buyer_name_acc": 59.0,
+  "items": 200,
+  "cost_usd": 0.0,
+  "cost_per_1k_usd": 0.0,
+  "p50_latency_s": 0.0,
+  "p95_latency_s": 0.0,
+  "quality_floor": null,
+  "above_floor": true,
+  "failed_items": 0,
+  "over_budget": false,
+  "model_calls": 0,
+  "models": [],
+  "tokens": {
+    "prompt": 0,
+    "completion": 0
+  },
+  "errors": {},
+  "scored": true
+}
