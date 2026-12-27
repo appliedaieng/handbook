@@ -1,0 +1,27 @@
+{
+  "brief": "Handbook 1.1: Your first eval set in an afternoon",
+  "submission": "/home/runner/work/handbook/handbook/chapters/1.1-first-eval-set/solutions/10-llm-prompt",
+  "backend": "inprocess",
+  "quality": 94.36,
+  "category_macro_f1": 95.93,
+  "priority_score": 92.0,
+  "items": 50,
+  "cost_usd": 0.011055,
+  "cost_per_1k_usd": 0.2211,
+  "p50_latency_s": 0.666,
+  "p95_latency_s": 3.111,
+  "quality_floor": null,
+  "above_floor": true,
+  "failed_items": 0,
+  "over_budget": false,
+  "model_calls": 51,
+  "models": [
+    "gemini-3.5-flash-lite"
+  ],
+  "tokens": {
+    "prompt": 29026,
+    "completion": 939
+  },
+  "errors": {},
+  "scored": true
+}
