@@ -1,0 +1,26 @@
+{
+  "brief": "Handbook 1.3: pairwise judge",
+  "submission": "/home/runner/work/handbook/handbook/chapters/1.3-llm-as-judge/pairwise/solutions/20-pairwise",
+  "backend": "inprocess",
+  "quality": 100.0,
+  "picked_first": 50.0,
+  "items": 48,
+  "cost_usd": 0.00783,
+  "cost_per_1k_usd": 0.1631,
+  "p50_latency_s": 1.01,
+  "p95_latency_s": 4.434,
+  "quality_floor": null,
+  "above_floor": true,
+  "failed_items": 0,
+  "over_budget": false,
+  "model_calls": 49,
+  "models": [
+    "gemini-3.5-flash-lite"
+  ],
+  "tokens": {
+    "prompt": 21784,
+    "completion": 518
+  },
+  "errors": {},
+  "scored": true
+}
