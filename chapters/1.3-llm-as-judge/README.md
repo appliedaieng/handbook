@@ -74,7 +74,7 @@ Step 10 gives the model the rules, the article, the question and the draft, and 
 |---|---|---|---|---|---|---|---|
 | 53 drafts | **100%** | 100% | 1.00 | 0 points | 0 of 5 | $0.14 | 3.4 s |
 
-Every verdict matches the human label. No length bias: padded correct drafts pass as often as short ones, and all five padded drafts with a buried error fail.
+Every verdict matches the human label (a rerun can differ slightly, because a model doesn't answer exactly the same way every time). No length bias: padded correct drafts pass as often as short ones, and all five padded drafts with a buried error fail.
 
 The lesson isn't "the judge is perfect". **Our set is too easy to tell judges apart.** We wrote each bad draft with one clear flaw, and a current small model catches every one. A judge that scores 100% on your eval set tells you the set has stopped being useful, not that the judge is done. The fix is harder items: flaws that only show if you read the article closely, two plausible readings of a rule, drafts real people disagree on (see part 7).
 

@@ -26,9 +26,19 @@ def md(text):
     return {"cell_type": "markdown", "metadata": {}, "source": text.strip("\n").splitlines(True)}
 
 
-def code(text):
-    return {"cell_type": "code", "metadata": {}, "execution_count": None, "outputs": [],
-            "source": text.strip("\n").splitlines(True)}
+def code(text, fold=None):
+    """A code cell. fold="Title" folds it in Colab (a form cell): readers see the title, not the plumbing."""
+    src = text.strip("\n")
+    meta = {}
+    if fold:
+        src, meta = f"#@title {fold}\n" + src, {"cellView": "form"}
+    return {"cell_type": "code", "metadata": meta, "execution_count": None, "outputs": [],
+            "source": src.splitlines(True)}
+
+
+def seen(text):
+    """The plain-language note after an output: what the numbers mean, and the one-line lesson."""
+    return md("> **What you're seeing.** " + " ".join(text.split()))
 
 
 SETUP = '''
@@ -94,23 +104,32 @@ Text CC BY 4.0, code MIT. Cite: appliedaiengineer.ai editors (2026). "{title}." 
 '''
 
 
-def header(no, title, chapter, slug, minutes, body):
+def header(no, title, chapter, slug, minutes, story, body):
+    story = "\n".join(f"- {s}" for s in story)
     return md(f'''
 # {no} {title}
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)]({colab_url(chapter)})
 
-The runnable companion to [chapter {no} of the appliedaiengineer.ai Handbook]({SITE}/{slug}/). {body}
+**The story**
 
-About {minutes} minutes. Run the cells from top to bottom (Shift+Enter). Nothing to install, and every number is checked against the one the chapter reports.
+{story}
+
+The runnable companion to [chapter {no} of the appliedaiengineer.ai Handbook]({SITE}/{slug}/).{(" " + body) if body else ""}
+
+About {minutes} minutes. Run the cells from top to bottom (Shift+Enter, or Runtime > Run all). Setup code is folded away; click a cell's title to see it. After each result, a note says what it means.
 ''')
 
 
 def ch01():
     ch, no, title, slug = "0.1-the-job", "0.1", "What an applied AI engineer actually does", "start-here/the-job"
     cells = [
-        header(no, title, ch, slug, 5, "Two parts of the loop you can run in a minute: what the eval set does to your score, and what a model call costs before you build it. No key needed."),
-        code(SETUP.format(chapter=ch, repo=REPO)),
+        header(no, title, ch, slug, 5, [
+            "Larkspur, a made-up project-management app, labels each support ticket with a category and a priority.",
+            "An applied AI engineer has to show that a feature like this works, what it costs and how fast it is.",
+            "Here you run two parts of that job: see how the test set changes the score, and price a model call before building anything.",
+        ], ""),
+        code(SETUP.format(chapter=ch, repo=REPO), fold="Setup: get the code and data (about 10 seconds)"),
         md('''
 ## 1. The eval set decides what you believe
 
@@ -123,6 +142,10 @@ for data, chapter_says in [("test", 74.0), ("first50", 54.0), ("holdout30", 48.0
     print(f"{data:<10} quality {r['quality']:5.1f}   (chapter: {chapter_says})")
 os.chdir("../0.1-the-job")
 '''),
+        seen("""The same keyword rules, scored from 0 to 100 on three sets of test tickets. On generated tickets, made from the
+             same templates the rules were written for, they score 74. On tickets written the way real customers write, they
+             score 54 and 48. The lesson: a test set built like your system flatters it, so test on examples written the way
+             real users write."""),
         md('''
 ## 2. Price a model call before you build it
 
@@ -133,6 +156,10 @@ for name, price_in, price_out in [("small model", 0.10, 0.50), ("mid-size model"
     print(f"## {name}")
     sh(sys.executable, "tools/estimate_cost.py", "../1.1-first-eval-set/data/test.jsonl", price_in, price_out)
 '''),
+        seen("""The estimated cost of sending each ticket and the written rules to a model, per 1,000 tickets, at three
+             prices. About 532 tokens (pieces of words) go in and 20 come out per ticket. The lesson: the small model costs
+             about 6 cents per 1,000 tickets and the mid-size one $1.26, so a bigger model has to earn its price with better
+             answers."""),
         md('''
 ## Your turn
 
@@ -148,8 +175,12 @@ Next: [1.1 Your first eval set in an afternoon](https://colab.research.google.co
 def ch11():
     ch, no, title, slug = "1.1-first-eval-set", "1.1", "Your first eval set in an afternoon", "evals/first-eval-set"
     cells = [
-        header(no, title, ch, slug, 15, "You'll score Larkspur's ticket triage on three eval sets, read its failures, fix it in two steps, see how much a score moves by chance, and try one prompt on a model (free key, optional)."),
-        code(SETUP.format(chapter=ch, repo=REPO)),
+        header(no, title, ch, slug, 15, [
+            "Larkspur's support team labels every ticket with a category (bug, billing, outage and so on) and a priority, from P1 (urgent) to P4 (low). Keyword rules do it today, and a dashboard says they're \"about 75% right\".",
+            "An eval set is a list of examples with the correct answers, used to score a system. A score is only as good as the eval set behind it.",
+            "You'll score the rules on three eval sets, find out why the scores disagree, and improve the rules until you have a number you'd trust.",
+        ], ""),
+        code(SETUP.format(chapter=ch, repo=REPO), fold="Setup: get the code and data (about 10 seconds)"),
         md('''
 ## 1. Three eval sets
 
@@ -163,6 +194,9 @@ for name in ["test", "first50", "holdout30"]:
     r = rows(name)
     print(f"{name}: {len(r)} tickets. e.g. {r[3]['input']['body'][:110]!r} -> {r[3]['expected']}")
 '''),
+        seen("""One example ticket from each set, with its correct labels. Generated tickets read like a template;
+             hand-written ones read like real people. Same labels, very different writing, and that difference is what this
+             notebook is about."""),
         md('''
 ## 2. Step 0: the keyword rules in production
 
@@ -181,6 +215,10 @@ def table(step):
 
 table("00-keyword")
 '''),
+        seen("""One row per eval set. Quality is the overall score out of 100. Category F1 is how well the rules pick the
+             category, and priority is how well they pick the priority, each out of 100. The number in brackets is what the
+             chapter reports; yours should match. The lesson: the same rules score 74 on generated tickets and 48 on the
+             holdout. The dashboard was measuring the wrong tickets."""),
         md('''
 ## 3. Read the failures
 
@@ -189,6 +227,10 @@ Error analysis in one command: every ticket step 0 got wrong on the first 50, gr
         code('''
 sh(sys.executable, "tools/failures.py", "data/first50.jsonl", "my_results/00-keyword.first50.preds.jsonl")
 '''),
+        seen("""Every ticket the rules got wrong, grouped by the trap it was written to test. Read each entry as: ticket id,
+             customer plan, subject and the start of the message, then what the rules answered (\"got\") and the right answer
+             (\"expected\"). The lesson: the biggest groups are tickets with none of the rules' keywords and urgent tickets
+             marked P3. The largest group is what you fix first."""),
         md('''
 ## 4. Two fixes, one at a time
 
@@ -198,6 +240,9 @@ Step 1 makes priority follow the runbook. Step 2 fixes the category with what th
 table("01-priority-rules")
 table("02-topic-and-features")
 '''),
+        seen("""The score after each fix. On the 50 tickets we read while writing the fixes, step 2 reaches 92.4; on the 30
+             we never read, it reaches 73.6. The lesson: fixes written while looking at examples learn those examples. Only a
+             set you haven't read tells you how good the system really is."""),
         md('''
 ## 5. How much of that is chance?
 
@@ -206,12 +251,15 @@ On 30 tickets a score can move a lot by luck. The chapter's 95% interval for ste
         code('''
 sh(sys.executable, "tools/bootstrap.py", "data/holdout30.jsonl", "my_results/02-topic-and-features.holdout30.preds.jsonl")
 '''),
+        seen("""The range the score would likely land in if you had picked 30 other tickets of the same kind (a 95%
+             interval). The 73.6 could really be anywhere from about 62 to 85. The lesson: on 30 examples, two systems a few
+             points apart may not be different at all."""),
         md('''
 ## 6. One prompt with the rules (optional, free key)
 
 Step 10 sends the ticket and the full runbook to Gemini 3.5 Flash-Lite and asks for JSON. We run it on the 30-ticket holdout only: 30 calls, about 3 minutes on the free tier. The chapter reports **89.4**, against 73.6 for the best rules. Your number may differ by a point or two, because models change.
 '''),
-        code(KEY.replace("MOCK_REPLY", "'{\"category\": \"bug\", \"priority\": \"P3\"}'")),
+        code(KEY.replace("MOCK_REPLY", "'{\"category\": \"bug\", \"priority\": \"P3\"}'"), fold="Your free Gemini key (optional, never saved)"),
         code('''
 if MODEL_ENV:
     r = run("10-llm-prompt", "data/holdout30.jsonl", env=MODEL_ENV, extra=MODEL_EXTRA)
@@ -222,6 +270,11 @@ else:
     print("The chapter's run: quality", json.load(open("results/10-llm-prompt.holdout30.json"))["quality"])
 sh(sys.executable, "tools/failures.py", "data/holdout30.jsonl", preds)
 '''),
+        seen("""The model's score on the holdout, its cost per 1,000 tickets at list price, and p95: 95% of answers came back
+             within that many seconds. Then the tickets it got wrong. The lesson: one prompt with the written rules beats the
+             best hand-made rules (around 90 against 73.6), and most of its mistakes mark a minor problem P2 instead of P3.
+             Your score may differ from the chapter's 89.4 by a point or two, because a model doesn't answer exactly the same
+             way every time; one rerun of this notebook scored 90.7."""),
         md('''
 Reading those failures spends the holdout: from here on it can't give you an honest number, so the next change needs fresh tickets.
 
@@ -243,6 +296,8 @@ r = run("02-topic-and-features", "data/mine.jsonl")
 print("Step 2 on your tickets: quality", r["quality"])
 sh(sys.executable, "tools/failures.py", "data/mine.jsonl", "my_results/02-topic-and-features.mine.preds.jsonl")
 '''),
+        seen("""Step 2's score on your own tickets and the ones it got wrong. If it misses many, you've found voices the rules
+             weren't written for: exactly what a fresh eval set is meant to catch."""),
         md('''
 This prepares you for **Brief #0: Support ticket triage**. Its hidden set is generated, so remember section 2.
 
@@ -256,8 +311,12 @@ Next: [1.3 LLM-as-judge without fooling yourself](https://colab.research.google.
 def ch13():
     ch, no, title, slug = "1.3-llm-as-judge", "1.3", "LLM-as-judge without fooling yourself", "evals/llm-as-judge"
     cells = [
-        header(no, title, ch, slug, 15, "You'll check three judges that use no model against 53 hand-labelled support drafts, see why agreement alone lies, measure length bias, and run a model judge (free key, optional)."),
-        code(SETUP.format(chapter=ch, repo=REPO)),
+        header(no, title, ch, slug, 15, [
+            "Larkspur's support agents write replies with help from a model, and a few wrong answers have reached customers.",
+            "A judge is a program, often a model, that reads each draft reply and says pass or fail. Before you trust one, you check it against drafts a person has already labelled.",
+            "You'll test four judges and learn which numbers tell you whether a judge can be trusted.",
+        ], ""),
+        code(SETUP.format(chapter=ch, repo=REPO), fold="Setup: get the code and data (about 10 seconds)"),
         md('''
 ## 1. Drafts with known flaws
 
@@ -271,6 +330,9 @@ for d in drafts:
     if d["meta"]["topic"] == q:
         print(f"{d['meta']['kind']} ({d['expected']['verdict']}, {d['meta']['words']} words): {d['input']['reply'][:140]}")
 '''),
+        seen("""One customer question and its five draft replies, each with the human label (pass or fail) and its length. A
+             and B say the same correct thing, B with polite padding. C and E contain one wrong fact, and D doesn't answer.
+             A good judge passes A and B and fails the rest."""),
         md('''
 ## 2. Three judges with no model
 
@@ -284,18 +346,25 @@ def show(name, r):
 for step in ["00-always-pass", "01-length", "02-word-overlap"]:
     show(step, run(step, "data/replies.jsonl"))
 '''),
+        seen("""Three simple judges. Agreement is how often a judge matches the human label. Catch is the share of bad drafts
+             it fails. Kappa is agreement after taking out what luck alone would give: 0 means no better than chance, 1 means
+             perfect. The lesson: a judge that only counts words agrees 68% of the time and catches 83% of bad drafts, so
+             agreement alone can make a useless judge look good."""),
         md('''
 A judge that reads nothing but the word count agrees two times in three. The bias tool shows why: it passes every padded draft and no short one, right or wrong.
 '''),
         code('''
 sh(sys.executable, "tools/bias.py", "data/replies.jsonl", "my_results/01-length.replies.preds.jsonl")
 '''),
+        seen("""How often the word-count judge passes each kind of draft. It passes every long draft and no short one, right
+             or wrong. The lesson: before you trust a judge's score, check that something simple like length can't explain
+             it."""),
         md('''
 ## 3. A model judge (optional, free key)
 
 Step 10 gives Gemini 3.5 Flash-Lite the rules, the article, the question and the draft, and asks for a pass or fail verdict: 53 calls, about 4 minutes on the free tier. The chapter reports **100%** agreement, no length bias and **$0.14** per 1,000 drafts, which mostly told us the drafts were too easy. Your number may differ slightly, because models change.
 '''),
-        code(KEY.replace("MOCK_REPLY", "'{\"verdict\": \"pass\"}'")),
+        code(KEY.replace("MOCK_REPLY", "'{\"verdict\": \"pass\"}'"), fold="Your free Gemini key (optional, never saved)"),
         code('''
 if MODEL_ENV:
     r = run("10-pass-fail", "data/replies.jsonl", env=MODEL_ENV, extra=MODEL_EXTRA)
@@ -307,6 +376,10 @@ else:
     show("10-pass-fail (chapter's run)", json.load(open("results/10-pass-fail.json")))
 sh(sys.executable, "tools/bias.py", "data/replies.jsonl", preds)
 '''),
+        seen("""The model judge's agreement, catch rate and kappa, its cost, then how often it passed each kind of draft. In
+             the chapter it matched every human label, with no length bias. The lesson: 100% here mostly means the test drafts
+             are too easy, not that the judge is perfect. Your run may differ slightly, because a model doesn't answer exactly
+             the same way every time."""),
         md('''
 Optional, about 7 more minutes: step 11 (claims first, verdict in code; the chapter reports **98.1%** at 2.5 times the cost) and step 20 (pairwise, every pair asked both ways; **0 of 24** position flips).
 '''),
@@ -320,6 +393,10 @@ if MODEL_ENV:
 else:
     print("Skipped: no key.")
 '''),
+        seen("""Step 11 lists each claim in the draft and lets code decide the verdict; step 20 compares two drafts, asked in
+             both orders. A position flip means the winner changed when the order swapped, so the order decided, not the
+             content. The lesson: the more elaborate judge did slightly worse in the chapter, and the pairwise judge never
+             flipped on this set."""),
         md('''
 ## Your turn
 

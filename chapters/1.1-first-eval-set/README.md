@@ -112,6 +112,8 @@ Step 10 sends the ticket and the full runbook (`LABELS.md`) to a model and asks 
 | First 50 | **94.4** | 95.9 | 92.0 | | |
 | Holdout 30 | **89.4** | 91.2 | 86.7 | | |
 
+Model scores move a little from run to run: the same step in this chapter's Colab notebook, rerun on the same day, scored 90.7 on the holdout.
+
 Set side by side with our best rules (step 2):
 
 | Set | Step 2, rules | Step 10, one prompt |
