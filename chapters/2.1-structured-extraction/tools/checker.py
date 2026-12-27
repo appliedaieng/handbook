@@ -22,15 +22,16 @@ spec.loader.exec_module(S)
 
 def stats(data_path, preds_path):
     rows = {r["id"]: r for r in map(json.loads, open(data_path))}
-    flagged = wrong = both = 0
+    flagged = wrong = both = docs = 0
     for p in map(json.loads, open(preds_path)):
+        docs += 1
         gold, out = rows[p["id"]]["expected"], p["output"]
         bad = not isinstance(out, dict) or any(not S.field_correct(f, out.get(f), gold[f]) for f in S.FIELDS)
         flag = bool(check(out))
         flagged += flag
         wrong += bad
         both += flag and bad
-    return {"docs": len(rows), "wrong_docs": wrong, "flagged": flagged,
+    return {"docs": docs, "wrong_docs": wrong, "flagged": flagged,
             "precision": round(100 * both / flagged, 1) if flagged else None,
             "recall": round(100 * both / wrong, 1) if wrong else None}
 
