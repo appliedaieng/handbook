@@ -1,0 +1,12 @@
+{"id": "d01", "input": {"question": "How do checklists work, and is there a limit?"}, "expected": {"sources": ["subtasks"], "facts": [["100"]], "answerable": true}, "meta": {"traps": []}}
+{"id": "d02", "input": {"question": "Can I rename a label everywhere at once?"}, "expected": {"sources": ["labels-colours"], "facts": [["board settings", "rename"]], "answerable": true}, "meta": {"traps": []}}
+{"id": "d03", "input": {"question": "Dark theme?"}, "expected": {"sources": ["dark-mode"], "facts": [["no", "not", "roadmap"]], "answerable": true}, "meta": {"traps": []}}
+{"id": "d04", "input": {"question": "How do I send an email that turns into a task?"}, "expected": {"sources": ["email-to-task"], "facts": [["email address", "email in"]], "answerable": true}, "meta": {"traps": []}}
+{"id": "d05", "input": {"question": "How much storage does a free workspace get?"}, "expected": {"sources": ["attachments"], "facts": [["2 gb", "2gb"]], "answerable": true}, "meta": {"traps": []}}
+{"id": "d06", "input": {"question": "Who can delete the whole workspace?"}, "expected": {"sources": ["roles", "cancel"], "facts": [["owner"]], "answerable": true}, "meta": {"traps": ["two_sources"]}}
+{"id": "d07", "input": {"question": "How do I make everyone in our company use 2FA?"}, "expected": {"sources": ["2fa-setup"], "facts": [["enterprise"]], "answerable": true}, "meta": {"traps": []}}
+{"id": "d08", "input": {"question": "Monthly plan, cancelled today. Refund?"}, "expected": {"sources": ["refunds"], "facts": [["no", "not refunded", "end of the month"]], "answerable": true}, "meta": {"traps": ["stale_version"]}}
+{"id": "d09", "input": {"question": "How many API calls per minute?"}, "expected": {"sources": ["api"], "facts": [["60"]], "answerable": true}, "meta": {"traps": []}}
+{"id": "d10", "input": {"question": "Can I import 10,000 rows?"}, "expected": {"sources": ["csv-import"], "facts": [["5,000", "5000"]], "answerable": true}, "meta": {"traps": []}}
+{"id": "d11", "input": {"question": "Does Larkspur integrate with Zoom?"}, "expected": {"sources": [], "facts": [], "answerable": false}, "meta": {"traps": ["unanswerable"]}}
+{"id": "d12", "input": {"question": "Our payment failed yesterday, when do you try again?"}, "expected": {"sources": ["failed-payment"], "facts": [["3", "three"]], "answerable": true}, "meta": {"traps": []}}

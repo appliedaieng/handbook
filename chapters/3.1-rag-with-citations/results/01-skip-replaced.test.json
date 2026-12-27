@@ -1,0 +1,31 @@
+{
+  "brief": "Handbook 3.1: RAG with citations, measured",
+  "submission": "/home/claude/handbook/chapters/3.1-rag-with-citations/solutions/01-skip-replaced",
+  "backend": "inprocess",
+  "quality": 67.5,
+  "recall_at_1": 72.97,
+  "recall_at_3": 78.38,
+  "recall_at_5": 89.19,
+  "facts": 75.68,
+  "citation_precision": 72.97,
+  "citation_recall": 72.97,
+  "abstain": 0.0,
+  "stale_cited": 0,
+  "items": 40,
+  "cost_usd": 0.0,
+  "cost_per_1k_usd": 0.0,
+  "p50_latency_s": 0.0,
+  "p95_latency_s": 0.0,
+  "quality_floor": null,
+  "above_floor": true,
+  "failed_items": 0,
+  "over_budget": false,
+  "model_calls": 0,
+  "models": [],
+  "tokens": {
+    "prompt": 0,
+    "completion": 0
+  },
+  "errors": {},
+  "scored": true
+}

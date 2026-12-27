@@ -1,0 +1,31 @@
+{
+  "brief": "Handbook 3.1: RAG with citations, measured",
+  "submission": "/home/claude/handbook/chapters/3.1-rag-with-citations/solutions/00-paste-top-article",
+  "backend": "inprocess",
+  "quality": 58.33,
+  "recall_at_1": 63.64,
+  "recall_at_3": 100.0,
+  "recall_at_5": 100.0,
+  "facts": 63.64,
+  "citation_precision": 63.64,
+  "citation_recall": 63.64,
+  "abstain": 0.0,
+  "stale_cited": 0,
+  "items": 12,
+  "cost_usd": 0.0,
+  "cost_per_1k_usd": 0.0,
+  "p50_latency_s": 0.0,
+  "p95_latency_s": 0.0,
+  "quality_floor": null,
+  "above_floor": true,
+  "failed_items": 0,
+  "over_budget": false,
+  "model_calls": 0,
+  "models": [],
+  "tokens": {
+    "prompt": 0,
+    "completion": 0
+  },
+  "errors": {},
+  "scored": true
+}

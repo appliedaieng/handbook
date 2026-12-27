@@ -1,0 +1,21 @@
+# One-off: chapter 3.1's model steps (about 160 calls) on 30 Dec 2026, after the
+# free daily quota resets. Delete this file once 3.1 is measured.
+name: Chapter 3.1 model steps
+
+on:
+  schedule:
+    - cron: "40 8 30 12 *"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow run model-run.yml -R "${{ github.repository }}" --ref main \
+            -f chapter=3.1-rag-with-citations -f model=gemini-3.5-flash-lite

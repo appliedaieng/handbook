@@ -1,0 +1,7 @@
+{
+  "name": "Handbook 3.1: RAG with citations, measured",
+  "quality_floor": null,
+  "budget_usd": 1.0,
+  "item_timeout_s": 120,
+  "total_timeout_s": 3600
+}
