@@ -1,0 +1,23 @@
+{
+  "_note": "Draft page details. Becomes site.json once 5.2 and 5.3 are measured; replace every {placeholder}.",
+  "slug": "rag/rag-with-citations",
+  "chapter": "3.1",
+  "part": "RAG",
+  "order": 1,
+  "title": "RAG with citations, measured",
+  "description": "Answer customers from a help centre with linked sources, and score search, answer and citations separately. A plain search box scored 65.",
+  "lead": "Answer customer questions from a help centre, cite the articles used, and score the search, the answer and the citations separately.",
+  "answer": [
+    "Score retrieval, answer and citations separately, because each fails differently. Pasting the top search result scored **65.0**: the right article was in the top 5 for **89%** of questions, and it never said \"I don't know\".",
+    "{model sentence: step 10 and 11 quality, citation precision, abstain, cost per 1,000 questions}"
+  ],
+  "learn": ["What RAG is and where it fails", "How to measure recall, facts and citation precision", "Why a bot must be able to say \"I don't know\""],
+  "need": ["Python 3.11, nothing to install", "A free Gemini key, for the model steps", "Prepares you for Brief #2"],
+  "tested": "{date}",
+  "models": "Gemini 3.5 Flash-Lite, free tier",
+  "faq": [
+    {"q": "What is citation precision?", "a": "The share of cited articles that really support the answer. A right answer with a wrong link can't be checked by a support agent."},
+    {"q": "Why does recall at 5 matter?", "a": "It's the ceiling. A model can't cite an article the search didn't find, so questions lost at search are lost before the model writes a word."},
+    {"q": "Should old help articles stay in the index?", "a": "Not if they describe behaviour that has changed. A search engine doesn't know that \"replaced\" means wrong now; removing them is a one-line fix."}
+  ]
+}

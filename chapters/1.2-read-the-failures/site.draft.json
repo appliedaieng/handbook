@@ -1,0 +1,23 @@
+{
+  "_note": "Draft page details. Becomes site.json once sections 5 and 6 are measured; replace every {placeholder}.",
+  "slug": "evals/read-the-failures",
+  "chapter": "1.2",
+  "part": "Evals",
+  "order": 2,
+  "title": "Read the failures first",
+  "description": "Read every wrong answer before changing anything. 33 of 40 failures were one mistake, and 5 were an unclear rule, not the model.",
+  "lead": "Read every wrong answer before you change anything, sort them into groups, and fix the biggest group first.",
+  "answer": [
+    "Read each failure and write a note before naming groups. Of chapter 1.1's **40** failures, **33** were one mistake, a priority one level too high, and **5** came from a rule in the runbook that doesn't settle the case.",
+    "Letting code apply the priority table, and asking the model only \"is this blocking?\", scored **{q11}** against **{q10}** on 30 tickets nobody had read."
+  ],
+  "learn": ["How to read failures without guessing", "How to tell a model mistake from an unclear rule", "Why you test a fix on tickets nobody has read"],
+  "need": ["Python 3.11, nothing to install", "A free Gemini key, for sections 5 and 6", "Prepares you for every brief and its write-up"],
+  "tested": "{date}",
+  "models": "Gemini 3.5 Flash-Lite, free tier",
+  "faq": [
+    {"q": "What is error analysis?", "a": "Reading every wrong answer, writing a note on what went wrong, and only then sorting the notes into groups and counting them. It tells you which fix is worth making first."},
+    {"q": "Why not fix the small groups too?", "a": "A prompt change to fix one or two tickets can move the other 248. Fix the group that holds most of the failures, measure, then read again."},
+    {"q": "Why test on new tickets?", "a": "Once you've read a set's failures, you tune toward them, so its score flatters you. We wrote 30 new tickets and labelled them before any step ran on them."}
+  ]
+}
