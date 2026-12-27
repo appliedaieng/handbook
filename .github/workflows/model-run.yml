@@ -20,6 +20,10 @@ on:
         description: Items per set (blank for all; a small number for a quick check)
         required: false
         default: ""
+      steps:
+        description: Only these step folders, space separated (blank for all; chapters that support it)
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -44,8 +48,10 @@ jobs:
           CHAPTER: ${{ inputs.chapter }}
           MODEL: ${{ inputs.model }}
           LIMIT: ${{ inputs.limit }}
+          STEPS: ${{ inputs.steps }}
         run: |
           [[ -z "$LIMIT" || "$LIMIT" =~ ^[0-9]{1,4}$ ]] || { echo "bad limit"; exit 1; }
+          [[ -z "$STEPS" || "$STEPS" =~ ^[0-9a-z\ -]+$ ]] || { echo "bad steps"; exit 1; }
           [[ "$CHAPTER" =~ ^[0-9]+\.[0-9]+-[a-z0-9-]+$ ]] || { echo "bad chapter name"; exit 1; }
           [[ "$MODEL" =~ ^[a-z0-9.-]+$ ]] || { echo "bad model name"; exit 1; }
           test -x "chapters/$CHAPTER/run_model.sh" || { echo "no run_model.sh in that chapter"; exit 1; }
@@ -58,6 +64,7 @@ jobs:
           AAE_UPSTREAM_BASE_URL: https://generativelanguage.googleapis.com/v1beta/openai
           AAE_MIN_INTERVAL_S: "4.5"
           AAE_LIMIT: ${{ inputs.limit }}
+          AAE_STEPS: ${{ inputs.steps }}
         run: |
           if [ -z "$AAE_UPSTREAM_API_KEY" ]; then echo "The GEMINI_API_KEY secret isn't set yet."; exit 1; fi
           "chapters/$CHAPTER/run_model.sh"
@@ -65,6 +72,7 @@ jobs:
           grep -h '"error": "' chapters/$CHAPTER/results/*.preds.jsonl | head -3 | cut -c1-400 || true
 
       - name: Push the results to a branch
+        if: ${{ !cancelled() }}
         env:
           CHAPTER: ${{ inputs.chapter }}
           MODEL: ${{ inputs.model }}
@@ -72,7 +80,14 @@ jobs:
           git config user.name "appliedaiengineer.ai runs"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if [ -n "${{ inputs.limit }}" ]; then echo "quick check: results not pushed"; exit 0; fi
-          git switch -c "model-runs/$CHAPTER"
+          # Keep results from earlier runs of other steps: build on the branch if it exists.
+          cp -r "chapters/$CHAPTER/results" /tmp/new-results
+          if git fetch -q origin "model-runs/$CHAPTER" 2>/dev/null; then
+            git reset -q --hard && git clean -qfd && git switch -q -c "model-runs/$CHAPTER" FETCH_HEAD
+          else
+            git switch -q -c "model-runs/$CHAPTER"
+          fi
+          cp -r /tmp/new-results/. "chapters/$CHAPTER/results/"
           git add "chapters/$CHAPTER"
-          git commit -qm "Model run: $CHAPTER with $MODEL" || { echo "no changes"; exit 0; }
-          git push -q -f origin "model-runs/$CHAPTER"
+          git commit -qm "Model run: $CHAPTER with $MODEL ${{ inputs.steps }}" || { echo "no changes"; exit 0; }
+          git push -q origin "model-runs/$CHAPTER"
