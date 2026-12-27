@@ -9,7 +9,7 @@ cd "$(dirname "$0")"
 export PYTHONPATH="${PYTHONPATH:-$(cd ../.. && pwd)/harness}"
 : "${AAE_UPSTREAM_API_KEY:?set AAE_UPSTREAM_API_KEY}" "${AAE_MODEL:?set AAE_MODEL}"
 for d in test first50 holdout30; do
-  python -m aae run --brief . --submission solutions/10-llm-prompt --data "data/$d.jsonl" \
+  python -m aae run ${AAE_LIMIT:+--limit "$AAE_LIMIT"} --brief . --submission solutions/10-llm-prompt --data "data/$d.jsonl" \
     --json "results/10-llm-prompt.$d.json" --preds "results/10-llm-prompt.$d.preds.jsonl" > /dev/null
   python - "results/10-llm-prompt.$d.json" <<'PY'
 import json, sys

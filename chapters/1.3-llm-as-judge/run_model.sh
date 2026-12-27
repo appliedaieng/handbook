@@ -9,9 +9,9 @@ cd "$(dirname "$0")"
 export PYTHONPATH="${PYTHONPATH:-$(cd ../.. && pwd)/harness}"
 : "${AAE_UPSTREAM_API_KEY:?set AAE_UPSTREAM_API_KEY}" "${AAE_MODEL:?set AAE_MODEL}"
 for s in 10-pass-fail 11-claims-first; do
-  python -m aae run --brief . --submission "solutions/$s" --data data/replies.jsonl \
+  python -m aae run ${AAE_LIMIT:+--limit "$AAE_LIMIT"} --brief . --submission "solutions/$s" --data data/replies.jsonl \
     --json "results/$s.json" --preds "results/$s.preds.jsonl" > /dev/null
 done
-python -m aae run --brief pairwise --submission pairwise/solutions/20-pairwise --data data/pairs.jsonl \
+python -m aae run ${AAE_LIMIT:+--limit "$AAE_LIMIT"} --brief pairwise --submission pairwise/solutions/20-pairwise --data data/pairs.jsonl \
   --json results/20-pairwise.json --preds results/20-pairwise.preds.jsonl > /dev/null
 python tools/table.py

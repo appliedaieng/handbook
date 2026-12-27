@@ -241,6 +241,10 @@ def _make_handler(cfg: GatewayConfig, ledger: Ledger):
                     resp = json.loads(raw)
                 except json.JSONDecodeError:
                     resp = {"error": {"code": "bad_upstream_json", "message": raw[:200].decode(errors="replace")}}
+                if isinstance(resp, list):  # Google sends errors as a one-item list
+                    resp = resp[0] if resp and isinstance(resp[0], dict) else {"error": {"code": "bad_upstream_json"}}
+                if not isinstance(resp, dict):
+                    resp = {"error": {"code": "bad_upstream_json"}}
                 usage = resp.get("usage") or {}
                 pt, ct = int(usage.get("prompt_tokens", 0) or 0), int(usage.get("completion_tokens", 0) or 0)
                 cost = cost_usd(price, pt, ct) if status < 400 else 0.0
