@@ -77,10 +77,12 @@ def frontmatter(meta, words):
     return '\n'.join(out) + '\n\n'
 
 
-def main(dest):
+def main(dest, only=()):
     dest = Path(dest)
     for meta_file in sorted(ROOT.glob('chapters/*/site.json')):
         folder = meta_file.parent.name
+        if only and not any(folder.startswith(o) for o in only):
+            continue
         meta = json.loads(meta_file.read_text())
         body = body_from_readme((meta_file.parent / 'README.md').read_text(), meta, folder)
         words = len(re.findall(r"[A-Za-z0-9'%$.]+", body))
@@ -91,4 +93,5 @@ def main(dest):
 
 
 if __name__ == '__main__':
-    main(sys.argv[1])
+    # Usage: export_site.py <site docs dir> [chapter prefix ...], e.g. 2.1 to export one chapter only
+    main(sys.argv[1], tuple(sys.argv[2:]))
