@@ -10,6 +10,7 @@ cd "$(dirname "$0")"
 export PYTHONPATH="${PYTHONPATH:-$(cd ../.. && pwd)/harness}"
 : "${AAE_UPSTREAM_API_KEY:?set AAE_UPSTREAM_API_KEY}" "${AAE_MODEL:?set AAE_MODEL}"
 CH11=../1.1-first-eval-set
+mkdir -p results
 for s in ${AAE_STEPS:-10-llm-prompt 11-decide-priority-in-code}; do
   if [ "$s" = 10-llm-prompt ]; then sol=$CH11/solutions/10-llm-prompt; sets="data/fresh30.jsonl"
   else sol=solutions/$s; sets="data/fresh30.jsonl $CH11/data/first50.jsonl $CH11/data/test.jsonl"; fi
