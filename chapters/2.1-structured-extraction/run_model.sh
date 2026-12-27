@@ -2,7 +2,7 @@
 # Steps 10 to 13: the model steps, on the test set. Needs a key and a model:
 #   export AAE_UPSTREAM_API_KEY=...            # your provider key
 #   export AAE_UPSTREAM_BASE_URL=...           # e.g. Google: https://generativelanguage.googleapis.com/v1beta/openai
-#   export AAE_MODEL=gemini-2.5-flash-lite     # any model in `python -m aae models`
+#   export AAE_MODEL=gemini-3.5-flash-lite     # any model in `python -m aae models`
 #   export AAE_MIN_INTERVAL_S=4.5              # optional: stay under a free tier's per-minute limit
 set -euo pipefail
 cd "$(dirname "$0")"

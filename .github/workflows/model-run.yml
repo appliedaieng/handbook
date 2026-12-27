@@ -15,7 +15,7 @@ on:
       model:
         description: Model name from harness/aae/prices.json
         required: true
-        default: gemini-2.5-flash-lite
+        default: gemini-3.5-flash-lite
       limit:
         description: Items per set (blank for all; a small number for a quick check)
         required: false

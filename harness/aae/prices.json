@@ -2,19 +2,81 @@
   "_note": "USD per 1M tokens, standard tier, short prompts. Only models listed here are allowed through the gateway. 'candidate' models were checked on each provider's own pricing page on 25 Dec 2026; the editors check them again and set last_checked before each brief opens. Mock models are for tests and offline runs only.",
   "last_checked": "2026-12-25",
   "models": {
-    "mock-small": {"provider": "mock", "input": 0.10, "output": 0.40},
-    "mock-large": {"provider": "mock", "input": 3.00, "output": 15.00},
-
-    "gpt-6-luna":            {"provider": "openai", "input": 0.10, "output": 0.50, "max_tokens_param": "max_completion_tokens", "candidate": true},
-    "gpt-4o-mini":           {"provider": "openai", "input": 0.15, "output": 0.60, "candidate": true},
-    "gpt-5.4-nano":          {"provider": "openai", "input": 0.20, "output": 1.25, "max_tokens_param": "max_completion_tokens", "candidate": true},
-    "gpt-6.1-terra":         {"provider": "openai", "input": 1.00, "output": 5.00, "max_tokens_param": "max_completion_tokens", "candidate": true},
-
-    "claude-haiku-5-5":      {"provider": "anthropic", "input": 0.10, "output": 0.50, "max_prompt_tokens": 100000, "candidate": true},
-    "claude-sonnet-5-6":     {"provider": "anthropic", "input": 2.00, "output": 10.00, "candidate": true},
-
-    "gemini-2.5-flash-lite": {"provider": "google", "input": 0.10, "output": 0.40, "candidate": true},
-    "gemini-3.1-flash-lite": {"provider": "google", "input": 0.25, "output": 1.50, "candidate": true},
-    "gemini-3.6-flash":      {"provider": "google", "input": 1.50, "output": 7.50, "candidate": true}
+    "mock-small": {
+      "provider": "mock",
+      "input": 0.1,
+      "output": 0.4
+    },
+    "mock-large": {
+      "provider": "mock",
+      "input": 3.0,
+      "output": 15.0
+    },
+    "gpt-6-luna": {
+      "provider": "openai",
+      "input": 0.1,
+      "output": 0.5,
+      "max_tokens_param": "max_completion_tokens",
+      "candidate": true
+    },
+    "gpt-4o-mini": {
+      "provider": "openai",
+      "input": 0.15,
+      "output": 0.6,
+      "candidate": true
+    },
+    "gpt-5.4-nano": {
+      "provider": "openai",
+      "input": 0.2,
+      "output": 1.25,
+      "max_tokens_param": "max_completion_tokens",
+      "candidate": true
+    },
+    "gpt-6.1-terra": {
+      "provider": "openai",
+      "input": 1.0,
+      "output": 5.0,
+      "max_tokens_param": "max_completion_tokens",
+      "candidate": true
+    },
+    "claude-haiku-5-5": {
+      "provider": "anthropic",
+      "input": 0.1,
+      "output": 0.5,
+      "max_prompt_tokens": 100000,
+      "candidate": true
+    },
+    "claude-sonnet-5-6": {
+      "provider": "anthropic",
+      "input": 2.0,
+      "output": 10.0,
+      "candidate": true
+    },
+    "gemini-2.5-flash-lite": {
+      "provider": "google",
+      "input": 0.1,
+      "output": 0.4,
+      "candidate": true,
+      "note": "27 Dec 2026: Google says it is no longer available to new users (API reply 404)."
+    },
+    "gemini-3.5-flash-lite": {
+      "provider": "google",
+      "input": 0.3,
+      "output": 2.5,
+      "candidate": true,
+      "note": "27 Dec 2026: price from a third-party summary dated 4 Dec 2026; Google's pricing page copy we could read didn't list it yet. Check before a brief. Free tier available."
+    },
+    "gemini-3.1-flash-lite": {
+      "provider": "google",
+      "input": 0.25,
+      "output": 1.5,
+      "candidate": true
+    },
+    "gemini-3.6-flash": {
+      "provider": "google",
+      "input": 1.5,
+      "output": 7.5,
+      "candidate": true
+    }
   }
 }
