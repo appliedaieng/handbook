@@ -23,7 +23,7 @@ cd chapters/1.1-first-eval-set
 ./run_all.sh
 ```
 
-That reruns every solution on every set and prints the table in part 4. No API key needed except for step 10. One run takes a few seconds.
+That reruns steps 0 to 2 on every set in a few seconds and prints the numbers behind parts 4 and 5. Only step 10 needs an API key.
 
 Two helper tools, both standard library only:
 
@@ -34,7 +34,7 @@ python tools/bootstrap.py data/first50.jsonl results/00-keyword.first50.preds.js
 
 ## 3. The eval sets
 
-This chapter has three sets, and the point of the chapter is how differently they judge the same code.
+Three sets, and the point of the chapter is how differently they judge the same code.
 
 | Set | Size | Where it came from | Used for |
 |---|---|---|---|
@@ -64,7 +64,7 @@ This chapter has three sets, and the point of the chapter is how differently the
 | First 50 | **54.0** | 48.7 | 62.0 | 44.5 to 62.7 |
 | Holdout 30 | **48.0** | 37.9 | 63.3 | 35.7 to 57.4 |
 
-The dashboard's "about 75%" is real, but only on tickets written by the same templates the keywords were written for. On tickets written like people write, step 0 gets 35 of 50 wrong.
+The dashboard's "about 75%" is real, but only on tickets made from the same templates the keywords were written for.
 
 `tools/failures.py` on the first 50 shows why. The biggest groups:
 
@@ -100,11 +100,11 @@ Three changes, each from a failure group above (`solutions/02-topic-and-features
 | First 50 | **92.4** (+33.6) | 92.0 | 93.0 |
 | Holdout 30 | **73.6** (+21.6) | 67.1 | 83.3 |
 
-This is the most important table in the chapter. On the first 50, step 2 looks nearly done: 92.4. On the holdout it's 73.6. **The 19-point gap is what reading your eval set's failures costs you.** We wrote every new keyword while looking at those 50 tickets, so of course they pass. The holdout, written afterwards, still trips on "how do I change the card on file" (billing), "how do I log hours" (a feature Larkspur doesn't have) and "isn't loading for anyone at our Berlin or Austin sites" (an outage with none of our outage words).
+This is the most important table in the chapter. On the first 50, step 2 looks nearly done: 92.4. On the holdout it's 73.6. **The 18.8-point gap is what tuning on the failures you read costs you.** We wrote every new keyword while looking at those 50 tickets, so of course they pass. The holdout, written afterwards, still trips on "how do I change the card on file" (billing), "how do I log hours" (a feature Larkspur doesn't have) and "isn't loading for anyone at our Berlin or Austin sites" (an outage with none of our outage words).
 
 ### 5.3 One prompt with the rules
 
-Step 10 sends the ticket and the full runbook (`LABELS.md`) to a model and asks for JSON (`solutions/10-llm-prompt`, the same as the Brief #0 starter). No examples, no tuning: we wrote the prompt once and ran it. Export your key and a model (the settings are at the top of `run_model.sh`), then run `./run_model.sh`. A free Gemini key is enough.
+Step 10 sends the ticket and the full runbook (`LABELS.md`) to a model and asks for JSON (`solutions/10-llm-prompt`, the same as the Brief #0 starter). No examples, no tuning: we wrote the prompt once and ran it. To rerun it, set your key and model at the top of `run_model.sh` and run `./run_model.sh`; a free Gemini key is enough. On Google's free tier it cost us nothing; the table shows list price.
 
 | Step 10, Gemini 3.5 Flash-Lite | Quality | Category F1 | Priority | Cost per 1,000 tickets | p95 |
 |---|---|---|---|---|---|
@@ -120,13 +120,11 @@ Set side by side with our best rules (step 2):
 | Holdout 30 (the set we didn't) | 73.6 | **89.4** |
 | Gap | 18.8 points | 5.0 points |
 
-The model closes most of the gap. Rules overfit to the examples you read; a model that follows the written runbook doesn't care which set you read. The 5 points that are left sit well inside the noise: on 30 tickets, step 10's 95% interval runs from 77.5 to 96.7.
+The model closes most of the gap. Rules overfit to the examples you read; a model following the written runbook isn't tuned to any set. The 5 points that are left sit well inside the noise: on 30 tickets, step 10's 95% interval runs from 77.5 to 96.7.
 
-Where it still goes wrong is worth reading (`tools/failures.py` on the holdout): 8 of 30 tickets have a mistake, and 6 of the 8 are the same mistake. **The model over-escalates priority.** A typo in a tooltip, a laggy checkbox animation and "how do I change the card on file" all came back P2, though the runbook says non-blocking problems are P3. The rule is in the prompt; the model weighs "something is wrong" more heavily than "nobody is blocked". That points to the next change: one example of a P3 in the prompt, or a second question just for "is anyone blocked?", measured on the holdout like everything else.
+Where it still goes wrong is worth reading (`tools/failures.py` on the holdout): 8 of 30 tickets have a mistake, and 6 of the 8 are the same mistake. **The model over-escalates priority.** A typo in a tooltip, a laggy checkbox animation and "how do I change the card on file" all came back P2, though the runbook says non-blocking problems are P3. The rule is in the prompt; the model weighs "something is wrong" more heavily than "nobody is blocked". That points to the next change: one example of a P3 in the prompt, or a separate question just for "is anyone blocked?". Measure it on a fresh holdout: we've now read this one's failures, so it can no longer give an honest number (part 6, point 2).
 
-One holdout ticket it got "wrong" is h14 ("since your SSO change this morning, none of our staff can sign in"), labelled outage after the editors' ten-minute argument in part 6. The model said account access. Some of what looks like model error is label ambiguity, and a model is a good way to find it.
-
-At list price this costs 22 cents per 1,000 tickets. On Google's free tier it cost us nothing.
+One holdout ticket it got "wrong" is h14 ("since your SSO change this morning, none of our staff can sign in"), which we labelled outage after a ten-minute argument (part 6). The model said account access. Some of what looks like model error is label ambiguity, and a model is a good way to find it.
 
 ## 6. What went wrong, and the mistakes that make eval numbers lie
 
@@ -140,9 +138,9 @@ At list price this costs 22 cents per 1,000 tickets. On Google's free tier it co
 **Mistakes that make eval numbers lie, with our numbers:**
 
 1. **Testing on what you built from.** Step 0 scores 74 on generated tickets and 54 on hand-written ones. If your eval set comes from the same templates, prompts or users your system was built for, it flatters you.
-2. **Tuning on your eval set.** Step 2 scores 92.4 on the set we read and 73.6 on one we didn't. Keep a holdout you never look at, and rewrite it when you've used it to make a decision more than a few times.
+2. **Tuning on your eval set.** Step 2 scores 92.4 on the set we read and 73.6 on one we didn't. Keep a holdout you never look at, and replace it once you've read its failures or used it for more than a few decisions.
 3. **Trusting small sets too much.** On 30 tickets, step 2's 95% interval runs from 61.9 to 84.8, a 23-point spread. Two solutions 5 points apart on 30 examples may not be different at all. Run `tools/bootstrap.py` before you claim a win.
-4. **One number hiding a broken class.** Accuracy on the generated set would look fine even with how-to tickets mostly wrong, because there are fewer of them. Macro-F1 weights every category equally, and the priority score is reported separately, so a broken class shows up.
+4. **One number hiding a broken class.** Plain accuracy can look fine while a small category is mostly wrong. Macro-F1 weights every category equally, and we report priority separately, so a broken class shows up.
 5. **Labels by feel.** If the label depends on who labelled it, the eval measures the labeller. Write the rule next to the example.
 
 ## 7. Your turn

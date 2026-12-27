@@ -8,7 +8,7 @@
   "lead": "The job in one loop, traced through one small feature with real numbers, so you know what the rest of the Handbook trains and what every brief scores.",
   "answer": [
     "An applied AI engineer ships features that use a model, and proves they work, what they cost and how fast they are. Most of the job is scoping, building eval sets and watching live traffic. Prompting is a small part.",
-    "In our worked example, keyword rules scored **74.0** on generated tickets but **48.0** on a holdout. One prompt with the written rules scored **89.4** on that holdout, at **$0.22 per 1,000 tickets**."
+    "In our worked example, keyword rules scored **74.0** on generated tickets but **48.0** on 30 hand-written tickets we never looked at while building. One prompt with the written rules scored **89.4** on those same tickets, at **$0.22 per 1,000 tickets**."
   ],
   "learn": ["The seven steps every AI feature goes through", "How to write a ticket with a definition of right", "How to price a model call before you build it"],
   "need": ["Nothing to install: this chapter is reading only", "Prepares you for every brief"],
