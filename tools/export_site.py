@@ -43,6 +43,9 @@ def body_from_readme(text, meta, folder):
     for head, para in meta.get('insert_after', {}).items():
         assert head in body, f'{folder}: heading not found: {head}'
         body = body.replace(head + '\n', head + '\n\n' + para + '\n', 1)
+    # The site shows the tested date and models in the chapter header, so drop the
+    # README's own 'Last tested' section rather than show it twice.
+    body = re.sub(r'\n## (?:\d+\.\s*)?Last tested\s*\n[\s\S]*?(?=\n## |\Z)', '\n', body, flags=re.I)
     run = re.search(r'^## (\d+\. )?Run it\n', body, re.M)
     if run:
         body = body[:run.end()] + '\n' + REPO_NOTE + '\n' + body[run.end():]
