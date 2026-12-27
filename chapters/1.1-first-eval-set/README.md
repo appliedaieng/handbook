@@ -2,7 +2,7 @@
 
 Build 50 labelled examples, find out that your triage feature scores 54 and not the 74 your generated test set says, then fix it step by step, and learn which numbers to trust.
 
-> **Draft, not published.** Every number below comes from `run_all.sh` and is reproducible today. Step 10 (the model step) is written but not yet measured: it needs an API key. Run it before this chapter goes live and fill in part 5.3.
+> **Draft, not published.** Every number below is measured and reproducible: steps 0 to 2 with `run_all.sh`, step 10 with `run_model.sh` on Gemini 3.5 Flash-Lite (free tier) on 27 December 2026.
 
 ## 1. The task
 
@@ -102,17 +102,31 @@ Three changes, each from a failure group above (`solutions/02-topic-and-features
 
 This is the most important table in the chapter. On the first 50, step 2 looks nearly done: 92.4. On the holdout it's 73.6. **The 19-point gap is what reading your eval set's failures costs you.** We wrote every new keyword while looking at those 50 tickets, so of course they pass. The holdout, written afterwards, still trips on "how do I change the card on file" (billing), "how do I log hours" (a feature Larkspur doesn't have) and "isn't loading for anyone at our Berlin or Austin sites" (an outage with none of our outage words).
 
-### 5.3 One prompt with the rules (to measure before publishing)
+### 5.3 One prompt with the rules
 
-Step 10 sends the ticket and the full runbook to a model and asks for JSON (`solutions/10-llm-prompt`, the same as the Brief #0 starter). Export your key and a model (the settings are at the top of `run_model.sh`), then run `./run_model.sh`. A free Gemini key is enough.
+Step 10 sends the ticket and the full runbook (`LABELS.md`) to a model and asks for JSON (`solutions/10-llm-prompt`, the same as the Brief #0 starter). No examples, no tuning: we wrote the prompt once and ran it. Export your key and a model (the settings are at the top of `run_model.sh`), then run `./run_model.sh`. A free Gemini key is enough.
 
-| Step 10 (model: *to fill*) | Quality | Cost per 1,000 tickets | p95 |
-|---|---|---|---|
-| Generated test | *to measure* | *to measure* | *to measure* |
-| First 50 | *to measure* | | |
-| Holdout 30 | *to measure* | | |
+| Step 10, Gemini 3.5 Flash-Lite | Quality | Category F1 | Priority | Cost per 1,000 tickets | p95 |
+|---|---|---|---|---|---|
+| Generated test | **95.0** | 97.7 | 91.0 | $0.22 | 2.6 s |
+| First 50 | **94.4** | 95.9 | 92.0 | | |
+| Holdout 30 | **89.4** | 91.2 | 86.7 | | |
 
-What to look for when you run it: does the model close the gap between the first 50 and the holdout? Rules overfit to the examples you read; a model that follows the written runbook shouldn't care which set you read.
+Set side by side with our best rules (step 2):
+
+| | Step 2, rules | Step 10, one prompt |
+|---|---|---|
+| First 50 (the set we read) | 92.4 | 94.4 |
+| Holdout 30 (the set we didn't) | 73.6 | **89.4** |
+| Gap | 18.8 points | 5.0 points |
+
+The model closes most of the gap. Rules overfit to the examples you read; a model that follows the written runbook doesn't care which set you read. The 5 points that are left sit well inside the noise: on 30 tickets, step 10's 95% interval runs from 77.5 to 96.7.
+
+Where it still goes wrong is worth reading (`tools/failures.py` on the holdout): 8 of 30 tickets have a mistake, and 6 of the 8 are the same mistake. **The model over-escalates priority.** A typo in a tooltip, a laggy checkbox animation and "how do I change the card on file" all came back P2, though the runbook says non-blocking problems are P3. The rule is in the prompt; the model weighs "something is wrong" more heavily than "nobody is blocked". That points to the next change: one example of a P3 in the prompt, or a second question just for "is anyone blocked?", measured on the holdout like everything else.
+
+One holdout ticket it got "wrong" is h14 ("since your SSO change this morning, none of our staff can sign in"), labelled outage after the editors' ten-minute argument in part 6. The model said account access. Some of what looks like model error is label ambiguity, and a model is a good way to find it.
+
+At list price this costs 22 cents per 1,000 tickets. On Google's free tier it cost us nothing.
 
 ## 6. What went wrong, and the mistakes that make eval numbers lie
 
@@ -140,9 +154,10 @@ This prepares you for **Brief #0: Support ticket triage**: the hidden set there 
 ## 8. Last tested
 
 ```
-Last tested: 25 December 2026 (steps 0 to 2)
-Models: none for steps 0 to 2 (rules only); step 10 not yet run
-Harness: aae-harness 0.1.0
+Last tested: 27 December 2026
+Models: none for steps 0 to 2 (rules only); gemini-3.5-flash-lite (Google free tier, temperature 0) for step 10
+Costs at list price ($0.30 in, $2.50 out per million tokens); on the free tier we paid nothing
+Harness: copy in harness/ (see harness/VERSION)
 Results: results/*.json and results/*.preds.jsonl in this folder
 ```
 
