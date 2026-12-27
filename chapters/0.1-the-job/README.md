@@ -2,7 +2,7 @@
 
 The job in one loop, traced through one small feature with real numbers, so you know what the rest of the Handbook trains and what every brief scores.
 
-> **Draft, not published.** Numbers come from Handbook 1.1 (rules only, measured 25 Dec 2026) and from `tools/estimate_cost.py` (an estimate, labelled as one). The model numbers get measured when 1.1 step 10 runs.
+> Numbers come from Handbook 1.1: the rules measured on 25 December 2026, the model (Gemini 3.5 Flash-Lite, free tier) measured on 27 December 2026. The price estimate comes from `tools/estimate_cost.py` and is labelled as one.
 
 ## The short version
 
@@ -49,8 +49,9 @@ Two changes to the rules, each from a group of failures we read:
 | Keyword rules | 48.0 | (production) |
 | Priority follows the runbook | 52.0 | Blocking signs and the customer's plan set priority |
 | Category from the first topic, with the runbook's feature list | 73.6 | Fixes "how do I" traps and second topics |
+| One prompt with the runbook (Handbook 1.1, step 10) | **89.4** | A small model reads the written rules |
 
-On the 50 tickets we read while making those changes, the last step scores 92.4. On the holdout it's 73.6. The rules learned our examples, not the job. That's the point where a model that reads the runbook is worth trying.
+On the 50 tickets we read while making the rule changes, the last rules step scores 92.4. On the holdout it's 73.6. The rules learned our examples, not the job. That's the point where a model that reads the runbook is worth trying, and it was: one prompt, written once, scored 89.4 on the same holdout.
 
 ### 5. Price
 
@@ -61,7 +62,9 @@ Before calling a model, price it. The Brief #0 starter prompt sends the whole ru
 | $0.10 / $0.50 (a small model) | **$0.063** |
 | $2.00 / $10.00 (a mid-size model) | **$1.26** |
 
-Estimates, from listed prices on 25 December 2026. At 20,000 tickets a month, the small model is about $1.30 a month and the mid-size one about $25. The mid-size model misses the "under $1 per 1,000" line in the ticket, so it has to earn its place with quality. The measured numbers come from the gateway when Handbook 1.1 step 10 runs; Handbook 5.1 covers pricing properly.
+Estimates, from listed prices on 25 December 2026. At 20,000 tickets a month, the small model is about $1.30 a month and the mid-size one about $25. The mid-size model misses the "under $1 per 1,000" line in the ticket, so it has to earn its place with quality.
+
+Then measure. Handbook 1.1 ran the prompt on Gemini 3.5 Flash-Lite ($0.30 in, $2.50 out per million tokens). The same estimate at that price is $0.21 per 1,000 tickets; our gateway measured **$0.22**, with a p95 of 2.6 seconds. Both are inside the ticket's limits. Handbook 5.1 covers pricing properly.
 
 ### 6. Ship
 
@@ -102,8 +105,8 @@ Next: **1.1 Your first eval set in an afternoon**, then **Brief #0** to try the 
 ## Last tested
 
 ```
-Last tested: 25 December 2026
-Models: none (rule numbers from Handbook 1.1; model costs are estimates from listed prices)
+Last tested: 27 December 2026
+Models: none in this chapter; rule and model numbers from Handbook 1.1 (gemini-3.5-flash-lite, Google free tier, 27 December 2026); the two price rows are estimates from listed prices
 Harness: aae-harness 0.1.0
 ```
 

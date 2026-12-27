@@ -1,0 +1,27 @@
+{
+  "slug": "start-here/the-job",
+  "chapter": "0.1",
+  "part": "Start here",
+  "order": 1,
+  "title": "What an applied AI engineer actually does",
+  "description": "The applied AI engineer's job in one loop, from scoping to watching live traffic, traced through one support-ticket feature with measured numbers.",
+  "lead": "The job in one loop, traced through one small feature with real numbers, so you know what the rest of the Handbook trains and what every brief scores.",
+  "answer": [
+    "An applied AI engineer ships features that use a model, and proves they work, what they cost and how fast they are. Most of the job is scoping, building eval sets and watching live traffic. Prompting is a small part.",
+    "In our worked example, keyword rules scored **74.0** on generated tickets but **48.0** on a holdout. One prompt with the written rules scored **89.4** on that holdout, at **$0.22 per 1,000 tickets**."
+  ],
+  "learn": ["The seven steps every AI feature goes through", "How to write a ticket with a definition of right", "How to price a model call before you build it"],
+  "need": ["Nothing to install: this chapter is reading only", "Prepares you for every brief"],
+  "tested": "2026-12-27",
+  "models": "None in this chapter; numbers from 1.1 (Gemini 3.5 Flash-Lite)",
+  "faq": [
+    {"q": "Do applied AI engineers train models?", "a": "Rarely. The work is everything around the model call: scoping, eval sets, prompts and tools, cost, shipping and monitoring."},
+    {"q": "What does an applied AI engineer spend most of their time on?", "a": "Turning requests into tickets with a definition of right, building and fixing eval sets, and checking quality on live traffic. Prompting is a small part."},
+    {"q": "How do I estimate what a model call will cost?", "a": "Count the input and output tokens per request, multiply by the listed price and scale to your volume. Our estimate of $0.21 per 1,000 tickets was close to the $0.22 our gateway measured."}
+  ],
+  "renames": {
+    "## The short version": "## What is the job, in short?",
+    "## What the day to day looks like": "## What does the day to day look like?"
+  },
+  "insert_after": {}
+}

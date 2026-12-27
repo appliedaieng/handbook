@@ -60,7 +60,7 @@ Step 0 is the brief's regex baseline: find a label such as `Total:` and take wha
 
 `tools/fields.py` shows where it loses (test set, % correct):
 
-| | vendor | number | date | due | currency | subtotal | tax | total | buyer |
+| Step | vendor | number | date | due | currency | subtotal | tax | total | buyer |
 |---|---|---|---|---|---|---|---|---|---|
 | All 200 | 72 | 42 | 28 | 38 | 100 | 25 | 0 | 38 | 56 |
 | Not English (31) | 23 | 16 | 13 | 19 | 100 | 6 | 0 | 16 | 0 |
@@ -77,7 +77,7 @@ Two kinds of failure are mixed together here, and they need different fixes:
 
 Step 1 changes one thing: the same regex lookups, with every date, amount and currency passed through `lib/checks.py`'s `normalise()` instead of step 0's quick parsers. `normalise()` knows the six date styles in the documents (slashes and dots are day first, as `LABELS.md` says), both number styles, the currency symbols, and the "All amounts in CAD" line.
 
-| | Quality | dates | due | total |
+| Step | Quality | dates | due | total |
 |---|---|---|---|---|
 | Step 0 | 44.6 | 28 | 38 | 38 |
 | Step 1 | **51.1** (+6.5) | 57 | 58 | 46 |

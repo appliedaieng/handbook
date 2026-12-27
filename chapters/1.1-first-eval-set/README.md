@@ -114,7 +114,7 @@ Step 10 sends the ticket and the full runbook (`LABELS.md`) to a model and asks 
 
 Set side by side with our best rules (step 2):
 
-| | Step 2, rules | Step 10, one prompt |
+| Set | Step 2, rules | Step 10, one prompt |
 |---|---|---|
 | First 50 (the set we read) | 92.4 | 94.4 |
 | Holdout 30 (the set we didn't) | 73.6 | **89.4** |

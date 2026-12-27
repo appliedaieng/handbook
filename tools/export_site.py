@@ -1,0 +1,94 @@
+"""Export Handbook chapters to the site repo as Starlight pages.
+
+Usage: python tools/export_site.py ../site/src/content/docs/handbook
+
+Each chapter folder with a site.json is exported: the README becomes the page body
+(title line, draft note and "Prepares you for" line removed, headings renamed as
+site.json says), and site.json becomes the frontmatter. A Questions section and a
+Sources section are added at the end. Standard library only.
+"""
+import json, re, sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+SITE = 'https://appliedaiengineer.ai'
+REPO_NOTE = ("*The Handbook's code repo isn't public yet. Until it is, this section shows "
+             "exactly what you'll run.*")
+
+
+def yaml_str(v):
+    return json.dumps(v, ensure_ascii=False)
+
+
+def out_has_heading(out):
+    return any(l.startswith('## ') for l in out)
+
+
+def body_from_readme(text, meta, folder):
+    lines = text.splitlines()
+    assert lines[0].startswith('# '), 'README must start with its title'
+    out, skip_para = [], False
+    for i, line in enumerate(lines[1:], 1):
+        if line.startswith('> **Draft, not published.**') or line.startswith('> Numbers come from Handbook 1.1'):
+            continue
+        if re.match(r'^\*Prepares you for .*\*$', line.strip()):
+            continue
+        if not out_has_heading(out) and line.strip() and not line.startswith(('#', '>', '*', '|', '`')):
+            continue  # the README's opening summary: the site shows `lead` from site.json instead
+        out.append(line)
+    body = '\n'.join(out).strip('\n') + '\n'
+    for old, new in meta.get('renames', {}).items():
+        assert old in body, f'{folder}: heading not found: {old}'
+        body = body.replace(old + '\n', new + '\n', 1)
+    for head, para in meta.get('insert_after', {}).items():
+        assert head in body, f'{folder}: heading not found: {head}'
+        body = body.replace(head + '\n', head + '\n\n' + para + '\n', 1)
+    run = re.search(r'^## (\d+\. )?Run it\n', body, re.M)
+    if run:
+        body = body[:run.end()] + '\n' + REPO_NOTE + '\n' + body[run.end():]
+    # end matter
+    sign = 'Written by the editors.'
+    body = body.replace('\n' + sign + '\n', '\n')
+    url = f"{SITE}/handbook/{meta['slug']}/"
+    faq = '\n'.join(f"**{x['q']}**  \n{x['a']}\n" for x in meta['faq'])
+    body += (f"\n## Questions\n\n{faq}\n"
+             f"## Sources and how to cite\n\n"
+             f"Every number on this page comes from this chapter's folder in the Handbook repo "
+             f"(`chapters/{folder}`): data, seeds, solutions and results, rerun on the date at the top. "
+             f"Text CC BY 4.0, code MIT.\n\n"
+             f"**Cite this chapter:** appliedaiengineer.ai editors ({meta['tested'][:4]}). "
+             f"\"{meta['title']}.\" *The appliedaiengineer.ai Handbook*, chapter {meta['chapter']}. {url}\n\n"
+             f"{sign}\n")
+    return body
+
+
+def frontmatter(meta, words):
+    fm = {
+        'title': meta['title'], 'description': meta['description'],
+        'chapter': meta['chapter'], 'part': meta['part'], 'lead': meta['lead'],
+        'answer': meta['answer'], 'learn': meta['learn'], 'need': meta['need'],
+        'tested': meta['tested'], 'models': meta['models'], 'faq': meta['faq'],
+        'words': words, 'sidebar': {'label': f"{meta['chapter']} {meta['title']}", 'order': meta['order']},
+    }
+    out = ['---']
+    for k, v in fm.items():
+        out.append(f'{k}: {yaml_str(v)}')
+    out.append('---')
+    return '\n'.join(out) + '\n\n'
+
+
+def main(dest):
+    dest = Path(dest)
+    for meta_file in sorted(ROOT.glob('chapters/*/site.json')):
+        folder = meta_file.parent.name
+        meta = json.loads(meta_file.read_text())
+        body = body_from_readme((meta_file.parent / 'README.md').read_text(), meta, folder)
+        words = len(re.findall(r"[A-Za-z0-9'%$.]+", body))
+        target = dest / (meta['slug'] + '.md')
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(frontmatter(meta, words) + body)
+        print(f'{folder} -> {target} ({words} words)')
+
+
+if __name__ == '__main__':
+    main(sys.argv[1])

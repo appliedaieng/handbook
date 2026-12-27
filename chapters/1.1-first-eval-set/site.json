@@ -1,0 +1,30 @@
+{
+  "slug": "evals/first-eval-set",
+  "chapter": "1.1",
+  "part": "Evals",
+  "order": 1,
+  "title": "Your first eval set in an afternoon",
+  "description": "Build 50 labelled examples in an afternoon and find out why a generated test said 74 when real tickets said 54. Measured, with code you can rerun.",
+  "lead": "Build 50 labelled examples, find out that your triage feature scores 54 and not the 74 your generated test set says, then fix it step by step and learn which numbers to trust.",
+  "answer": [
+    "A test set made from the same templates as your system flatters it. Our keyword triage scored **74.0** on generated tickets, **54.0** on 50 tickets written like real customers, and **48.0** on a holdout we never read.",
+    "One prompt with the written rules scored **89.4** on that holdout, at **$0.22 per 1,000 tickets**."
+  ],
+  "learn": ["How to write 50 examples in about two hours", "Why you keep a holdout you never read", "How much a score can move by chance"],
+  "need": ["Python 3.11, nothing to install", "A free Gemini key, for step 10 only", "Prepares you for Brief #0"],
+  "tested": "2026-12-27",
+  "models": "Gemini 3.5 Flash-Lite, free tier (step 10)",
+  "faq": [
+    {"q": "How many examples do I need for a first eval set?", "a": "Fifty, written by hand, were enough here to show the main failure groups and a 20-point gap. Keep a holdout as well: on 30 tickets, step 2's 95% interval spans 23 points, so small differences may be chance."},
+    {"q": "Can I generate my eval set with a model?", "a": "For a first draft, yes, but not as your only set. Our generated tickets scored the same rules 20 points higher than hand-written ones."},
+    {"q": "What is a holdout set?", "a": "Examples you set aside and never read while changing your system. Our best rules scored 92.4 on the 50 tickets we read and 73.6 on the 30-ticket holdout."}
+  ],
+  "renames": {
+    "## 3. The eval sets": "## 3. Why three eval sets?",
+    "## 4. Baseline numbers": "## 4. How good is the triage really?",
+    "## 5. Improvements, one at a time": "## 5. What fixes it, one step at a time"
+  },
+  "insert_after": {
+    "## 4. How good is the triage really?": "**54, not 74.** On tickets written the way people write, the keyword rules get 35 of 50 wrong."
+  }
+}
