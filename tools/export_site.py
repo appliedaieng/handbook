@@ -12,8 +12,20 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = 'https://appliedaiengineer.ai'
-REPO_NOTE = ("*The Handbook's code repo isn't public yet. Until it is, this section shows "
-             "exactly what you'll run.*")
+REPO = 'https://github.com/appliedaieng/handbook'
+COLAB = 'https://colab.research.google.com/github/appliedaieng/handbook/blob/main/chapters/{folder}/notebook.ipynb'
+
+
+def colab_url(folder):
+    """The chapter's Colab link, if it has a notebook (tools/make_notebooks.py)."""
+    return COLAB.format(folder=folder) if (ROOT / 'chapters' / folder / 'notebook.ipynb').exists() else None
+
+
+def repo_note(folder):
+    tree = f"[the Handbook repo]({REPO}/tree/main/chapters/{folder})"
+    if colab_url(folder):
+        return f"*Run it in your browser with the [Colab notebook]({colab_url(folder)}), nothing to install, or clone {tree}.*"
+    return f"*The code and data are in {tree}.*"
 
 
 def yaml_str(v):
@@ -48,7 +60,7 @@ def body_from_readme(text, meta, folder):
     body = re.sub(r'\n## (?:\d+\.\s*)?Last tested\s*\n[\s\S]*?(?=\n## |\Z)', '\n', body, flags=re.I)
     run = re.search(r'^## (\d+\. )?Run it\n', body, re.M)
     if run:
-        body = body[:run.end()] + '\n' + REPO_NOTE + '\n' + body[run.end():]
+        body = body[:run.end()] + '\n' + repo_note(folder) + '\n' + body[run.end():]
     # end matter
     sign = 'Written by the editors.'
     body = body.replace('\n' + sign + '\n', '\n')
@@ -57,7 +69,8 @@ def body_from_readme(text, meta, folder):
     body += (f"\n## Questions\n\n{faq}\n"
              f"## Sources and how to cite\n\n"
              f"Every number on this page comes from this chapter's folder in the Handbook repo "
-             f"(`chapters/{folder}`): data, seeds, solutions and results, rerun on the date at the top. "
+             f"([`chapters/{folder}`]({REPO}/tree/main/chapters/{folder})): data, seeds, solutions and results, "
+             f"rerun on the date at the top. "
              f"Text CC BY 4.0, code MIT.\n\n"
              f"**Cite this chapter:** appliedaiengineer.ai editors ({meta['tested'][:4]}). "
              f"\"{meta['title']}.\" *The appliedaiengineer.ai Handbook*, chapter {meta['chapter']}. {url}\n\n"
@@ -65,7 +78,7 @@ def body_from_readme(text, meta, folder):
     return body
 
 
-def frontmatter(meta, words):
+def frontmatter(meta, words, colab=None):
     fm = {
         'title': meta['title'], 'description': meta['description'],
         'chapter': meta['chapter'], 'part': meta['part'], 'lead': meta['lead'],
@@ -73,6 +86,8 @@ def frontmatter(meta, words):
         'tested': meta['tested'], 'models': meta['models'], 'faq': meta['faq'],
         'words': words, 'sidebar': {'label': f"{meta['chapter']} {meta['title']}", 'order': meta['order']},
     }
+    if colab:
+        fm['colab'] = colab
     out = ['---']
     for k, v in fm.items():
         out.append(f'{k}: {yaml_str(v)}')
@@ -91,7 +106,7 @@ def main(dest, only=()):
         words = len(re.findall(r"[A-Za-z0-9'%$.]+", body))
         target = dest / (meta['slug'] + '.md')
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(frontmatter(meta, words) + body)
+        target.write_text(frontmatter(meta, words, colab_url(folder)) + body)
         print(f'{folder} -> {target} ({words} words)')
 
 
