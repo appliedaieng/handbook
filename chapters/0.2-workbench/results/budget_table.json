@@ -1,0 +1,44 @@
+[
+ {
+  "step": "as written (no output cap)",
+  "budget": 0.01,
+  "calls": 0,
+  "spent": 0.0,
+  "failed": 200
+ },
+ {
+  "step": "as written (no output cap)",
+  "budget": 0.02,
+  "calls": 53,
+  "spent": 0.0097,
+  "failed": 147
+ },
+ {
+  "step": "as written (no output cap)",
+  "budget": 0.05,
+  "calls": 200,
+  "spent": 0.0364,
+  "failed": 0
+ },
+ {
+  "step": "capped at 64 output tokens",
+  "budget": 0.01,
+  "calls": 53,
+  "spent": 0.0097,
+  "failed": 147
+ },
+ {
+  "step": "capped at 64 output tokens",
+  "budget": 0.02,
+  "calls": 108,
+  "spent": 0.0196,
+  "failed": 92
+ },
+ {
+  "step": "capped at 64 output tokens",
+  "budget": 0.05,
+  "calls": 200,
+  "spent": 0.0364,
+  "failed": 0
+ }
+]
