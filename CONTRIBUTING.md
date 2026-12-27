@@ -27,7 +27,7 @@ Length: 20 to 30 minutes to read, an afternoon to work through.
 ## Folder layout
 
 A chapter folder uses the same layout as a brief, so the
-[scoring harness](https://github.com/appliedaieng/briefs/tree/main/harness)
+[scoring harness](harness/)
 runs it with no extra code:
 
 ```

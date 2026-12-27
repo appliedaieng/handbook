@@ -4,7 +4,7 @@
 
 A free, open handbook of worked examples in applied AI engineering. Each chapter takes one real feature, builds it, measures it, and shows what it cost, how fast it ran, and what went wrong.
 
-> Status: early draft, private. Nothing here is published yet.
+> Status: open draft. Chapters 0.1, 1.1 and 1.3 are tested and live at https://appliedaiengineer.ai/handbook/; the rest are in progress.
 
 ## What this is
 
@@ -29,7 +29,7 @@ It is not for training models from scratch, and it is not a certificate. The pro
 
 ## How it fits with the briefs
 
-The handbook teaches. The [briefs](https://github.com/appliedaieng/briefs) test. Each chapter names the brief it prepares you for, and each brief names the chapters to read first. Briefs are scored on a hidden test set for quality, cost and speed.
+The handbook teaches. The [briefs](https://appliedaiengineer.ai/briefs/) test. Each chapter names the brief it prepares you for, and each brief names the chapters to read first. Briefs are scored on a hidden test set for quality, cost and speed.
 
 ## Contents
 
