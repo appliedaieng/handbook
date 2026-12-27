@@ -1,0 +1,37 @@
+{
+  "brief": "Handbook 2.1: Structured extraction that holds up",
+  "submission": "/home/runner/work/handbook/handbook/chapters/2.1-structured-extraction/solutions/10-prompt",
+  "backend": "inprocess",
+  "quality": 3.5,
+  "vendor_name_acc": 3.5,
+  "invoice_number_acc": 3.5,
+  "invoice_date_acc": 3.5,
+  "due_date_acc": 3.5,
+  "currency_acc": 3.5,
+  "subtotal_acc": 3.5,
+  "tax_acc": 3.5,
+  "total_acc": 3.5,
+  "buyer_name_acc": 3.5,
+  "items": 200,
+  "cost_usd": 0.004138,
+  "cost_per_1k_usd": 0.0207,
+  "p50_latency_s": 120,
+  "p95_latency_s": 120,
+  "quality_floor": null,
+  "above_floor": true,
+  "failed_items": 193,
+  "over_budget": false,
+  "model_calls": 157,
+  "models": [
+    "gemini-3.5-flash-lite"
+  ],
+  "tokens": {
+    "prompt": 4977,
+    "completion": 1058
+  },
+  "errors": {
+    "item_timeout": 29,
+    "total_time_limit": 164
+  },
+  "scored": true
+}
