@@ -85,7 +85,9 @@ jobs:
           if git fetch -q origin "model-runs/$CHAPTER" 2>/dev/null; then
             git reset -q --hard && git clean -qfd && git switch -q -c "model-runs/$CHAPTER" FETCH_HEAD
           else
-            git switch -q -c "model-runs/$CHAPTER"
+            # Start the new branch from main as it is now, so the push carries only results
+            # (a branch made from an older main would look like it edits workflow files).
+            git fetch -q origin main && git reset -q --hard && git clean -qfd && git switch -q -c "model-runs/$CHAPTER" FETCH_HEAD
           fi
           cp -r /tmp/new-results/. "chapters/$CHAPTER/results/"
           git add "chapters/$CHAPTER"
