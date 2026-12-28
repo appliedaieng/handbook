@@ -1,0 +1,38 @@
+{
+  "brief": "Handbook 2.1: Structured extraction that holds up",
+  "submission": "/home/runner/work/handbook/handbook/chapters/2.1-structured-extraction/solutions/12-normalise",
+  "backend": "inprocess",
+  "quality": 14.5,
+  "vendor_name_acc": 14.5,
+  "invoice_number_acc": 14.5,
+  "invoice_date_acc": 14.5,
+  "due_date_acc": 14.5,
+  "currency_acc": 14.5,
+  "subtotal_acc": 14.5,
+  "tax_acc": 14.5,
+  "total_acc": 14.5,
+  "buyer_name_acc": 14.5,
+  "items": 200,
+  "cost_usd": 0.015938,
+  "cost_per_1k_usd": 0.0797,
+  "p50_latency_s": 120,
+  "p95_latency_s": 120,
+  "quality_floor": null,
+  "above_floor": true,
+  "failed_items": 171,
+  "over_budget": false,
+  "model_calls": 178,
+  "models": [
+    "gemini-3.5-flash-lite"
+  ],
+  "tokens": {
+    "prompt": 19977,
+    "completion": 3978
+  },
+  "errors": {
+    "item_timeout": 25,
+    "LLMError": 1,
+    "total_time_limit": 145
+  },
+  "scored": true
+}

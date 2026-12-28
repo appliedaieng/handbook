@@ -1,200 +1,200 @@
-{"id": "d0000", "output": {"vendor_name": "Lokensa Consulting", "invoice_number": null, "invoice_date": "2026-05-07", "due_date": null, "currency": "EUR", "subtotal": 3514.58, "tax": 562.33, "total": 4076.91, "buyer_name": "Velta Trading Co."}, "error": null, "latency_s": 1.1349}
-{"id": "d0001", "output": {"vendor_name": "Tator Trading Co.", "invoice_number": "33540", "invoice_date": "2026-11-18", "due_date": "2027-01-02", "currency": "USD", "subtotal": 695.52, "tax": 34.78, "total": 730.3, "buyer_name": "Opbra Supplies Ltd"}, "error": null, "latency_s": 0.9248}
-{"id": "d0002", "output": {"vendor_name": "Kenlo Works", "invoice_number": "14354", "invoice_date": "2026-10-31", "due_date": "2026-12-15", "currency": "USD", "subtotal": 2745.88, "tax": 0.0, "total": 2745.88, "buyer_name": "Morisril Studio"}, "error": null, "latency_s": 0.674}
-{"id": "d0003", "output": null, "error": "item_timeout", "latency_s": 120}
-{"id": "d0004", "output": {"vendor_name": "Mormorken Labs", "invoice_number": "27869", "invoice_date": "2026-06-27", "due_date": "2026-07-04", "currency": "USD", "subtotal": 811.6, "tax": 162.32, "total": 973.92, "buyer_name": "Torbra Works"}, "error": null, "latency_s": 32.2398}
-{"id": "d0005", "output": {"vendor_name": "Driril Electrical", "invoice_number": "052965", "invoice_date": "2026-06-06", "due_date": "2026-08-05", "currency": "CAD", "subtotal": 1445.0, "tax": 231.2, "total": 1676.2, "buyer_name": "Isfen Partners LLC"}, "error": null, "latency_s": 91.0853}
-{"id": "d0006", "output": {"vendor_name": "Rilmor Works", "invoice_number": "F63761", "invoice_date": "2026-03-16", "due_date": "2026-04-30", "currency": "USD", "subtotal": 189.61, "tax": 9.48, "total": 199.09, "buyer_name": "Fenbra Works"}, "error": null, "latency_s": 0.5375}
-{"id": "d0007", "output": {"vendor_name": "Opqua Foods", "invoice_number": "060633", "invoice_date": "2026-01-30", "due_date": "2026-03-31", "currency": "EUR", "subtotal": 230.02, "tax": 23.0, "total": 253.02, "buyer_name": "Saopis Print House"}, "error": null, "latency_s": 30.8444}
-{"id": "d0008", "output": null, "error": "item_timeout", "latency_s": 120}
-{"id": "d0009", "output": null, "error": "item_timeout", "latency_s": 120}
-{"id": "d0010", "output": null, "error": "item_timeout", "latency_s": 120}
-{"id": "d0011", "output": null, "error": "item_timeout", "latency_s": 120}
-{"id": "d0012", "output": null, "error": "item_timeout", "latency_s": 120}
-{"id": "d0013", "output": null, "error": "item_timeout", "latency_s": 120}
-{"id": "d0014", "output": null, "error": "item_timeout", "latency_s": 120}
-{"id": "d0015", "output": null, "error": "item_timeout", "latency_s": 120}
-{"id": "d0016", "output": null, "error": "item_timeout", "latency_s": 120}
-{"id": "d0017", "output": null, "error": "item_timeout", "latency_s": 120}
-{"id": "d0018", "output": null, "error": "item_timeout", "latency_s": 120}
-{"id": "d0019", "output": null, "error": "item_timeout", "latency_s": 120}
-{"id": "d0020", "output": null, "error": "item_timeout", "latency_s": 120}
-{"id": "d0021", "output": null, "error": "item_timeout", "latency_s": 120}
-{"id": "d0022", "output": null, "error": "item_timeout", "latency_s": 120}
-{"id": "d0023", "output": null, "error": "item_timeout", "latency_s": 120}
-{"id": "d0024", "output": null, "error": "item_timeout", "latency_s": 120}
-{"id": "d0025", "output": null, "error": "item_timeout", "latency_s": 120}
-{"id": "d0026", "output": null, "error": "item_timeout", "latency_s": 120}
-{"id": "d0027", "output": null, "error": "item_timeout", "latency_s": 120}
-{"id": "d0028", "output": null, "error": "item_timeout", "latency_s": 120}
-{"id": "d0029", "output": null, "error": "item_timeout", "latency_s": 120}
-{"id": "d0030", "output": null, "error": "item_timeout", "latency_s": 120}
-{"id": "d0031", "output": null, "error": "item_timeout", "latency_s": 120}
-{"id": "d0032", "output": null, "error": "item_timeout", "latency_s": 120}
-{"id": "d0033", "output": null, "error": "item_timeout", "latency_s": 120}
-{"id": "d0034", "output": null, "error": "item_timeout", "latency_s": 120}
-{"id": "d0035", "output": null, "error": "item_timeout", "latency_s": 120}
-{"id": "d0036", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0037", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0038", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0039", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0040", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0041", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0042", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0043", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0044", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0045", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0046", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0047", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0048", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0049", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0050", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0051", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0052", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0053", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0054", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0055", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0056", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0057", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0058", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0059", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0060", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0061", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0062", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0063", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0064", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0065", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0066", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0067", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0068", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0069", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0070", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0071", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0072", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0073", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0074", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0075", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0076", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0077", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0078", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0079", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0080", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0081", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0082", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0083", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0084", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0085", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0086", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0087", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0088", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0089", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0090", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0091", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0092", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0093", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0094", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0095", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0096", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0097", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0098", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0099", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0100", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0101", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0102", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0103", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0104", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0105", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0106", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0107", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0108", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0109", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0110", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0111", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0112", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0113", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0114", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0115", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0116", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0117", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0118", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0119", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0120", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0121", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0122", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0123", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0124", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0125", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0126", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0127", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0128", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0129", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0130", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0131", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0132", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0133", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0134", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0135", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0136", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0137", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0138", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0139", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0140", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0141", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0142", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0143", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0144", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0145", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0146", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0147", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0148", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0149", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0150", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0151", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0152", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0153", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0154", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0155", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0156", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0157", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0158", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0159", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0160", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0161", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0162", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0163", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0164", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0165", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0166", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0167", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0168", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0169", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0170", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0171", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0172", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0173", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0174", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0175", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0176", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0177", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0178", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0179", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0180", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0181", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0182", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0183", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0184", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0185", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0186", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0187", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0188", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0189", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0190", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0191", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0192", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0193", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0194", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0195", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0196", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0197", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0198", "output": null, "error": "total_time_limit", "latency_s": 120}
-{"id": "d0199", "output": null, "error": "total_time_limit", "latency_s": 120}
+{"id": "d0000", "output": {"vendor_name": "Lokensa Consulting", "invoice_number": null, "invoice_date": "2026-05-07", "due_date": null, "currency": "EUR", "subtotal": 3514.58, "tax": 562.33, "total": 4076.91, "buyer_name": "Velta Trading Co."}, "error": null, "latency_s": 1.4805}
+{"id": "d0001", "output": {"vendor_name": "Tator Trading Co.", "invoice_number": "33540", "invoice_date": "2026-11-18", "due_date": "2027-01-02", "currency": "USD", "subtotal": 695.52, "tax": 34.78, "total": 730.3, "buyer_name": "Opbra Supplies Ltd"}, "error": null, "latency_s": 5.2942}
+{"id": "d0002", "output": {"vendor_name": "Kenlo Works", "invoice_number": "14354", "invoice_date": "2026-10-31", "due_date": "2026-12-15", "currency": "USD", "subtotal": 2745.88, "tax": 0.0, "total": 2745.88, "buyer_name": "Morisril Studio"}, "error": null, "latency_s": 4.719}
+{"id": "d0003", "output": {"vendor_name": "Brakenbra Logistics GmbH", "invoice_number": "INV-037625", "invoice_date": "2026-02-05", "due_date": "2026-03-07", "currency": "EUR", "subtotal": 84.25, "tax": 16.01, "total": 100.26, "buyer_name": "Drimor Trading Co."}, "error": null, "latency_s": 0.6929}
+{"id": "d0004", "output": {"vendor_name": "Mormorken Labs", "invoice_number": "#27869", "invoice_date": "2026-06-27", "due_date": "2026-07-04", "currency": "USD", "subtotal": 811.6, "tax": 162.32, "total": 973.92, "buyer_name": "Torbra Works"}, "error": null, "latency_s": 4.0583}
+{"id": "d0005", "output": {"vendor_name": "Driril Electrical", "invoice_number": "052965", "invoice_date": "2026-06-06", "due_date": "2026-08-05", "currency": "CAD", "subtotal": 1445.0, "tax": 231.2, "total": 1676.2, "buyer_name": "Isfen Partners LLC"}, "error": null, "latency_s": 0.9678}
+{"id": "d0006", "output": {"vendor_name": "Rilmor Works", "invoice_number": "F63761", "invoice_date": "2026-03-16", "due_date": "2026-04-30", "currency": "USD", "subtotal": 189.61, "tax": 9.48, "total": 199.09, "buyer_name": "Fenbra Works"}, "error": null, "latency_s": 0.7637}
+{"id": "d0007", "output": {"vendor_name": "Opqua Foods", "invoice_number": "060633", "invoice_date": "2026-01-30", "due_date": "2026-03-31", "currency": "EUR", "subtotal": 230.02, "tax": 23.0, "total": 253.02, "buyer_name": "Saopis Print House"}, "error": null, "latency_s": 6.0866}
+{"id": "d0008", "output": {"vendor_name": "Mortorop Hardware", "invoice_number": "41920", "invoice_date": "2026-09-20", "due_date": "2026-10-20", "currency": "EUR", "subtotal": 163.15, "tax": 0.0, "total": 163.15, "buyer_name": "Uxopsa Hardware"}, "error": null, "latency_s": 0.7259}
+{"id": "d0009", "output": {"vendor_name": "Rilmor Trading Co.", "invoice_number": "76174", "invoice_date": "2026-07-12", "due_date": "2026-09-10", "currency": "EUR", "subtotal": 711.62, "tax": 71.16, "total": 782.78, "buyer_name": "Moropken Consulting"}, "error": null, "latency_s": 0.8672}
+{"id": "d0010", "output": {"vendor_name": "Torop Trading Co.", "invoice_number": "INV-032029", "invoice_date": "2026-03-03", "due_date": "2026-05-02", "currency": "CAD", "subtotal": 986.43, "tax": 187.42, "total": 1173.85, "buyer_name": "Rilta Studio"}, "error": null, "latency_s": 1.1318}
+{"id": "d0011", "output": {"vendor_name": "Takenis Trading Co.", "invoice_number": "64994", "invoice_date": "2026-05-05", "due_date": "2026-06-04", "currency": "EUR", "subtotal": 5312.87, "tax": 850.06, "total": 6162.93, "buyer_name": "Uxan Electrical"}, "error": null, "latency_s": 0.81}
+{"id": "d0012", "output": {"vendor_name": "Brais Foods", "invoice_number": "INV-054206", "invoice_date": "2026-07-18", "due_date": "2026-07-25", "currency": "USD", "subtotal": 2004.9, "tax": 150.37, "total": 2155.27, "buyer_name": "Braquasa Partners LLC"}, "error": null, "latency_s": 1.2181}
+{"id": "d0013", "output": {"vendor_name": "Lota Print House", "invoice_number": null, "invoice_date": "2026-03-22", "due_date": null, "currency": "USD", "subtotal": 2116.78, "tax": 105.84, "total": 2222.62, "buyer_name": "Isanfen Foods"}, "error": null, "latency_s": 1.2293}
+{"id": "d0014", "output": {"vendor_name": "Opvel Trading Co.", "invoice_number": "019275", "invoice_date": "2026-01-03", "due_date": "2026-01-10", "currency": "USD", "subtotal": 4384.51, "tax": 328.84, "total": 4713.35, "buyer_name": "Isdrifen Electrical"}, "error": null, "latency_s": 1.9944}
+{"id": "d0015", "output": {"vendor_name": "Fenop Supplies Ltd", "invoice_number": "#94565", "invoice_date": "2026-08-06", "due_date": "2026-08-20", "currency": "USD", "subtotal": 2022.68, "tax": 404.54, "total": 2427.22, "buyer_name": "Loanmor Partners LLC"}, "error": null, "latency_s": 3.972}
+{"id": "d0016", "output": {"vendor_name": "Quabra Consulting", "invoice_number": "INV-35754", "invoice_date": "2026-08-18", "due_date": null, "currency": "USD", "subtotal": 233.69, "tax": 39.73, "total": 273.42, "buyer_name": "Uxquaop Works"}, "error": null, "latency_s": 0.6015}
+{"id": "d0017", "output": {"vendor_name": "Opan Supplies Ltd", "invoice_number": "88306", "invoice_date": "2026-09-09", "due_date": "2026-10-24", "currency": "EUR", "subtotal": 1382.1, "tax": 103.66, "total": 1485.76, "buyer_name": "Kenoplo Partners LLC"}, "error": null, "latency_s": 1.0537}
+{"id": "d0018", "output": {"vendor_name": "Rillo Foods", "invoice_number": "079885", "invoice_date": "2026-01-30", "due_date": "2026-02-06", "currency": "PKR", "subtotal": 1729.91, "tax": 129.74, "total": 1859.65, "buyer_name": "Rilvel Print House"}, "error": null, "latency_s": 4.6915}
+{"id": "d0019", "output": {"vendor_name": "Uxuxlo Consulting", "invoice_number": "INV-78374", "invoice_date": "2026-01-31", "due_date": "2026-02-14", "currency": "AUD", "subtotal": 580.64, "tax": 116.13, "total": 696.77, "buyer_name": "Braopdri Labs"}, "error": null, "latency_s": 1.9555}
+{"id": "d0020", "output": {"vendor_name": "Kentor Print House", "invoice_number": "F055565", "invoice_date": "2026-10-01", "due_date": "2026-10-31", "currency": "EUR", "subtotal": 1759.18, "tax": 334.24, "total": 2093.42, "buyer_name": "Uxqua Labs"}, "error": null, "latency_s": 0.6573}
+{"id": "d0021", "output": {"vendor_name": "Fenuxqua Supplies Ltd", "invoice_number": "81808", "invoice_date": "2026-04-04", "due_date": "2026-04-11", "currency": "USD", "subtotal": 231.54, "tax": 17.37, "total": 248.91, "buyer_name": "Anlo Studio"}, "error": null, "latency_s": 0.7903}
+{"id": "d0022", "output": {"vendor_name": "Optadri Labs", "invoice_number": "25699", "invoice_date": "2026-04-15", "due_date": "2026-04-29", "currency": "CAD", "subtotal": 4920.06, "tax": 492.01, "total": 5412.07, "buyer_name": "Anvel Partners LLC"}, "error": null, "latency_s": 0.8873}
+{"id": "d0023", "output": {"vendor_name": "Antorril Electrical", "invoice_number": "F30151", "invoice_date": "2026-04-27", "due_date": "2026-06-11", "currency": "GBP", "subtotal": 3314.04, "tax": 331.4, "total": 3645.44, "buyer_name": "Anop Logistics GmbH"}, "error": null, "latency_s": 2.9472}
+{"id": "d0024", "output": {"vendor_name": "Bramormor Labs", "invoice_number": "027134", "invoice_date": "2026-04-07", "due_date": "2026-05-22", "currency": "GBP", "subtotal": 7140.3, "tax": 535.52, "total": 7675.82, "buyer_name": "Drivelis Foods"}, "error": null, "latency_s": 3.9331}
+{"id": "d0025", "output": {"vendor_name": "Brata Logistics GmbH", "invoice_number": "#27175", "invoice_date": "2026-02-27", "due_date": null, "currency": "USD", "subtotal": 872.67, "tax": 148.35, "total": 1021.02, "buyer_name": "Savelfen Trading Co."}, "error": null, "latency_s": 6.7587}
+{"id": "d0026", "output": {"vendor_name": "Fenop Partners LLC", "invoice_number": "INV-052219", "invoice_date": "2026-09-24", "due_date": "2026-11-08", "currency": "EUR", "subtotal": 4995.67, "tax": 0.0, "total": 4995.67, "buyer_name": "Isquator Print House"}, "error": null, "latency_s": 0.6767}
+{"id": "d0027", "output": {"vendor_name": "Morlosa Consulting", "invoice_number": null, "invoice_date": "2026-08-28", "due_date": null, "currency": "EUR", "subtotal": 1124.76, "tax": 191.21, "total": 1315.97, "buyer_name": "Loken Consulting"}, "error": null, "latency_s": 0.7016}
+{"id": "d0028", "output": {"vendor_name": "Taoptor Logistics GmbH", "invoice_number": "INV-030365", "invoice_date": "2026-03-11", "due_date": "2026-05-10", "currency": "USD", "subtotal": 1745.81, "tax": 87.29, "total": 1833.1, "buyer_name": "Driril Electrical"}, "error": null, "latency_s": 1.1556}
+{"id": "d0029", "output": {"vendor_name": "Kentorvel Consulting", "invoice_number": "040065", "invoice_date": "2026-10-19", "due_date": "2026-12-03", "currency": "PKR", "subtotal": 1609.55, "tax": 321.91, "total": 1931.46, "buyer_name": "Morsa Studio"}, "error": null, "latency_s": 0.7215}
+{"id": "d0030", "output": {"vendor_name": "Loopta Studio", "invoice_number": "F93544", "invoice_date": "2026-05-04", "due_date": "2026-07-03", "currency": "GBP", "subtotal": 1113.39, "tax": 0.0, "total": 1113.39, "buyer_name": "Lofen Works"}, "error": null, "latency_s": 0.7192}
+{"id": "d0031", "output": {"vendor_name": "Taloop Logistics GmbH", "invoice_number": "F81914", "invoice_date": "2026-07-20", "due_date": "2026-09-18", "currency": "USD", "subtotal": 77.7, "tax": 0.0, "total": 77.7, "buyer_name": "Morken Print House"}, "error": null, "latency_s": 0.7283}
+{"id": "d0032", "output": {"vendor_name": "Mortor Foods", "invoice_number": null, "invoice_date": "2026-12-25", "due_date": null, "currency": "EUR", "subtotal": 1516.9, "tax": 113.77, "total": 1630.67, "buyer_name": "Sakenbra Logistics GmbH"}, "error": null, "latency_s": 0.6255}
+{"id": "d0033", "output": {"vendor_name": "Quasais Supplies Ltd", "invoice_number": "F26521", "invoice_date": "2026-01-13", "due_date": "2026-01-20", "currency": "GBP", "subtotal": 130.79, "tax": 6.54, "total": 137.33, "buyer_name": "Uxsamor Studio"}, "error": null, "latency_s": 6.3839}
+{"id": "d0034", "output": {"vendor_name": "Lomorfen Consulting", "invoice_number": "47683", "invoice_date": "2026-08-11", "due_date": "2026-08-25", "currency": "EUR", "subtotal": 458.54, "tax": 91.71, "total": 550.25, "buyer_name": "Tavel Consulting"}, "error": null, "latency_s": 4.3667}
+{"id": "d0035", "output": {"vendor_name": "Rilmor  Print House", "invoice_number": "INV-86013", "invoice_date": "2026-01-30", "due_date": "2026-03-01", "currency": "GBP", "subtotal": 1145.63, "tax": 0.0, "total": 1145.63, "buyer_name": "Losator Labs"}, "error": null, "latency_s": 0.7417}
+{"id": "d0036", "output": {"vendor_name": "Brator Supplies Ltd", "invoice_number": "2026/77845", "invoice_date": "2026-06-17", "due_date": "2026-08-16", "currency": "GBP", "subtotal": 4650.81, "tax": 790.64, "total": 5441.45, "buyer_name": "Drimorta Hardware"}, "error": null, "latency_s": 1.2586}
+{"id": "d0037", "output": {"vendor_name": "Velrilken Labs", "invoice_number": null, "invoice_date": "2026-04-09", "due_date": null, "currency": "USD", "subtotal": 934.95, "tax": 177.64, "total": 1112.59, "buyer_name": "Vellois Studio"}, "error": null, "latency_s": 1.0354}
+{"id": "d0038", "output": {"vendor_name": "Opquaux Electrical", "invoice_number": "INV-98421", "invoice_date": "2026-02-09", "due_date": "2026-02-23", "currency": "EUR", "subtotal": 525.28, "tax": 26.26, "total": 551.54, "buyer_name": "Quatorlo Logistics GmbH"}, "error": null, "latency_s": 1.0447}
+{"id": "d0039", "output": {"vendor_name": "Islo Electrical", "invoice_number": "2026/16906", "invoice_date": "2026-06-04", "due_date": "2026-06-11", "currency": "EUR", "subtotal": 3694.84, "tax": 628.12, "total": 4322.96, "buyer_name": "Antaken Works"}, "error": null, "latency_s": 0.8509}
+{"id": "d0040", "output": {"vendor_name": "Sais Labs", "invoice_number": "2026/1127", "invoice_date": "2026-09-27", "due_date": "2026-10-11", "currency": "EUR", "subtotal": 1120.99, "tax": 179.36, "total": 1300.35, "buyer_name": "Riloptor Supplies Ltd"}, "error": null, "latency_s": 0.6912}
+{"id": "d0041", "output": {"vendor_name": "Opkenmor Partners LLC", "invoice_number": "2026/7337", "invoice_date": "2026-02-26", "due_date": "2026-03-05", "currency": "EUR", "subtotal": 348.03, "tax": 17.4, "total": 365.43, "buyer_name": "Morril Supplies Ltd"}, "error": null, "latency_s": 0.689}
+{"id": "d0042", "output": {"vendor_name": "Qualois Trading Co.", "invoice_number": "#51270", "invoice_date": "2026-11-03", "due_date": "2026-12-03", "currency": "EUR", "subtotal": 143.74, "tax": 28.75, "total": 172.49, "buyer_name": "Brator Logistics GmbH"}, "error": null, "latency_s": 0.7849}
+{"id": "d0043", "output": {"vendor_name": "Quabra Print House", "invoice_number": "INV-70722", "invoice_date": "2026-11-13", "due_date": "2026-12-13", "currency": "PKR", "subtotal": 1762.41, "tax": 132.18, "total": 1894.59, "buyer_name": "Taux Supplies Ltd"}, "error": null, "latency_s": 1.3908}
+{"id": "d0044", "output": {"vendor_name": "Anfen Logistics GmbH", "invoice_number": "094639", "invoice_date": "2026-07-12", "due_date": "2026-08-11", "currency": "GBP", "subtotal": 553.9, "tax": 88.62, "total": 642.52, "buyer_name": "Driloan Trading Co."}, "error": null, "latency_s": 0.5916}
+{"id": "d0045", "output": {"vendor_name": "Antor Studio", "invoice_number": "INV-034564", "invoice_date": "2026-08-07", "due_date": "2026-09-06", "currency": "EUR", "subtotal": 5436.56, "tax": 1032.95, "total": 6469.51, "buyer_name": "Torqua Partners LLC"}, "error": null, "latency_s": 0.7303}
+{"id": "d0046", "output": {"vendor_name": "Quator Partners LLC", "invoice_number": "INV-065555", "invoice_date": "2026-10-19", "due_date": "2026-10-26", "currency": "GBP", "subtotal": 1757.05, "tax": 333.84, "total": 2090.89, "buyer_name": "Loan Works"}, "error": null, "latency_s": 2.1167}
+{"id": "d0047", "output": {"vendor_name": "Isril Consulting", "invoice_number": "F64832", "invoice_date": "2026-02-27", "due_date": "2026-03-13", "currency": "GBP", "subtotal": 3192.87, "tax": 0.0, "total": 3192.87, "buyer_name": "Tasa Trading Co."}, "error": null, "latency_s": 0.5915}
+{"id": "d0048", "output": {"vendor_name": "Opbraqua Partners LLC", "invoice_number": "28732", "invoice_date": "2026-09-18", "due_date": "2026-10-18", "currency": "EUR", "subtotal": 330.99, "tax": 52.96, "total": 383.95, "buyer_name": "Veldri Hardware"}, "error": null, "latency_s": 1.4555}
+{"id": "d0049", "output": {"vendor_name": "Samorta Supplies Ltd", "invoice_number": "INV-045905", "invoice_date": "2026-03-22", "due_date": "2026-03-29", "currency": "PKR", "subtotal": 7885.23, "tax": 0.0, "total": 7885.23, "buyer_name": "Fenismor Print House"}, "error": null, "latency_s": 3.8651}
+{"id": "d0050", "output": {"vendor_name": "Quator Supplies Ltd", "invoice_number": "INV-60176", "invoice_date": "2026-06-13", "due_date": "2026-06-27", "currency": "GBP", "subtotal": 200.74, "tax": 34.13, "total": 234.87, "buyer_name": "Optaop Labs"}, "error": null, "latency_s": 0.848}
+{"id": "d0051", "output": {"vendor_name": "Fenopril Electrical", "invoice_number": "INV-074932", "invoice_date": "2026-01-26", "due_date": "2026-03-27", "currency": "EUR", "subtotal": 2044.44, "tax": 408.89, "total": 2453.33, "buyer_name": "Toropan Logistics GmbH"}, "error": null, "latency_s": 1.1372}
+{"id": "d0052", "output": {"vendor_name": "Quatoran Hardware", "invoice_number": "INV-69480", "invoice_date": "2026-06-28", "due_date": null, "currency": "CAD", "subtotal": 6475.87, "tax": 1036.14, "total": 7512.01, "buyer_name": "Torbra Logistics GmbH"}, "error": null, "latency_s": 1.3314}
+{"id": "d0053", "output": {"vendor_name": "Lofen Studio", "invoice_number": "INV-15930", "invoice_date": "2026-11-19", "due_date": "2026-11-26", "currency": "AUD", "subtotal": 268.09, "tax": 26.81, "total": 294.9, "buyer_name": "Drisaqua Print House"}, "error": null, "latency_s": 0.8656}
+{"id": "d0054", "output": {"vendor_name": "Morop Print House", "invoice_number": null, "invoice_date": "2026-10-29", "due_date": null, "currency": "AUD", "subtotal": 1312.72, "tax": 210.04, "total": 1522.76, "buyer_name": "Kenvelta Studio"}, "error": null, "latency_s": 0.8138}
+{"id": "d0055", "output": {"vendor_name": "Velril Labs", "invoice_number": "#23570", "invoice_date": "2026-11-13", "due_date": "2026-12-13", "currency": "GBP", "subtotal": 731.92, "tax": 146.38, "total": 878.3, "buyer_name": "Rillo Trading Co."}, "error": null, "latency_s": 0.7845}
+{"id": "d0056", "output": {"vendor_name": "Braux Labs", "invoice_number": "INV-18638", "invoice_date": "2026-09-22", "due_date": "2026-10-22", "currency": "USD", "subtotal": 2187.35, "tax": 0.0, "total": 2187.35, "buyer_name": "Lolo Foods"}, "error": null, "latency_s": 4.0935}
+{"id": "d0057", "output": {"vendor_name": "Uxuxril Foods", "invoice_number": null, "invoice_date": "2026-05-16", "due_date": null, "currency": "EUR", "subtotal": 158.89, "tax": 31.78, "total": 190.67, "buyer_name": "Veldri Print House"}, "error": null, "latency_s": 0.7408}
+{"id": "d0058", "output": {"vendor_name": "Uxdrian Studio", "invoice_number": "2026/31674", "invoice_date": "2026-02-12", "due_date": "2026-04-13", "currency": "EUR", "subtotal": 57.87, "tax": 9.84, "total": 67.71, "buyer_name": "Fenbraan Supplies Ltd"}, "error": null, "latency_s": 0.8362}
+{"id": "d0059", "output": {"vendor_name": "Drilo Consulting", "invoice_number": "INV-32359", "invoice_date": "2026-04-18", "due_date": "2026-05-18", "currency": "EUR", "subtotal": 2300.05, "tax": 391.01, "total": 2691.06, "buyer_name": "Lotabra Labs"}, "error": null, "latency_s": 1.1657}
+{"id": "d0060", "output": {"vendor_name": "Quafen Print House", "invoice_number": null, "invoice_date": "2026-08-03", "due_date": null, "currency": "GBP", "subtotal": 8405.47, "tax": 420.27, "total": 8825.74, "buyer_name": "Quavelan Hardware"}, "error": null, "latency_s": 0.6982}
+{"id": "d0061", "output": {"vendor_name": "Uxsalo Studio", "invoice_number": "F047392", "invoice_date": "2026-07-10", "due_date": "2026-07-24", "currency": "EUR", "subtotal": 469.88, "tax": 23.49, "total": 493.37, "buyer_name": "Braanta Hardware"}, "error": null, "latency_s": 0.9797}
+{"id": "d0062", "output": {"vendor_name": "Rilis Trading Co.", "invoice_number": "2026/094276", "invoice_date": "2026-03-28", "due_date": "2026-04-27", "currency": "AUD", "subtotal": 1146.25, "tax": 217.79, "total": 1364.04, "buyer_name": "Sasa Foods"}, "error": null, "latency_s": 0.7574}
+{"id": "d0063", "output": {"vendor_name": "Driqua Labs", "invoice_number": "63074", "invoice_date": "2026-07-03", "due_date": "2026-08-17", "currency": "CAD", "subtotal": 562.84, "tax": 90.05, "total": 652.89, "buyer_name": "Quafen Trading Co."}, "error": null, "latency_s": 1.0952}
+{"id": "d0064", "output": {"vendor_name": "Taken Partners LLC", "invoice_number": "F7070", "invoice_date": "2026-07-22", "due_date": "2026-08-21", "currency": "USD", "subtotal": 1197.92, "tax": 227.6, "total": 1425.52, "buyer_name": "Taop Print House"}, "error": null, "latency_s": 0.8805}
+{"id": "d0065", "output": {"vendor_name": "Driisvel Hardware", "invoice_number": "#26501", "invoice_date": "2026-10-27", "due_date": "2026-12-11", "currency": "EUR", "subtotal": 914.44, "tax": 0.0, "total": 914.44, "buyer_name": "Driril Logistics GmbH"}, "error": null, "latency_s": 1.611}
+{"id": "d0066", "output": {"vendor_name": "Uxuxan Partners LLC", "invoice_number": "22122", "invoice_date": "2026-01-21", "due_date": "2026-01-28", "currency": "GBP", "subtotal": 470.1, "tax": 47.01, "total": 517.11, "buyer_name": "Uxkentor Hardware"}, "error": null, "latency_s": 5.0487}
+{"id": "d0067", "output": {"vendor_name": "Drita Trading Co.", "invoice_number": "INV-15842", "invoice_date": "2026-07-31", "due_date": "2026-09-29", "currency": "GBP", "subtotal": 7871.16, "tax": 393.56, "total": 8264.72, "buyer_name": "Uxrilken Consulting"}, "error": null, "latency_s": 3.1135}
+{"id": "d0068", "output": {"vendor_name": "Morlosa Electrical", "invoice_number": "95968", "invoice_date": "2026-08-13", "due_date": "2026-10-12", "currency": "EUR", "subtotal": 3593.11, "tax": 718.62, "total": 4311.73, "buyer_name": "Quadri Consulting"}, "error": null, "latency_s": 0.6872}
+{"id": "d0069", "output": {"vendor_name": "Uxtorlo Partners LLC", "invoice_number": "89250", "invoice_date": "2026-11-19", "due_date": null, "currency": "EUR", "subtotal": 1044.95, "tax": 177.64, "total": 1222.59, "buyer_name": "Rilop Electrical"}, "error": null, "latency_s": 4.2423}
+{"id": "d0070", "output": {"vendor_name": "Saop Trading Co.", "invoice_number": "65952", "invoice_date": "2026-11-29", "due_date": "2026-12-06", "currency": "EUR", "subtotal": 4174.52, "tax": 313.09, "total": 4487.61, "buyer_name": "Loan Labs"}, "error": null, "latency_s": 2.095}
+{"id": "d0071", "output": {"vendor_name": "Uxken Electrical", "invoice_number": "F12690", "invoice_date": "2026-04-11", "due_date": "2026-04-18", "currency": "CAD", "subtotal": 1902.18, "tax": 380.44, "total": 2282.62, "buyer_name": "Toranqua Foods"}, "error": null, "latency_s": 0.7664}
+{"id": "d0072", "output": {"vendor_name": "Taqua Logistics GmbH", "invoice_number": "#49119", "invoice_date": "2026-02-14", "due_date": "2026-03-31", "currency": "AUD", "subtotal": 5837.57, "tax": 934.01, "total": 6771.58, "buyer_name": "Anloril Works"}, "error": null, "latency_s": 5.2295}
+{"id": "d0073", "output": {"vendor_name": "Taopfen Logistics GmbH", "invoice_number": null, "invoice_date": "2026-07-06", "due_date": null, "currency": "EUR", "subtotal": 483.46, "tax": 24.17, "total": 507.63, "buyer_name": "Rildri Labs"}, "error": null, "latency_s": 0.8583}
+{"id": "d0074", "output": {"vendor_name": "Velopdri Supplies Ltd", "invoice_number": "F076748", "invoice_date": "2026-12-11", "due_date": "2026-12-18", "currency": "GBP", "subtotal": 340.85, "tax": 68.17, "total": 409.02, "buyer_name": "Kenis Labs"}, "error": null, "latency_s": 0.6573}
+{"id": "d0075", "output": {"vendor_name": "Veltor Foods", "invoice_number": "083819", "invoice_date": "2026-11-10", "due_date": "2026-12-25", "currency": "GBP", "subtotal": 2590.38, "tax": 518.08, "total": 3108.46, "buyer_name": "Ansa Hardware"}, "error": null, "latency_s": 0.4906}
+{"id": "d0076", "output": {"vendor_name": "Quaisop Labs", "invoice_number": "2026/37514", "invoice_date": "2026-02-19", "due_date": "2026-03-21", "currency": "USD", "subtotal": 1999.86, "tax": 339.98, "total": 2339.84, "buyer_name": "Morken Foods"}, "error": null, "latency_s": 0.7237}
+{"id": "d0077", "output": {"vendor_name": "Quakenmor Partners LLC", "invoice_number": "52884", "invoice_date": "2026-12-16", "due_date": "2027-01-30", "currency": "CAD", "subtotal": 1727.11, "tax": 276.34, "total": 2003.45, "buyer_name": "Quamor Works"}, "error": null, "latency_s": 1.1179}
+{"id": "d0078", "output": {"vendor_name": "Bradri Studio", "invoice_number": "011122", "invoice_date": "2026-01-16", "due_date": "2026-02-15", "currency": "PKR", "subtotal": 2488.66, "tax": 124.43, "total": 2613.09, "buyer_name": "Kenopvel Labs"}, "error": null, "latency_s": 4.8795}
+{"id": "d0079", "output": {"vendor_name": "Opbra Studio", "invoice_number": "INV-058265", "invoice_date": "2026-01-25", "due_date": "2026-03-26", "currency": "EUR", "subtotal": 2561.36, "tax": 409.82, "total": 2971.18, "buyer_name": "Kenlo Print House"}, "error": null, "latency_s": 3.953}
+{"id": "d0080", "output": {"vendor_name": "Driis Partners LLC", "invoice_number": "008007", "invoice_date": "2026-09-23", "due_date": "2026-11-22", "currency": "EUR", "subtotal": 1118.24, "tax": 83.87, "total": 1202.11, "buyer_name": "Kenken Electrical"}, "error": null, "latency_s": 5.0524}
+{"id": "d0081", "output": {"vendor_name": "Kensasa Print House", "invoice_number": "2026/36819", "invoice_date": "2026-03-17", "due_date": "2026-05-01", "currency": "USD", "subtotal": 1992.95, "tax": 398.59, "total": 2391.54, "buyer_name": "Tataken Studio"}, "error": null, "latency_s": 1.1358}
+{"id": "d0082", "output": {"vendor_name": "Morken Studio", "invoice_number": "023498", "invoice_date": "2026-03-13", "due_date": "2026-04-12", "currency": "USD", "subtotal": 802.44, "tax": 40.12, "total": 842.56, "buyer_name": "Quaquaqua Print House"}, "error": null, "latency_s": 1.6109}
+{"id": "d0083", "output": {"vendor_name": "Savelfen Electrical", "invoice_number": "#30274", "invoice_date": "2026-10-14", "due_date": "2026-11-28", "currency": "PKR", "subtotal": 1188.61, "tax": 0.0, "total": 1188.61, "buyer_name": "Anqua Hardware"}, "error": null, "latency_s": 3.6812}
+{"id": "d0084", "output": {"vendor_name": "Brakenux Logistics GmbH", "invoice_number": "2026/39937", "invoice_date": "2026-10-03", "due_date": "2026-10-10", "currency": "AUD", "subtotal": 5675.67, "tax": 964.86, "total": 6640.53, "buyer_name": "Brarilux Works"}, "error": null, "latency_s": 3.0671}
+{"id": "d0085", "output": {"vendor_name": "Veltor Logistics GmbH", "invoice_number": "77325", "invoice_date": "2026-07-24", "due_date": "2026-08-23", "currency": "USD", "subtotal": 1310.94, "tax": 209.75, "total": 1520.69, "buyer_name": "Fenanbra Studio"}, "error": null, "latency_s": 0.6837}
+{"id": "d0086", "output": {"vendor_name": "Saistor Print House", "invoice_number": "F66483", "invoice_date": "2026-02-18", "due_date": "2026-03-04", "currency": "GBP", "subtotal": 315.18, "tax": 23.64, "total": 338.82, "buyer_name": "Rilvel Foods"}, "error": null, "latency_s": 0.9823}
+{"id": "d0087", "output": {"vendor_name": "Tadri Supplies Ltd", "invoice_number": "2026/92869", "invoice_date": "2026-02-06", "due_date": "2026-04-07", "currency": "GBP", "subtotal": 803.82, "tax": 40.19, "total": 844.01, "buyer_name": "Fenril Trading Co."}, "error": null, "latency_s": 0.6526}
+{"id": "d0088", "output": {"vendor_name": "Driopop Hardware", "invoice_number": "F27368", "invoice_date": "2026-11-02", "due_date": "2027-01-01", "currency": "EUR", "subtotal": 98.28, "tax": 7.37, "total": 105.65, "buyer_name": "Loop Works"}, "error": null, "latency_s": 1.1123}
+{"id": "d0089", "output": {"vendor_name": "Torqua Foods", "invoice_number": "2026/32380", "invoice_date": "2026-02-27", "due_date": "2026-03-06", "currency": "GBP", "subtotal": 266.63, "tax": 45.33, "total": 311.96, "buyer_name": "Opfen Studio"}, "error": null, "latency_s": 1.3329}
+{"id": "d0090", "output": {"vendor_name": "Kenbradri Labs", "invoice_number": "INV-046959", "invoice_date": "2026-09-26", "due_date": "2026-10-03", "currency": "USD", "subtotal": 702.28, "tax": 52.67, "total": 754.95, "buyer_name": "Kenopop Logistics GmbH"}, "error": null, "latency_s": 4.5643}
+{"id": "d0091", "output": {"vendor_name": "Opopsa Print House", "invoice_number": "INV-18031", "invoice_date": "2026-11-24", "due_date": "2026-12-24", "currency": "AUD", "subtotal": 427.14, "tax": 81.16, "total": 508.3, "buyer_name": "Loril Logistics GmbH"}, "error": null, "latency_s": 0.6476}
+{"id": "d0092", "output": {"vendor_name": "Fenux Labs", "invoice_number": "2026/095384", "invoice_date": "2026-05-10", "due_date": "2026-06-09", "currency": "CAD", "subtotal": 4696.61, "tax": 352.25, "total": 5048.86, "buyer_name": "Lodri Studio"}, "error": null, "latency_s": 1.84}
+{"id": "d0093", "output": {"vendor_name": "Anan Foods", "invoice_number": "INV-050481", "invoice_date": "2026-01-19", "due_date": "2026-03-05", "currency": "GBP", "subtotal": 1841.01, "tax": 349.79, "total": 2190.8, "buyer_name": "Kendriken Supplies Ltd"}, "error": null, "latency_s": 0.6627}
+{"id": "d0094", "output": {"vendor_name": "Anril Supplies Ltd", "invoice_number": "F60606", "invoice_date": "2026-07-15", "due_date": "2026-08-14", "currency": "EUR", "subtotal": 2207.55, "tax": 353.21, "total": 2560.76, "buyer_name": "Taan Consulting"}, "error": null, "latency_s": 4.0738}
+{"id": "d0095", "output": {"vendor_name": "Rildri Print House", "invoice_number": "17324", "invoice_date": "2026-10-21", "due_date": "2026-10-28", "currency": "PKR", "subtotal": 2107.46, "tax": 105.37, "total": 2212.83, "buyer_name": "Uxta Foods"}, "error": null, "latency_s": 4.6262}
+{"id": "d0096", "output": {"vendor_name": "Torqua Print House", "invoice_number": "37901", "invoice_date": "2026-08-27", "due_date": "2026-10-26", "currency": "GBP", "subtotal": 1278.82, "tax": 242.98, "total": 1521.8, "buyer_name": "Fendri Studio"}, "error": null, "latency_s": 3.0112}
+{"id": "d0097", "output": {"vendor_name": "Issaan Partners LLC", "invoice_number": "12211", "invoice_date": "2026-08-19", "due_date": "2026-09-18", "currency": "EUR", "subtotal": 517.58, "tax": 51.76, "total": 569.34, "buyer_name": "Optor Studio"}, "error": null, "latency_s": 0.6249}
+{"id": "d0098", "output": {"vendor_name": "Uxlomor Studio", "invoice_number": "F74626", "invoice_date": "2026-06-26", "due_date": null, "currency": "USD", "subtotal": 4997.93, "tax": 499.79, "total": 5497.72, "buyer_name": "Quamor Hardware"}, "error": null, "latency_s": 0.8656}
+{"id": "d0099", "output": {"vendor_name": "Morbrasa Studio", "invoice_number": "F22688", "invoice_date": "2026-12-14", "due_date": "2027-01-13", "currency": "EUR", "subtotal": 7384.72, "tax": 0.0, "total": 7384.72, "buyer_name": "Torsa Consulting"}, "error": null, "latency_s": 1.0358}
+{"id": "d0100", "output": {"vendor_name": "Braop Print House", "invoice_number": "#78439", "invoice_date": "2026-07-09", "due_date": "2026-07-16", "currency": "EUR", "subtotal": 840.32, "tax": 63.02, "total": 903.34, "buyer_name": "Tata Studio"}, "error": null, "latency_s": 0.7493}
+{"id": "d0101", "output": {"vendor_name": "Rilanux Consulting", "invoice_number": "#49037", "invoice_date": "2026-06-19", "due_date": "2026-07-19", "currency": "USD", "subtotal": 1218.83, "tax": 243.77, "total": 1462.6, "buyer_name": "Morbradri Consulting"}, "error": null, "latency_s": 0.7652}
+{"id": "d0102", "output": {"vendor_name": "Loqua Electrical", "invoice_number": "96719", "invoice_date": "2026-02-16", "due_date": "2026-03-02", "currency": "USD", "subtotal": 413.24, "tax": 78.52, "total": 491.76, "buyer_name": "Torlofen Foods"}, "error": null, "latency_s": 1.2583}
+{"id": "d0103", "output": {"vendor_name": "Braken Supplies Ltd", "invoice_number": "#39731", "invoice_date": "2026-08-29", "due_date": "2026-09-12", "currency": "AUD", "subtotal": 165.89, "tax": 26.54, "total": 192.43, "buyer_name": "Dritorvel Studio"}, "error": null, "latency_s": 0.6435}
+{"id": "d0104", "output": {"vendor_name": "Veldri Trading Co.", "invoice_number": "013096", "invoice_date": "2026-10-11", "due_date": "2026-11-25", "currency": "EUR", "subtotal": 2197.66, "tax": 164.82, "total": 2362.48, "buyer_name": "Kenanmor Supplies Ltd"}, "error": null, "latency_s": 0.9342}
+{"id": "d0105", "output": {"vendor_name": "Isop Foods", "invoice_number": "2026/089390", "invoice_date": "2026-08-13", "due_date": "2026-09-12", "currency": "GBP", "subtotal": 715.75, "tax": 135.99, "total": 851.74, "buyer_name": "Dritadri Hardware"}, "error": null, "latency_s": 5.1541}
+{"id": "d0106", "output": {"vendor_name": "Drita Foods", "invoice_number": "2026/062819", "invoice_date": "2026-09-14", "due_date": "2026-09-28", "currency": "EUR", "subtotal": 1341.82, "tax": 228.11, "total": 1569.93, "buyer_name": "Rilkenril Electrical"}, "error": null, "latency_s": 1.1198}
+{"id": "d0107", "output": {"vendor_name": "Isbradri Print House", "invoice_number": "2026/74000", "invoice_date": "2026-04-20", "due_date": "2026-06-04", "currency": "USD", "subtotal": 197.98, "tax": 31.68, "total": 229.66, "buyer_name": "Oplodri Trading Co."}, "error": null, "latency_s": 2.6068}
+{"id": "d0108", "output": {"vendor_name": "Uxdri Consulting", "invoice_number": "2026/068475", "invoice_date": "2026-01-27", "due_date": "2026-03-13", "currency": "EUR", "subtotal": 478.57, "tax": 35.89, "total": 514.46, "buyer_name": "Velken Supplies Ltd"}, "error": null, "latency_s": 0.7009}
+{"id": "d0109", "output": {"vendor_name": "Toruxsa Labs", "invoice_number": "F86593", "invoice_date": "2026-08-22", "due_date": "2026-10-21", "currency": "USD", "subtotal": 1390.32, "tax": 139.03, "total": 1529.35, "buyer_name": "Kensamor Partners LLC"}, "error": null, "latency_s": 0.5151}
+{"id": "d0110", "output": {"vendor_name": "Opril Logistics GmbH", "invoice_number": "2026/074294", "invoice_date": "2026-10-06", "due_date": "2026-10-13", "currency": "USD", "subtotal": 2066.81, "tax": 413.36, "total": 2480.17, "buyer_name": "Opuxta Studio"}, "error": null, "latency_s": 0.7879}
+{"id": "d0111", "output": {"vendor_name": "Rilsata Studio", "invoice_number": "F37659", "invoice_date": "2026-09-16", "due_date": "2026-09-23", "currency": "EUR", "subtotal": 8337.36, "tax": 1667.47, "total": 10004.83, "buyer_name": "Taril Partners LLC"}, "error": null, "latency_s": 3.2148}
+{"id": "d0112", "output": {"vendor_name": "Uxis Supplies Ltd", "invoice_number": "INV-52766", "invoice_date": "2026-11-24", "due_date": "2026-12-24", "currency": "EUR", "subtotal": 21.11, "tax": 2.11, "total": 23.22, "buyer_name": "Uxan Studio"}, "error": null, "latency_s": 0.654}
+{"id": "d0113", "output": {"vendor_name": "Uxmortor Trading Co.", "invoice_number": "23398", "invoice_date": "2026-05-15", "due_date": "2026-05-22", "currency": "AUD", "subtotal": 411.15, "tax": 82.23, "total": 493.38, "buyer_name": "Morril Partners LLC"}, "error": null, "latency_s": 3.8532}
+{"id": "d0114", "output": {"vendor_name": "Braril Foods", "invoice_number": "2026/052904", "invoice_date": "2026-09-28", "due_date": "2026-10-28", "currency": "USD", "subtotal": 2726.69, "tax": 436.27, "total": 3162.96, "buyer_name": "Fenvel Partners LLC"}, "error": null, "latency_s": 0.6986}
+{"id": "d0115", "output": {"vendor_name": "Kenquadri Logistics GmbH", "invoice_number": "29225", "invoice_date": "2026-03-17", "due_date": null, "currency": "EUR", "subtotal": 1868.6, "tax": 298.98, "total": 2167.58, "buyer_name": "Andri Logistics GmbH"}, "error": null, "latency_s": 1.0229}
+{"id": "d0116", "output": {"vendor_name": "Velrilfen Foods", "invoice_number": "#42870", "invoice_date": "2026-03-04", "due_date": "2026-04-03", "currency": "EUR", "subtotal": 2584.59, "tax": 491.07, "total": 3075.66, "buyer_name": "Mortordri Labs"}, "error": null, "latency_s": 6.4993}
+{"id": "d0117", "output": {"vendor_name": "Quauxken Logistics GmbH", "invoice_number": "2026/57359", "invoice_date": "2026-09-30", "due_date": "2026-11-14", "currency": "USD", "subtotal": 2643.94, "tax": 0.0, "total": 2643.94, "buyer_name": "Taopbra Works"}, "error": null, "latency_s": 0.8723}
+{"id": "d0118", "output": {"vendor_name": "Velvelan Print House", "invoice_number": "2026/30904", "invoice_date": "2026-07-01", "due_date": "2026-08-30", "currency": "AUD", "subtotal": 302.34, "tax": 51.4, "total": 353.74, "buyer_name": "Tordri Works"}, "error": null, "latency_s": 4.0645}
+{"id": "d0119", "output": {"vendor_name": "Torloan Studio", "invoice_number": "F095780", "invoice_date": "2026-09-09", "due_date": "2026-09-23", "currency": "USD", "subtotal": 1022.07, "tax": 51.1, "total": 1073.17, "buyer_name": "Torsa Supplies Ltd"}, "error": null, "latency_s": 0.7498}
+{"id": "d0120", "output": {"vendor_name": "Kentaux Works", "invoice_number": "65646", "invoice_date": "2026-02-21", "due_date": "2026-02-28", "currency": "EUR", "subtotal": 708.17, "tax": 70.82, "total": 778.99, "buyer_name": "Rilmor Consulting"}, "error": null, "latency_s": 0.6122}
+{"id": "d0121", "output": {"vendor_name": "Kenanlo Partners LLC", "invoice_number": "06599", "invoice_date": "2026-03-15", "due_date": "2026-04-14", "currency": "EUR", "subtotal": 2367.76, "tax": 0.0, "total": 2367.76, "buyer_name": "Opken Labs"}, "error": null, "latency_s": 4.0863}
+{"id": "d0122", "output": {"vendor_name": "Quakenlo Consulting", "invoice_number": "081749", "invoice_date": "2026-01-03", "due_date": "2026-03-04", "currency": "CAD", "subtotal": 4644.82, "tax": 348.36, "total": 4993.18, "buyer_name": "Velbra Print House"}, "error": null, "latency_s": 3.7641}
+{"id": "d0123", "output": {"vendor_name": "Isux Consulting", "invoice_number": "F25992", "invoice_date": "2026-10-24", "due_date": null, "currency": "EUR", "subtotal": 256.1, "tax": 25.61, "total": 281.71, "buyer_name": "Loqua Logistics GmbH"}, "error": null, "latency_s": 0.7294}
+{"id": "d0124", "output": {"vendor_name": "Tordrifen Labs", "invoice_number": "F74864", "invoice_date": "2026-12-26", "due_date": "2027-01-02", "currency": "CAD", "subtotal": 1032.29, "tax": 103.23, "total": 1135.52, "buyer_name": "Sabrafen Labs"}, "error": null, "latency_s": 0.7167}
+{"id": "d0125", "output": {"vendor_name": "Uxqua Studio", "invoice_number": "2026/21702", "invoice_date": "2026-07-07", "due_date": "2026-07-14", "currency": "PKR", "subtotal": 575.48, "tax": 92.08, "total": 667.56, "buyer_name": "Opbrais Electrical"}, "error": null, "latency_s": 0.6396}
+{"id": "d0126", "output": {"vendor_name": "Issalo Print House", "invoice_number": "29046", "invoice_date": "2026-07-09", "due_date": "2026-08-23", "currency": "EUR", "subtotal": 409.29, "tax": 65.49, "total": 474.78, "buyer_name": "Mordri Supplies Ltd"}, "error": null, "latency_s": 0.565}
+{"id": "d0127", "output": {"vendor_name": "Bramorken Studio", "invoice_number": "F25462", "invoice_date": "2026-12-05", "due_date": "2027-01-04", "currency": "USD", "subtotal": 889.76, "tax": 44.49, "total": 934.25, "buyer_name": "Tortabra Studio"}, "error": null, "latency_s": 0.7458}
+{"id": "d0128", "output": {"vendor_name": "Antamor Trading Co.", "invoice_number": "67108", "invoice_date": "2026-04-17", "due_date": "2026-06-16", "currency": "USD", "subtotal": 2233.93, "tax": 424.45, "total": 2658.38, "buyer_name": "Antator Hardware"}, "error": null, "latency_s": 0.9112}
+{"id": "d0129", "output": {"vendor_name": "Driril Foods", "invoice_number": "74921", "invoice_date": "2026-09-07", "due_date": "2026-10-22", "currency": "AUD", "subtotal": 166.19, "tax": 26.59, "total": 192.78, "buyer_name": "Toropmor Studio"}, "error": null, "latency_s": 0.5808}
+{"id": "d0130", "output": {"vendor_name": "Fenmoran Studio", "invoice_number": "F87300", "invoice_date": "2026-11-10", "due_date": "2026-11-17", "currency": "GBP", "subtotal": 93.05, "tax": 6.98, "total": 100.03, "buyer_name": "Drilo Consulting"}, "error": null, "latency_s": 4.9754}
+{"id": "d0131", "output": {"vendor_name": "Kenan Hardware", "invoice_number": "INV-002808", "invoice_date": "2026-04-02", "due_date": "2026-04-09", "currency": "GBP", "subtotal": 588.28, "tax": 94.12, "total": 682.4, "buyer_name": "Rilrilis Works"}, "error": null, "latency_s": 0.9185}
+{"id": "d0132", "output": {"vendor_name": "Tadribra Hardware", "invoice_number": null, "invoice_date": "2026-02-05", "due_date": null, "currency": "GBP", "subtotal": 1796.96, "tax": 287.51, "total": 2084.47, "buyer_name": "Driistor Logistics GmbH"}, "error": null, "latency_s": 3.5407}
+{"id": "d0133", "output": {"vendor_name": "Loopken Print House", "invoice_number": "2026/53945", "invoice_date": "2026-08-07", "due_date": "2026-09-06", "currency": "CAD", "subtotal": 1802.22, "tax": 360.44, "total": 2162.66, "buyer_name": "Fensalo Works"}, "error": null, "latency_s": 2.6664}
+{"id": "d0134", "output": {"vendor_name": "Taken Works", "invoice_number": "2026/042199", "invoice_date": "2026-01-10", "due_date": "2026-01-17", "currency": "EUR", "subtotal": 3569.1, "tax": 606.75, "total": 4175.85, "buyer_name": "Tortoris Partners LLC"}, "error": null, "latency_s": 0.7348}
+{"id": "d0135", "output": {"vendor_name": "Uxbra Consulting", "invoice_number": "F065651", "invoice_date": "2026-05-08", "due_date": "2026-06-07", "currency": "CAD", "subtotal": 1900.02, "tax": 323.0, "total": 2223.02, "buyer_name": "Braopis Hardware"}, "error": null, "latency_s": 14.8133}
+{"id": "d0136", "output": {"vendor_name": "Losa Consulting", "invoice_number": "INV-023285", "invoice_date": "2026-03-13", "due_date": "2026-03-20", "currency": "AUD", "subtotal": 1476.27, "tax": 250.97, "total": 1727.24, "buyer_name": "Velisbra Partners LLC"}, "error": null, "latency_s": 1.4933}
+{"id": "d0137", "output": {"vendor_name": "Moranken Hardware", "invoice_number": null, "invoice_date": "2026-11-19", "due_date": null, "currency": "USD", "subtotal": 1562.01, "tax": 265.54, "total": 1827.55, "buyer_name": "Uxquaan Partners LLC"}, "error": null, "latency_s": 0.7539}
+{"id": "d0138", "output": {"vendor_name": "Sadri Supplies Ltd", "invoice_number": "#00555", "invoice_date": "2026-11-22", "due_date": "2026-12-22", "currency": "EUR", "subtotal": 855.63, "tax": 42.78, "total": 898.41, "buyer_name": "Fenfenmor Consulting"}, "error": null, "latency_s": 1.4345}
+{"id": "d0139", "output": {"vendor_name": "Oplo Consulting", "invoice_number": null, "invoice_date": "2026-12-10", "due_date": null, "currency": "EUR", "subtotal": 1323.19, "tax": 132.32, "total": 1455.51, "buyer_name": "Taan Works"}, "error": null, "latency_s": 0.6593}
+{"id": "d0140", "output": {"vendor_name": "Opsa Partners LLC", "invoice_number": null, "invoice_date": "2026-04-22", "due_date": null, "currency": "EUR", "subtotal": 6003.8, "tax": 450.29, "total": 6454.09, "buyer_name": "Kendri Labs"}, "error": null, "latency_s": 1.029}
+{"id": "d0141", "output": {"vendor_name": "Anken Logistics GmbH", "invoice_number": "#083140", "invoice_date": "2026-05-05", "due_date": "2026-06-19", "currency": "EUR", "subtotal": 2399.51, "tax": 455.91, "total": 2855.42, "buyer_name": "Riltor Print House"}, "error": null, "latency_s": 0.7315}
+{"id": "d0142", "output": {"vendor_name": "Lotorsa Consulting", "invoice_number": "F004042", "invoice_date": "2026-01-15", "due_date": "2026-02-14", "currency": "EUR", "subtotal": 415.8, "tax": 79.0, "total": 494.8, "buyer_name": "Anis Hardware"}, "error": null, "latency_s": 1.5165}
+{"id": "d0143", "output": {"vendor_name": "Drianan Hardware", "invoice_number": null, "invoice_date": "2026-04-21", "due_date": null, "currency": "EUR", "subtotal": 4024.84, "tax": 201.24, "total": 4226.08, "buyer_name": "Velux Consulting"}, "error": null, "latency_s": 0.6507}
+{"id": "d0144", "output": {"vendor_name": "Fenqua Works", "invoice_number": null, "invoice_date": "2026-11-30", "due_date": null, "currency": "AUD", "subtotal": 1835.8, "tax": 312.09, "total": 2147.89, "buyer_name": "Drilomor Studio"}, "error": null, "latency_s": 2.1423}
+{"id": "d0145", "output": {"vendor_name": "Driux Logistics GmbH", "invoice_number": "INV-019664", "invoice_date": "2026-08-20", "due_date": null, "currency": "PKR", "subtotal": 7056.0, "tax": 529.2, "total": 7585.2, "buyer_name": "Opop Labs"}, "error": null, "latency_s": 1.0531}
+{"id": "d0146", "output": {"vendor_name": "Saopis Trading Co.", "invoice_number": "F69685", "invoice_date": "2026-01-16", "due_date": null, "currency": "EUR", "subtotal": 1018.85, "tax": 101.89, "total": 1120.74, "buyer_name": "Fenmorop Print House"}, "error": null, "latency_s": 0.9922}
+{"id": "d0147", "output": {"vendor_name": "Quamor Partners LLC", "invoice_number": "026440", "invoice_date": "2026-02-27", "due_date": "2026-04-13", "currency": "GBP", "subtotal": 1511.34, "tax": 0.0, "total": 1511.34, "buyer_name": "Dritor Works"}, "error": null, "latency_s": 0.6721}
+{"id": "d0148", "output": {"vendor_name": "Sasabra Print House", "invoice_number": "#066296", "invoice_date": "2026-06-15", "due_date": "2026-06-22", "currency": "PKR", "subtotal": 1799.37, "tax": 134.95, "total": 1934.32, "buyer_name": "Ankenvel Studio"}, "error": null, "latency_s": 3.7153}
+{"id": "d0149", "output": {"vendor_name": "Rilqua Hardware", "invoice_number": "2026/57038", "invoice_date": "2026-11-24", "due_date": "2026-12-01", "currency": "GBP", "subtotal": 953.1, "tax": 162.03, "total": 1115.13, "buyer_name": "Antorop Supplies Ltd"}, "error": null, "latency_s": 1.8233}
+{"id": "d0150", "output": {"vendor_name": "Opisux Consulting", "invoice_number": "INV-34241", "invoice_date": "2026-10-08", "due_date": "2026-10-15", "currency": "PKR", "subtotal": 3163.26, "tax": 237.24, "total": 3400.5, "buyer_name": "Loril Labs"}, "error": null, "latency_s": 0.56}
+{"id": "d0151", "output": {"vendor_name": "Anissa Consulting", "invoice_number": null, "invoice_date": "2026-03-28", "due_date": null, "currency": "USD", "subtotal": 18.82, "tax": 3.76, "total": 22.58, "buyer_name": "Opop Studio"}, "error": null, "latency_s": 2.457}
+{"id": "d0152", "output": {"vendor_name": "Kenkenvel Hardware", "invoice_number": "2026/030507", "invoice_date": "2026-10-09", "due_date": "2026-12-08", "currency": "GBP", "subtotal": 412.81, "tax": 20.64, "total": 433.45, "buyer_name": "Opan Works"}, "error": null, "latency_s": 1.1575}
+{"id": "d0153", "output": {"vendor_name": "Kenan Print House", "invoice_number": "INV-53703", "invoice_date": "2026-01-14", "due_date": "2026-02-13", "currency": "GBP", "subtotal": 4452.46, "tax": 222.62, "total": 4675.08, "buyer_name": "Bradrifen Works"}, "error": null, "latency_s": 0.8344}
+{"id": "d0154", "output": {"vendor_name": "Fenopta Partners LLC", "invoice_number": null, "invoice_date": "2026-04-24", "due_date": null, "currency": "GBP", "subtotal": 599.55, "tax": 101.92, "total": 701.47, "buyer_name": "Velop Hardware"}, "error": null, "latency_s": 1.2727}
+{"id": "d0155", "output": {"vendor_name": "Uxanlo Consulting", "invoice_number": null, "invoice_date": "2026-12-08", "due_date": null, "currency": "CAD", "subtotal": 3332.13, "tax": 166.61, "total": 3498.74, "buyer_name": "Fenis Foods"}, "error": null, "latency_s": 1.0147}
+{"id": "d0156", "output": {"vendor_name": "Loken Hardware", "invoice_number": null, "invoice_date": "2026-08-31", "due_date": null, "currency": "GBP", "subtotal": 1047.26, "tax": 178.03, "total": 1225.29, "buyer_name": "Isvel Consulting"}, "error": null, "latency_s": 0.971}
+{"id": "d0157", "output": {"vendor_name": "Tormor Works", "invoice_number": "79910", "invoice_date": "2026-01-15", "due_date": "2026-03-01", "currency": "USD", "subtotal": 1511.69, "tax": 302.34, "total": 1814.03, "buyer_name": "Morril Partners LLC"}, "error": null, "latency_s": 0.7349}
+{"id": "d0158", "output": {"vendor_name": "Uxop Partners LLC", "invoice_number": "INV-004110", "invoice_date": "2026-07-18", "due_date": "2026-08-17", "currency": "EUR", "subtotal": 1152.81, "tax": 57.64, "total": 1210.45, "buyer_name": "Quaken Supplies Ltd"}, "error": null, "latency_s": 0.7105}
+{"id": "d0159", "output": {"vendor_name": "Sata Print House", "invoice_number": "98597", "invoice_date": "2026-11-15", "due_date": "2026-12-30", "currency": "GBP", "subtotal": 1775.08, "tax": 301.76, "total": 2076.84, "buyer_name": "Torbra Electrical"}, "error": null, "latency_s": 0.6344}
+{"id": "d0160", "output": {"vendor_name": "Tortor Works", "invoice_number": "2026/061680", "invoice_date": "2026-07-31", "due_date": "2026-08-30", "currency": "PKR", "subtotal": 2489.28, "tax": 186.7, "total": 2675.98, "buyer_name": "Driopken Hardware"}, "error": null, "latency_s": 0.7607}
+{"id": "d0161", "output": {"vendor_name": "Vellofen Hardware", "invoice_number": "F030459", "invoice_date": "2026-11-02", "due_date": "2026-12-02", "currency": "EUR", "subtotal": 688.28, "tax": 51.62, "total": 739.9, "buyer_name": "Velqua Studio"}, "error": null, "latency_s": 0.7023}
+{"id": "d0162", "output": {"vendor_name": "Taanqua Supplies Ltd", "invoice_number": "2026/88708", "invoice_date": "2026-03-26", "due_date": "2026-04-25", "currency": "EUR", "subtotal": 1054.14, "tax": 200.29, "total": 1254.43, "buyer_name": "Oplo Partners LLC"}, "error": null, "latency_s": 0.615}
+{"id": "d0163", "output": {"vendor_name": "Mortor Print House", "invoice_number": "F22967", "invoice_date": "2026-05-31", "due_date": "2026-06-07", "currency": "EUR", "subtotal": 2931.87, "tax": 557.06, "total": 3488.93, "buyer_name": "Fenuxken Supplies Ltd"}, "error": null, "latency_s": 0.5111}
+{"id": "d0164", "output": {"vendor_name": "Torvel Labs", "invoice_number": "35562", "invoice_date": "2026-06-14", "due_date": "2026-07-29", "currency": "GBP", "subtotal": 259.74, "tax": 49.35, "total": 309.09, "buyer_name": "Opqua Partners LLC"}, "error": null, "latency_s": 0.8207}
+{"id": "d0165", "output": {"vendor_name": "Sabra Partners LLC", "invoice_number": "45450", "invoice_date": "2026-02-09", "due_date": "2026-03-11", "currency": "USD", "subtotal": 806.53, "tax": 60.49, "total": 867.02, "buyer_name": "Fenveltor Foods"}, "error": null, "latency_s": 0.8654}
+{"id": "d0166", "output": {"vendor_name": "Rilfen Electrical", "invoice_number": "2026/90206", "invoice_date": "2026-08-14", "due_date": "2026-08-21", "currency": "EUR", "subtotal": 2376.32, "tax": 403.97, "total": 2780.29, "buyer_name": "Badri Trading Co."}, "error": null, "latency_s": 0.9227}
+{"id": "d0167", "output": {"vendor_name": "Kensa Hardware", "invoice_number": "INV-020214", "invoice_date": "2026-04-24", "due_date": "2026-06-23", "currency": "PKR", "subtotal": 692.9, "tax": 34.65, "total": 727.55, "buyer_name": "Lois Labs"}, "error": null, "latency_s": 3.7728}
+{"id": "d0168", "output": {"vendor_name": "Anmordri Supplies Ltd", "invoice_number": "INV-023417", "invoice_date": "2026-09-13", "due_date": "2026-10-13", "currency": "PKR", "subtotal": 3727.89, "tax": 186.39, "total": 3914.28, "buyer_name": "Toruxtor Consulting"}, "error": null, "latency_s": 0.7656}
+{"id": "d0169", "output": {"vendor_name": "Isloan Partners LLC", "invoice_number": "F65283", "invoice_date": "2026-12-29", "due_date": "2027-02-12", "currency": "EUR", "subtotal": 6416.41, "tax": 0.0, "total": 6416.41, "buyer_name": "Moranop Foods"}, "error": null, "latency_s": 4.1578}
+{"id": "d0170", "output": {"vendor_name": "Velvel Partners LLC", "invoice_number": "F097917", "invoice_date": "2026-10-23", "due_date": "2026-12-07", "currency": "GBP", "subtotal": 880.03, "tax": 88.0, "total": 968.03, "buyer_name": "Toris Foods"}, "error": null, "latency_s": 0.9011}
+{"id": "d0171", "output": {"vendor_name": "Saisfen Studio", "invoice_number": "94137", "invoice_date": "2026-01-24", "due_date": "2026-02-23", "currency": "USD", "subtotal": 43.9, "tax": 8.78, "total": 52.68, "buyer_name": "Rilril Partners LLC"}, "error": null, "latency_s": 6.1366}
+{"id": "d0172", "output": {"vendor_name": "Sais Supplies Ltd", "invoice_number": "2026/044419", "invoice_date": "2026-10-01", "due_date": null, "currency": "EUR", "subtotal": 2262.14, "tax": 169.66, "total": 2431.8, "buyer_name": "Kentor Foods"}, "error": null, "latency_s": 1.0178}
+{"id": "d0173", "output": {"vendor_name": "Fensa Supplies Ltd", "invoice_number": "INV-96183", "invoice_date": "2026-02-08", "due_date": "2026-03-10", "currency": "CAD", "subtotal": 1718.19, "tax": 171.82, "total": 1890.01, "buyer_name": "Torkendri Hardware"}, "error": null, "latency_s": 0.7815}
+{"id": "d0174", "output": {"vendor_name": "Anissa Print House", "invoice_number": null, "invoice_date": "2026-10-20", "due_date": null, "currency": "USD", "subtotal": 181.03, "tax": 30.78, "total": 211.81, "buyer_name": "Brakenta Electrical"}, "error": null, "latency_s": 1.4865}
+{"id": "d0175", "output": {"vendor_name": "Kenken Works", "invoice_number": "INV-63421", "invoice_date": "2026-02-28", "due_date": "2026-03-30", "currency": "AUD", "subtotal": 35.5, "tax": 6.75, "total": 42.25, "buyer_name": "Rilopux Foods"}, "error": null, "latency_s": 0.7184}
+{"id": "d0176", "output": {"vendor_name": "Quafenmor Consulting", "invoice_number": "2026/67735", "invoice_date": "2026-04-01", "due_date": "2026-05-31", "currency": "USD", "subtotal": 2492.36, "tax": 0.0, "total": 2492.36, "buyer_name": "Brafen Hardware"}, "error": null, "latency_s": 0.6901}
+{"id": "d0177", "output": {"vendor_name": "Loux Works", "invoice_number": "F24263", "invoice_date": "2026-06-11", "due_date": "2026-06-25", "currency": "GBP", "subtotal": 2421.95, "tax": 0.0, "total": 2421.95, "buyer_name": "Uxril Supplies Ltd"}, "error": null, "latency_s": 0.6142}
+{"id": "d0178", "output": {"vendor_name": "Fenquaop Logistics GmbH", "invoice_number": "INV-95417", "invoice_date": "2026-11-01", "due_date": "2026-11-08", "currency": "PKR", "subtotal": 7734.28, "tax": 0.0, "total": 7734.28, "buyer_name": "Mordriux Trading Co."}, "error": null, "latency_s": 1.0101}
+{"id": "d0179", "output": {"vendor_name": "Lokenvel Electrical", "invoice_number": "#060327", "invoice_date": "2026-12-16", "due_date": "2027-01-30", "currency": "CAD", "subtotal": 1075.46, "tax": 53.77, "total": 1129.23, "buyer_name": "Riloplo Supplies Ltd"}, "error": null, "latency_s": 6.0973}
+{"id": "d0180", "output": {"vendor_name": "Brakentor Hardware", "invoice_number": "INV-59946", "invoice_date": "2026-09-30", "due_date": "2026-10-30", "currency": "USD", "subtotal": 1222.81, "tax": 0.0, "total": 1222.81, "buyer_name": "Quaopfen Print House"}, "error": null, "latency_s": 0.7253}
+{"id": "d0181", "output": {"vendor_name": "Fenbraan Electrical", "invoice_number": "INV-84742", "invoice_date": "2026-09-14", "due_date": "2026-09-28", "currency": "EUR", "subtotal": 6533.73, "tax": 1110.73, "total": 7644.46, "buyer_name": "Torbraux Consulting"}, "error": null, "latency_s": 3.9864}
+{"id": "d0182", "output": {"vendor_name": "Lomor Consulting", "invoice_number": null, "invoice_date": "2026-05-31", "due_date": null, "currency": "CAD", "subtotal": 1464.79, "tax": 0.0, "total": 1464.79, "buyer_name": "Dritorbra Consulting"}, "error": null, "latency_s": 5.1429}
+{"id": "d0183", "output": {"vendor_name": "Loopdri Partners LLC", "invoice_number": "2026/087431", "invoice_date": "2026-05-06", "due_date": "2026-05-20", "currency": "EUR", "subtotal": 129.05, "tax": 0.0, "total": 129.05, "buyer_name": "Kenmorqua Consulting"}, "error": null, "latency_s": 0.8627}
+{"id": "d0184", "output": {"vendor_name": "Rilken Hardware", "invoice_number": "09564", "invoice_date": "2026-04-17", "due_date": "2026-04-24", "currency": "USD", "subtotal": 136.53, "tax": 13.65, "total": 150.18, "buyer_name": "Drifen Studio"}, "error": null, "latency_s": 0.7866}
+{"id": "d0185", "output": {"vendor_name": "Fenqua Supplies Ltd", "invoice_number": null, "invoice_date": "2026-08-05", "due_date": null, "currency": "EUR", "subtotal": 1783.1, "tax": 338.79, "total": 2121.89, "buyer_name": "Lomormor Hardware"}, "error": null, "latency_s": 0.7082}
+{"id": "d0186", "output": {"vendor_name": "Fenan Trading Co.", "invoice_number": "81913", "invoice_date": "2026-01-26", "due_date": "2026-03-12", "currency": "USD", "subtotal": 90.96, "tax": 4.55, "total": 95.51, "buyer_name": "Uxfenta Labs"}, "error": null, "latency_s": 0.7982}
+{"id": "d0187", "output": {"vendor_name": "Optor Consulting", "invoice_number": "68227", "invoice_date": "2026-08-10", "due_date": "2026-09-09", "currency": "USD", "subtotal": 2752.6, "tax": 137.63, "total": 2890.23, "buyer_name": "Morfenfen Labs"}, "error": null, "latency_s": 2.615}
+{"id": "d0188", "output": {"vendor_name": "Antabra Trading Co.", "invoice_number": "2026/88218", "invoice_date": "2026-07-04", "due_date": "2026-08-18", "currency": "EUR", "subtotal": 865.71, "tax": 43.29, "total": 909.0, "buyer_name": "Mortasa Electrical"}, "error": null, "latency_s": 1.0655}
+{"id": "d0189", "output": {"vendor_name": "Tabra Foods", "invoice_number": "INV-062981", "invoice_date": "2026-12-02", "due_date": "2027-01-16", "currency": "EUR", "subtotal": 3051.6, "tax": 305.16, "total": 3356.76, "buyer_name": "Driux Electrical"}, "error": null, "latency_s": 2.7642}
+{"id": "d0190", "output": {"vendor_name": "Braquaan Print House", "invoice_number": "2026/49467", "invoice_date": "2026-07-02", "due_date": "2026-08-16", "currency": "EUR", "subtotal": 3240.55, "tax": 550.89, "total": 3791.44, "buyer_name": "Fenta Consulting"}, "error": null, "latency_s": 5.0934}
+{"id": "d0191", "output": {"vendor_name": "Fendrita Supplies Ltd", "invoice_number": "INV-91589", "invoice_date": "2026-08-17", "due_date": "2026-08-24", "currency": "USD", "subtotal": 135.4, "tax": 13.54, "total": 148.94, "buyer_name": "Anqua Electrical"}, "error": null, "latency_s": 4.2626}
+{"id": "d0192", "output": {"vendor_name": "Braux Electrical", "invoice_number": "2026/21022", "invoice_date": "2026-04-05", "due_date": "2026-07-05", "currency": "EUR", "subtotal": 44.38, "tax": 8.43, "total": 52.81, "buyer_name": "Braril Trading Co."}, "error": null, "latency_s": 4.5017}
+{"id": "d0193", "output": {"vendor_name": "Brarilta Works", "invoice_number": "2026/007844", "invoice_date": "2026-11-21", "due_date": "2026-12-05", "currency": "USD", "subtotal": 4537.68, "tax": 862.16, "total": 5399.84, "buyer_name": "Antor Foods"}, "error": null, "latency_s": 0.6519}
+{"id": "d0194", "output": {"vendor_name": "Rilrillo Logistics GmbH", "invoice_number": "044782", "invoice_date": "2026-03-04", "due_date": "2026-04-18", "currency": "PKR", "subtotal": 1596.16, "tax": 119.71, "total": 1715.87, "buyer_name": "Mordrita Hardware"}, "error": null, "latency_s": 4.488}
+{"id": "d0195", "output": {"vendor_name": "Veltortor Labs", "invoice_number": "2026/89420", "invoice_date": "2026-02-06", "due_date": "2026-03-08", "currency": "EUR", "subtotal": 3090.1, "tax": 309.01, "total": 3399.11, "buyer_name": "Loken Labs"}, "error": null, "latency_s": 0.6574}
+{"id": "d0196", "output": {"vendor_name": "Braan Electrical", "invoice_number": "008060", "invoice_date": "2026-12-05", "due_date": "2027-01-19", "currency": "USD", "subtotal": 178.78, "tax": 28.6, "total": 207.38, "buyer_name": "Qualosa Print House"}, "error": null, "latency_s": 3.7283}
+{"id": "d0197", "output": {"vendor_name": "Optavel Supplies Ltd", "invoice_number": "74877", "invoice_date": "2026-02-19", "due_date": "2026-03-21", "currency": "USD", "subtotal": 927.2, "tax": 69.54, "total": 996.74, "buyer_name": "Kensa Trading Co."}, "error": null, "latency_s": 3.9982}
+{"id": "d0198", "output": {"vendor_name": "Brafensa Hardware", "invoice_number": "#62154", "invoice_date": "2026-08-28", "due_date": "2026-10-27", "currency": "USD", "subtotal": 203.64, "tax": 0.0, "total": 203.64, "buyer_name": "Opop Consulting"}, "error": null, "latency_s": 5.351}
+{"id": "d0199", "output": {"vendor_name": "Lobra Foods", "invoice_number": "99881", "invoice_date": "2026-11-25", "due_date": "2027-01-24", "currency": "USD", "subtotal": 7489.78, "tax": 0.0, "total": 7489.78, "buyer_name": "Takenan Logistics GmbH"}, "error": null, "latency_s": 0.7119}
