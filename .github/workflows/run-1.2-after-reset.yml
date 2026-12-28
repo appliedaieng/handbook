@@ -1,10 +1,15 @@
-# One-off: chapter 1.2's model steps (about 280 calls) on 29 Dec 2026, the day after
-# chapters 0.2 and 2.1 use the free daily quota. Delete this file once 1.2 is measured.
-name: Chapter 1.2 model steps
+# One-off: chapter 1.2's model steps (about 280 calls) and chapter 2.1's step 13
+# (about 230 calls) on 29 Dec 2026, inside one day of Gemini's free allowance.
+# GitHub can skip a scheduled run, so this tries four times and only the first
+# attempt that finds nothing dispatched today does anything. Delete once both are measured.
+name: Chapter 1.2 and 2.1 step 13 model steps
 
 on:
   schedule:
     - cron: "40 8 29 12 *"
+    - cron: "40 9 29 12 *"
+    - cron: "40 11 29 12 *"
+    - cron: "40 14 29 12 *"
   workflow_dispatch:
 
 permissions:
@@ -16,6 +21,14 @@ jobs:
     steps:
       - env:
           GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          THIS_RUN: ${{ github.run_id }}
         run: |
-          gh workflow run model-run.yml -R "${{ github.repository }}" --ref main \
-            -f chapter=1.2-read-the-failures -f model=gemini-3.5-flash-lite
+          today=$(date -u +%F)
+          done=$(gh api "repos/$REPO/actions/workflows/run-1.2-after-reset.yml/runs?created=$today&status=success" \
+                 --jq "[.workflow_runs[] | select(.id != $THIS_RUN)] | length")
+          if [ "$done" != "0" ]; then echo "Already dispatched today"; exit 0; fi
+          gh workflow run model-run.yml -R "$REPO" --ref main -f chapter=1.2-read-the-failures -f model=gemini-3.5-flash-lite
+          sleep 20
+          gh workflow run model-run.yml -R "$REPO" --ref main -f chapter=2.1-structured-extraction \
+            -f model=gemini-3.5-flash-lite -f steps=13-validate-and-retry

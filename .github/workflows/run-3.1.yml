@@ -1,10 +1,15 @@
 # One-off: chapter 3.1's model steps (about 160 calls) on 30 Dec 2026, after the
-# free daily quota resets. Delete this file once 3.1 is measured.
+# runs on 28 and 29 Dec. GitHub can skip a scheduled run, so this tries four times
+# and only the first attempt that finds nothing dispatched today does anything.
+# Delete once 3.1 is measured.
 name: Chapter 3.1 model steps
 
 on:
   schedule:
     - cron: "40 8 30 12 *"
+    - cron: "40 9 30 12 *"
+    - cron: "40 11 30 12 *"
+    - cron: "40 14 30 12 *"
   workflow_dispatch:
 
 permissions:
@@ -16,6 +21,11 @@ jobs:
     steps:
       - env:
           GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          THIS_RUN: ${{ github.run_id }}
         run: |
-          gh workflow run model-run.yml -R "${{ github.repository }}" --ref main \
-            -f chapter=3.1-rag-with-citations -f model=gemini-3.5-flash-lite
+          today=$(date -u +%F)
+          done=$(gh api "repos/$REPO/actions/workflows/run-3.1.yml/runs?created=$today&status=success" \
+                 --jq "[.workflow_runs[] | select(.id != $THIS_RUN)] | length")
+          if [ "$done" != "0" ]; then echo "Already dispatched today"; exit 0; fi
+          gh workflow run model-run.yml -R "$REPO" --ref main -f chapter=3.1-rag-with-citations -f model=gemini-3.5-flash-lite
