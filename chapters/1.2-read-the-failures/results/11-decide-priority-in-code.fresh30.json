@@ -1,0 +1,27 @@
+{
+  "brief": "Handbook 1.1: Your first eval set in an afternoon",
+  "submission": "/home/runner/work/handbook/handbook/chapters/1.2-read-the-failures/solutions/11-decide-priority-in-code",
+  "backend": "inprocess",
+  "quality": 100.0,
+  "category_macro_f1": 100.0,
+  "priority_score": 100.0,
+  "items": 30,
+  "cost_usd": 0.007159,
+  "cost_per_1k_usd": 0.2386,
+  "p50_latency_s": 0.749,
+  "p95_latency_s": 5.509,
+  "quality_floor": null,
+  "above_floor": true,
+  "failed_items": 0,
+  "over_budget": false,
+  "model_calls": 30,
+  "models": [
+    "gemini-3.5-flash-lite"
+  ],
+  "tokens": {
+    "prompt": 19989,
+    "completion": 465
+  },
+  "errors": {},
+  "scored": true
+}
