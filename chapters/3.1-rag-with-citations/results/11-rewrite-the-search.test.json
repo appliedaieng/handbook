@@ -1,0 +1,33 @@
+{
+  "brief": "Handbook 3.1: RAG with citations, measured",
+  "submission": "/home/runner/work/handbook/handbook/chapters/3.1-rag-with-citations/solutions/11-rewrite-the-search",
+  "backend": "inprocess",
+  "quality": 87.5,
+  "recall_at_1": 89.19,
+  "recall_at_3": 100.0,
+  "recall_at_5": 100.0,
+  "facts": 89.19,
+  "citation_precision": 97.22,
+  "citation_recall": 94.59,
+  "abstain": 100.0,
+  "stale_cited": 0,
+  "items": 40,
+  "cost_usd": 0.012128,
+  "cost_per_1k_usd": 0.3032,
+  "p50_latency_s": 3.594,
+  "p95_latency_s": 31.98,
+  "quality_floor": null,
+  "above_floor": true,
+  "failed_items": 0,
+  "over_budget": false,
+  "model_calls": 89,
+  "models": [
+    "gemini-3.5-flash-lite"
+  ],
+  "tokens": {
+    "prompt": 19726,
+    "completion": 2484
+  },
+  "errors": {},
+  "scored": true
+}
