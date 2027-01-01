@@ -1,5 +1,5 @@
 {
-  "_note": "USD per 1M tokens, standard tier, short prompts. Only models listed here are allowed through the gateway. 'candidate' models were checked on each provider's own pricing page on 25 Dec 2026; the editors check them again and set last_checked before each brief opens. Mock models are for tests and offline runs only.",
+  "_note": "USD per 1M tokens, standard tier, short prompts. Only models listed here are allowed through the gateway. 'candidate' models were checked on each provider's own pricing page on 25 Dec 2026; the editors check them again and set last_checked before each brief opens. Mock models are for tests and offline runs only. 'cached_input' is the price for prompt tokens served from the provider's cache (reported in prompt_tokens_details.cached_tokens).",
   "last_checked": "2026-12-25",
   "models": {
     "mock-small": {
@@ -65,14 +65,16 @@
       "output": 2.5,
       "candidate": true,
       "note": "Checked on Google's Gemini API pricing page on 1 Jan 2027. Free tier available.",
-      "checked": "2027-01-01"
+      "checked": "2027-01-01",
+      "cached_input": 0.03
     },
     "gemini-3.1-flash-lite": {
       "provider": "google",
       "input": 0.25,
       "output": 1.5,
       "candidate": true,
-      "checked": "2027-01-01"
+      "checked": "2027-01-01",
+      "cached_input": 0.025
     },
     "gemini-3.6-flash": {
       "provider": "google",
@@ -80,7 +82,8 @@
       "output": 7.5,
       "candidate": true,
       "checked": "2027-01-01",
-      "note": "Checked on Google's Gemini API pricing page on 1 Jan 2027. Was $0.75 in / $3.75 out until 31 Dec 2026; doubled on 1 Jan 2027. Output includes thinking tokens."
+      "note": "Checked on Google's Gemini API pricing page on 1 Jan 2027. Was $0.75 in / $3.75 out until 31 Dec 2026; doubled on 1 Jan 2027. Output includes thinking tokens.",
+      "cached_input": 0.15
     }
   }
 }

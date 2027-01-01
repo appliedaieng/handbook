@@ -79,6 +79,7 @@ def _usage(calls) -> dict:
     return {"calls": len(calls), "failed_calls": len(calls) - len(ok),
             "prompt_tokens": sum(c.get("prompt_tokens", 0) for c in ok),
             "completion_tokens": sum(c.get("completion_tokens", 0) for c in ok),
+            "cached_tokens": sum(c.get("cached_tokens", 0) for c in ok),
             "cost_usd": round(sum(c.get("cost_usd", 0.0) for c in ok), 8),
             "models": sorted({c["model"] for c in ok if c.get("model")})}
 
@@ -187,7 +188,8 @@ def run(brief_dir, submission, data=None, backend: str = "inprocess", mock: bool
         "over_budget": ledger["over_budget"],
         "model_calls": ledger["calls"],
         "models": ledger.get("models", []),
-        "tokens": {"prompt": ledger["prompt_tokens"], "completion": ledger["completion_tokens"]},
+        "tokens": {"prompt": ledger["prompt_tokens"], "completion": ledger["completion_tokens"],
+                   "cached": ledger.get("cached_tokens", 0)},
         "errors": _error_counts(records),
     }
     if ledger["over_budget"]:

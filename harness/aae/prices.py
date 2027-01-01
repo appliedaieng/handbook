@@ -14,5 +14,9 @@ def load_prices(path: str | os.PathLike | None = None) -> dict[str, dict]:
     return data["models"]
 
 
-def cost_usd(price: dict, prompt_tokens: int, completion_tokens: int) -> float:
-    return (prompt_tokens * price["input"] + completion_tokens * price["output"]) / 1_000_000
+def cost_usd(price: dict, prompt_tokens: int, completion_tokens: int, cached_tokens: int = 0) -> float:
+    """Cached prompt tokens are part of prompt_tokens. They're billed at "cached_input"
+    when the price list has it, otherwise at the full input price."""
+    cached = min(max(cached_tokens, 0), prompt_tokens) if "cached_input" in price else 0
+    return ((prompt_tokens - cached) * price["input"] + cached * price.get("cached_input", 0.0)
+            + completion_tokens * price["output"]) / 1_000_000

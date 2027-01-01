@@ -79,6 +79,7 @@ class Ledger:
                 "spend_usd": round(self.spend, 6),
                 "prompt_tokens": sum(c.get("prompt_tokens", 0) for c in self.calls),
                 "completion_tokens": sum(c.get("completion_tokens", 0) for c in self.calls),
+                "cached_tokens": sum(c.get("cached_tokens", 0) for c in self.calls),
                 "over_budget": self.over_budget,
                 "errors": sum(1 for c in self.calls if c.get("status", 200) >= 400),
                 "models": sorted({c["model"] for c in self.calls if c.get("model") and c.get("status", 200) < 400}),
@@ -247,9 +248,11 @@ def _make_handler(cfg: GatewayConfig, ledger: Ledger):
                     resp = {"error": {"code": "bad_upstream_json"}}
                 usage = resp.get("usage") or {}
                 pt, ct = int(usage.get("prompt_tokens", 0) or 0), int(usage.get("completion_tokens", 0) or 0)
-                cost = cost_usd(price, pt, ct) if status < 400 else 0.0
+                details = usage.get("prompt_tokens_details") or {}
+                cached = int(details.get("cached_tokens", 0) or 0) if isinstance(details, dict) else 0
+                cost = cost_usd(price, pt, ct, cached) if status < 400 else 0.0
                 ledger.add({"ts": time.time(), "run_id": cfg.run_id, "model": model, "status": status,
-                            "prompt_tokens": pt, "completion_tokens": ct, "cost_usd": cost,
+                            "prompt_tokens": pt, "completion_tokens": ct, "cached_tokens": cached, "cost_usd": cost,
                             "reserved_usd": round(worst, 6), "latency_s": round(latency, 4)})
             finally:
                 ledger.release(worst)
