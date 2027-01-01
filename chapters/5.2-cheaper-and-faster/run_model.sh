@@ -12,7 +12,9 @@ export PYTHONPATH="${PYTHONPATH:-$(cd ../.. && pwd)/harness}"
 : "${AAE_UPSTREAM_API_KEY:?set AAE_UPSTREAM_API_KEY}" "${AAE_MODEL:?set AAE_MODEL}"
 C22=../2.2-cheap-model-wins
 run() {  # step, data file, results name, limit
-  python -m aae run ${4:+--limit "$4"} ${AAE_LIMIT:+--limit "$AAE_LIMIT"} --brief "$C22" --submission "solutions/$1" \
+  # Gemini 3.6 Flash (step 30) gets more time between calls on the free tier.
+  gap="${AAE_MIN_INTERVAL_S:-0}"; [[ "$1" == 30-* ]] && gap="${AAE_MIN_INTERVAL_S_BIG:-12}"
+  AAE_MIN_INTERVAL_S="$gap" python -m aae run ${4:+--limit "$4"} ${AAE_LIMIT:+--limit "$AAE_LIMIT"} --brief "$C22" --submission "solutions/$1" \
     --data "$2" --json "results/$1.$3.json" --preds "results/$1.$3.preds.jsonl" > /dev/null
 }
 for s in ${AAE_STEPS:-10-values-only 20-cache 30-examples-prompt 40-flex}; do

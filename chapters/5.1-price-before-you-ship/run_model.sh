@@ -16,7 +16,9 @@ C22=../2.2-cheap-model-wins
 N="${AAE_LIMIT:-20}"
 for s in ${AAE_STEPS:-10-flash-lite-31 11-flash-lite-35 12-flash-36 20-cascade 21-short-rules 12-flash-36-default}; do
   sub="$C22/solutions/$s"; [ -d "systems/$s" ] && sub="systems/$s"
-  python -m aae run --limit "$N" --brief "$C22" --submission "$sub" --data "$C22/data/dev.jsonl" \
+  # Gemini 3.6 Flash's free tier slowed past two minutes a call at one call every 4.5 s.
+  gap="${AAE_MIN_INTERVAL_S:-0}"; [[ "$s" == 12-* || "$s" == 20-* ]] && gap="${AAE_MIN_INTERVAL_S_BIG:-12}"
+  AAE_MIN_INTERVAL_S="$gap" python -m aae run --limit "$N" --brief "$C22" --submission "$sub" --data "$C22/data/dev.jsonl" \
     --json "results/sample.$s.json" --preds "results/sample.$s.preds.jsonl" > /dev/null
 done
 python tools/compare.py
