@@ -51,9 +51,14 @@ def _parse(text: str):
         return None
 
 
+# Bigger Gemini models "think" before answering unless told not to, which is slow
+# and billed as output. Reading nine fields doesn't need it, so we ask for the least.
+THINKING = {"gemini-3.6-flash": {"reasoning_effort": "low"}}
+
+
 def extract(llm, model: str, doc: str, rules: str = LABELS, max_tokens: int = 300) -> dict:
     resp = llm.chat.completions.create(
-        model=model, temperature=0, max_tokens=max_tokens,
+        model=model, temperature=0, max_tokens=max_tokens, **THINKING.get(model, {}),
         messages=[{"role": "user", "content": PROMPT.format(rules=rules, doc=doc, keys=", ".join(FIELDS))}],
         response_format={"type": "json_schema",
                          "json_schema": {"name": "invoice", "schema": SCHEMA, "strict": True}},
