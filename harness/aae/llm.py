@@ -46,6 +46,15 @@ class _Chat:
         self.completions = _Completions(client)
 
 
+class _Embeddings:
+    def __init__(self, client):
+        self._c = client
+
+    def create(self, *, model: str, input, **kwargs):
+        """input: a string or a list of up to 100 strings. Returns .data[i].embedding."""
+        return _ns(self._c._post("/embeddings", {"model": model, "input": input, **kwargs}))
+
+
 class _Models:
     def __init__(self, client):
         self._c = client
@@ -78,6 +87,7 @@ class Client:
         self.max_retries = max_retries
         self.max_wait_s = max_wait_s
         self.chat = _Chat(self)
+        self.embeddings = _Embeddings(self)
         self.models = _Models(self)
 
     def _request(self, method: str, path: str, body=None):

@@ -183,9 +183,84 @@ def _make_handler(cfg: GatewayConfig, ledger: Ledger):
                 return self._send(200, {"ok": True})
             self._err(404, "not_found", self.path)
 
+        def _embeddings(self):
+            """Embeddings: input tokens only, priced at the model's input price."""
+            if self._token() != cfg.run_token:
+                return self._err(401, "unauthorized", "bad run token")
+            try:
+                n = int(self.headers.get("Content-Length", "0"))
+                if n > 2_000_000:
+                    return self._err(413, "too_large", "request over 2 MB")
+                body = json.loads(self.rfile.read(n) or b"{}")
+            except (ValueError, json.JSONDecodeError):
+                return self._err(400, "bad_json", "body is not JSON")
+            model = body.get("model")
+            price = cfg.model_price(model)
+            if price is None or price.get("kind") != "embedding":
+                return self._err(400, "model_not_allowed", f"{model!r} is not on the gateway's embedding model list")
+            texts = body.get("input")
+            texts = [texts] if isinstance(texts, str) else texts
+            if not isinstance(texts, list) or not all(isinstance(t, str) for t in texts) or not texts:
+                return self._err(400, "bad_input", "input must be a string or a list of strings")
+            if len(texts) > 100:
+                return self._err(400, "too_many_inputs", "at most 100 texts per call")
+            if ledger.over_budget or ledger.spend >= cfg.budget_usd:
+                ledger.over_budget = True
+                return self._err(402, "budget_exceeded", f"run budget of ${cfg.budget_usd:.2f} used up")
+            est = math.ceil(sum(len(t) for t in texts) / 3) + 8 * len(texts)
+            worst = cost_usd(price, est, 0)
+            why = ledger.reserve(worst, cfg.budget_usd, cfg.max_calls)
+            if why == "calls":
+                return self._err(429, "call_limit", f"run limit of {cfg.max_calls} model calls reached")
+            if why == "budget":
+                ledger.over_budget = True
+                return self._err(402, "budget_exceeded", "this call could cost more than is left of the run budget")
+            status, resp, latency = 502, {"error": {"code": "upstream_unreachable"}}, 0.0
+            try:
+                req = urllib.request.Request(
+                    cfg.upstream_base_url.rstrip("/") + "/embeddings",
+                    data=json.dumps(dict(body, model=price.get("upstream", model), input=texts)).encode(),
+                    method="POST")
+                req.add_header("Authorization", f"Bearer {cfg.upstream_api_key}")
+                req.add_header("Content-Type", "application/json")
+                t0 = time.perf_counter()
+                try:
+                    with urllib.request.urlopen(req, timeout=cfg.upstream_timeout) as r:
+                        status, raw = r.status, r.read()
+                except urllib.error.HTTPError as e:
+                    status, raw = e.code, e.read()
+                except (urllib.error.URLError, TimeoutError, OSError) as e:
+                    status, raw = 502, json.dumps({"error": {"code": "upstream_unreachable",
+                                                             "message": type(e).__name__}}).encode()
+                latency = time.perf_counter() - t0
+                try:
+                    resp = json.loads(raw)
+                except json.JSONDecodeError:
+                    resp = {"error": {"code": "bad_upstream_json"}}
+                if isinstance(resp, list):
+                    resp = resp[0] if resp and isinstance(resp[0], dict) else {"error": {"code": "bad_upstream_json"}}
+                if not isinstance(resp, dict):
+                    resp = {"error": {"code": "bad_upstream_json"}}
+                usage = resp.get("usage") or {}
+                pt = int(usage.get("prompt_tokens", usage.get("total_tokens", 0)) or 0)
+                cost = cost_usd(price, pt, 0) if status < 400 else 0.0
+                ledger.add({"ts": time.time(), "run_id": cfg.run_id, "model": model, "status": status,
+                            "prompt_tokens": pt, "completion_tokens": 0, "cached_tokens": 0, "tier": None,
+                            "cost_usd": cost, "reserved_usd": round(worst, 6), "latency_s": round(latency, 4),
+                            "kind": "embedding", "texts": len(texts)})
+            finally:
+                ledger.release(worst)
+            if ledger.spend >= cfg.budget_usd:
+                ledger.over_budget = True
+            if status >= 400:
+                resp = _scrub(resp, cfg.upstream_api_key)
+            self._send(status, resp)
+
         def do_POST(self):
+            if self.path.rstrip("/") == "/v1/embeddings":
+                return self._embeddings()
             if self.path.rstrip("/") != "/v1/chat/completions":
-                return self._err(404, "not_found", "only /v1/chat/completions in v0")
+                return self._err(404, "not_found", "only /v1/chat/completions and /v1/embeddings")
             if self._token() != cfg.run_token:
                 return self._err(401, "unauthorized", "bad run token")
             try:
@@ -199,8 +274,8 @@ def _make_handler(cfg: GatewayConfig, ledger: Ledger):
                 return self._err(400, "stream_not_supported", "streaming is off so cost can be measured")
             model = body.get("model")
             price = cfg.model_price(model)
-            if price is None:
-                return self._err(400, "model_not_allowed", f"{model!r} is not on the gateway's model list")
+            if price is None or price.get("kind") == "embedding":
+                return self._err(400, "model_not_allowed", f"{model!r} is not on the gateway's chat model list")
             if ledger.over_budget or ledger.spend >= cfg.budget_usd:
                 ledger.over_budget = True
                 return self._err(402, "budget_exceeded", f"run budget of ${cfg.budget_usd:.2f} used up")

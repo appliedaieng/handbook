@@ -93,6 +93,15 @@
       "tiers": {
         "flex": 0.5
       }
+    },
+    "gemini-embedding-001": {
+      "provider": "google",
+      "kind": "embedding",
+      "input": 0.15,
+      "output": 0.0,
+      "candidate": true,
+      "checked": "2027-01-01",
+      "note": "Embeddings: input tokens only, at most 2,048 per text. Price from Google Cloud's Vertex AI pricing page ($0.00015 per 1,000 input tokens online); the Gemini API pricing page's embedding section couldn't be read on 1 Jan 2027. Check before a brief."
     }
   }
 }
