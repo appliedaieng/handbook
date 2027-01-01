@@ -1,0 +1,49 @@
+name: Scheduled model runs
+
+# Runs the plan in runs/plan-YYYY-MM-DD.txt for today's date (UTC), if there is
+# one, just after Gemini's free daily allowance resets (midnight Pacific time).
+# No plan file for today means nothing runs. Each line of a plan:
+#   <chapter folder> | <steps, space separated>
+on:
+  schedule:
+    - cron: "20 8 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: model-run
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run today's plan
+        env:
+          AAE_MODEL: gemini-3.1-flash-lite
+          AAE_UPSTREAM_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          AAE_UPSTREAM_BASE_URL: https://generativelanguage.googleapis.com/v1beta/openai
+          AAE_MIN_INTERVAL_S: "4.5"
+        run: |
+          PLAN="runs/plan-$(date -u +%F).txt"
+          if [ ! -f "$PLAN" ]; then echo "No plan for today ($PLAN)."; exit 0; fi
+          if [ -z "$AAE_UPSTREAM_API_KEY" ]; then echo "The GEMINI_API_KEY secret isn't set."; exit 1; fi
+          git config user.name "appliedaiengineer.ai runs"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          grep -v '^\s*#' "$PLAN" | grep -v '^\s*$' | while IFS='|' read -r chapter steps; do
+            chapter="$(echo "$chapter" | xargs)"; steps="$(echo "$steps" | xargs)"
+            echo "::group::$chapter $steps"
+            tools/run_and_push.sh "$chapter" "$steps"
+            echo "::endgroup::"
+          done
