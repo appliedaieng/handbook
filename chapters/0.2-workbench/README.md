@@ -2,8 +2,6 @@
 
 Set up a free model key, check the wiring without spending anything, put a hard cap on what a run can cost, and score your first real submission, so every later chapter and brief runs the same way.
 
-> **Draft, not published.** Sections 3 to 5 are measured and reproducible with `run_all.sh` (no key). Section 6 is measured with `run_model.sh` on Gemini 3.5 Flash-Lite (free tier).
-
 ## 1. The task
 
 > You've just joined. Every chapter in this Handbook and every brief runs the
@@ -81,14 +79,14 @@ Now the same capped solution with your key, on the 30-ticket holdout:
 ./run_model.sh
 ```
 
-<!-- MEASURE: fill from results/capped-output.holdout30.json after the model run -->
-**Quality {q}, ${c} per 1,000 tickets at list price, p95 {p} s, {n} calls.** Chapter 1.1 reports 89.4 and $0.22 for the same prompt without the output cap, so the cap {changed nothing / note the difference}.
+**Quality 90.1, $0.22 per 1,000 tickets at list price, p95 3.9 s, 31 calls** (30 tickets and one retry), on 1 January 2027. The whole run cost $0.0066 at list price and nothing on the free tier. Chapter 1.1 reports 89.4 and $0.22 for the same prompt without the output cap, so the cap changed nothing but what each call sets aside: the answers were always about 17 tokens.
 
 Your number may differ by a point or two from ours, because a hosted model can change under the same name. That's why every chapter prints its "last tested" date and the exact model.
 
 ## 7. What went wrong
 
 - **The free tier ran out partway through a long run.** On 27 December a run of chapter 2.1's first model step sent 157 calls in an hour and got answers for only 7 of 200 invoices: 29 items timed out after 2 minutes each and the run's one-hour limit stopped the other 164. The calls slowed to a crawl because, most likely, earlier runs that day had used up the free daily allowance. A quick check of 3 items just before had shown the warning sign: a p95 of 61 seconds for calls that normally take about 3. Now we run `--limit 5` first, look at p95, and split long runs across days. Google's free daily allowance resets at midnight Pacific time.
+- **The same run, a day apart: 10.5 and 90.1.** This chapter's own run on 28 December came right after 630 calls for chapter 2.1 on the same free key. It scored 10.5: 28 of 30 tickets timed out. Nothing was wrong with the code; the day's allowance was spent. Rerun on 1 January with nothing before it, the same code scored 90.1. If a score collapses and p95 jumps to a minute, check the allowance before you touch the code.
 - **A one-cent budget that ran nothing.** Section 5. It looked like a broken gateway until we worked out the cent was being set aside for a 4,096-token answer.
 
 ## 8. Your turn
@@ -98,7 +96,7 @@ Copy `solutions/capped-output` to `solutions/mine`, delete the labelling rules f
 ## 9. Last tested
 
 ```
-Last tested: 27 December 2026
+Last tested: 1 January 2027 (section 6); 27 December 2026 (sections 3 to 5)
 Models: none for sections 3 to 5 (fake model priced as gemini-3.5-flash-lite); gemini-3.5-flash-lite (Google free tier, temperature 0) for section 6
 Harness: copy in harness/ (see harness/VERSION)
 Results: results/*.json in this folder

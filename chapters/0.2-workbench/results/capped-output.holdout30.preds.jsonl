@@ -1,30 +1,30 @@
-{"id": "h01", "output": null, "error": "item_timeout", "latency_s": 60}
-{"id": "h02", "output": {"category": "outage", "priority": "P1"}, "error": null, "latency_s": 35.3182}
-{"id": "h03", "output": {"category": "bug", "priority": "P2"}, "error": null, "latency_s": 30.6727}
-{"id": "h04", "output": null, "error": "item_timeout", "latency_s": 60}
-{"id": "h05", "output": null, "error": "item_timeout", "latency_s": 60}
-{"id": "h06", "output": null, "error": "item_timeout", "latency_s": 60}
-{"id": "h07", "output": null, "error": "item_timeout", "latency_s": 60}
-{"id": "h08", "output": null, "error": "item_timeout", "latency_s": 60}
-{"id": "h09", "output": null, "error": "item_timeout", "latency_s": 60}
-{"id": "h10", "output": null, "error": "item_timeout", "latency_s": 60}
-{"id": "h11", "output": null, "error": "item_timeout", "latency_s": 60}
-{"id": "h12", "output": null, "error": "item_timeout", "latency_s": 60}
-{"id": "h13", "output": null, "error": "item_timeout", "latency_s": 60}
-{"id": "h14", "output": null, "error": "item_timeout", "latency_s": 60}
-{"id": "h15", "output": null, "error": "item_timeout", "latency_s": 60}
-{"id": "h16", "output": null, "error": "item_timeout", "latency_s": 60}
-{"id": "h17", "output": null, "error": "item_timeout", "latency_s": 60}
-{"id": "h18", "output": null, "error": "item_timeout", "latency_s": 60}
-{"id": "h19", "output": null, "error": "item_timeout", "latency_s": 60}
-{"id": "h20", "output": null, "error": "item_timeout", "latency_s": 60}
-{"id": "h21", "output": null, "error": "item_timeout", "latency_s": 60}
-{"id": "h22", "output": null, "error": "item_timeout", "latency_s": 60}
-{"id": "h23", "output": null, "error": "item_timeout", "latency_s": 60}
-{"id": "h24", "output": null, "error": "item_timeout", "latency_s": 60}
-{"id": "h25", "output": null, "error": "item_timeout", "latency_s": 60}
-{"id": "h26", "output": null, "error": "item_timeout", "latency_s": 60}
-{"id": "h27", "output": null, "error": "item_timeout", "latency_s": 60}
-{"id": "h28", "output": null, "error": "item_timeout", "latency_s": 60}
-{"id": "h29", "output": null, "error": "item_timeout", "latency_s": 60}
-{"id": "h30", "output": null, "error": "item_timeout", "latency_s": 60}
+{"id": "h01", "output": {"category": "outage", "priority": "P1"}, "error": null, "latency_s": 0.6124}
+{"id": "h02", "output": {"category": "outage", "priority": "P1"}, "error": null, "latency_s": 0.8801}
+{"id": "h03", "output": {"category": "bug", "priority": "P2"}, "error": null, "latency_s": 1.9566}
+{"id": "h04", "output": {"category": "bug", "priority": "P1"}, "error": null, "latency_s": 0.6059}
+{"id": "h05", "output": {"category": "bug", "priority": "P2"}, "error": null, "latency_s": 3.3232}
+{"id": "h06", "output": {"category": "bug", "priority": "P2"}, "error": null, "latency_s": 2.8028}
+{"id": "h07", "output": {"category": "bug", "priority": "P3"}, "error": null, "latency_s": 1.3622}
+{"id": "h08", "output": {"category": "bug", "priority": "P2"}, "error": null, "latency_s": 0.3859}
+{"id": "h09", "output": {"category": "billing", "priority": "P1"}, "error": null, "latency_s": 0.3628}
+{"id": "h10", "output": {"category": "billing", "priority": "P2"}, "error": null, "latency_s": 0.4114}
+{"id": "h11", "output": {"category": "billing", "priority": "P2"}, "error": null, "latency_s": 0.5312}
+{"id": "h12", "output": {"category": "billing", "priority": "P3"}, "error": null, "latency_s": 0.7915}
+{"id": "h13", "output": {"category": "billing", "priority": "P3"}, "error": null, "latency_s": 3.0134}
+{"id": "h14", "output": {"category": "account_access", "priority": "P1"}, "error": null, "latency_s": 33.9645}
+{"id": "h15", "output": {"category": "account_access", "priority": "P2"}, "error": null, "latency_s": 0.696}
+{"id": "h16", "output": {"category": "account_access", "priority": "P2"}, "error": null, "latency_s": 0.534}
+{"id": "h17", "output": {"category": "feature_request", "priority": "P4"}, "error": null, "latency_s": 3.7573}
+{"id": "h18", "output": {"category": "account_access", "priority": "P2"}, "error": null, "latency_s": 2.3633}
+{"id": "h19", "output": {"category": "how_to", "priority": "P4"}, "error": null, "latency_s": 0.8219}
+{"id": "h20", "output": {"category": "how_to", "priority": "P3"}, "error": null, "latency_s": 0.4209}
+{"id": "h21", "output": {"category": "how_to", "priority": "P4"}, "error": null, "latency_s": 3.8741}
+{"id": "h22", "output": {"category": "how_to", "priority": "P4"}, "error": null, "latency_s": 0.567}
+{"id": "h23", "output": {"category": "how_to", "priority": "P3"}, "error": null, "latency_s": 0.9}
+{"id": "h24", "output": {"category": "feature_request", "priority": "P4"}, "error": null, "latency_s": 0.4945}
+{"id": "h25", "output": {"category": "feature_request", "priority": "P4"}, "error": null, "latency_s": 3.6477}
+{"id": "h26", "output": {"category": "feature_request", "priority": "P4"}, "error": null, "latency_s": 0.4386}
+{"id": "h27", "output": {"category": "feature_request", "priority": "P4"}, "error": null, "latency_s": 1.1657}
+{"id": "h28", "output": {"category": "feature_request", "priority": "P4"}, "error": null, "latency_s": 1.5313}
+{"id": "h29", "output": {"category": "feature_request", "priority": "P4"}, "error": null, "latency_s": 2.9807}
+{"id": "h30", "output": {"category": "billing", "priority": "P2"}, "error": null, "latency_s": 1.106}
