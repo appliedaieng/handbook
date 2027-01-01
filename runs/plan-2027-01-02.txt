@@ -1,4 +1,4 @@
 # 2 Jan 2027, after the free allowance resets. Big-model steps first, while it's fresh.
 2.2-cheap-model-wins | 12-flash-36 20-cascade 11-flash-lite-35
 5.1-price-before-you-ship | 10-flash-lite-31 11-flash-lite-35 12-flash-36 20-cascade 21-short-rules 12-flash-36-default
-5.2-cheaper-and-faster | 30-examples-prompt 10-values-only 20-cache 40-flex
+5.2-cheaper-and-faster | 30-examples-prompt 10-values-only 20-cache

@@ -1,0 +1,2 @@
+# Test of the scheduled runner, with a real step.
+5.2-cheaper-and-faster | 40-flex
