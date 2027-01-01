@@ -3,5 +3,5 @@
   "quality_floor": null,
   "budget_usd": 1.0,
   "item_timeout_s": 120,
-  "total_timeout_s": 3600
+  "total_timeout_s": 5400
 }
