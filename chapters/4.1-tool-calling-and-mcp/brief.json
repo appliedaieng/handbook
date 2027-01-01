@@ -1,0 +1,7 @@
+{
+  "name": "Handbook 4.1: Tool calling and MCP",
+  "quality_floor": null,
+  "budget_usd": 1.0,
+  "item_timeout_s": 180,
+  "total_timeout_s": 5400
+}

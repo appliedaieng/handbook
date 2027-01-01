@@ -1,0 +1,12 @@
+{
+  "type": "object",
+  "required": ["reply", "actions"],
+  "properties": {
+    "reply": {"type": "string"},
+    "actions": {"type": "array", "items": {"type": "object"}},
+    "tool_calls": {"type": "integer"},
+    "failed_tool_calls": {"type": "integer"},
+    "model_calls": {"type": "integer"},
+    "asked_customer": {"type": "integer"}
+  }
+}
