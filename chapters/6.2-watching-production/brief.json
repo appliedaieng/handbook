@@ -1,0 +1,7 @@
+{
+  "name": "Handbook 6.2: Watching it in production",
+  "quality_floor": null,
+  "budget_usd": 1.0,
+  "item_timeout_s": 60,
+  "total_timeout_s": 1800
+}
