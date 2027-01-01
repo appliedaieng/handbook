@@ -1,0 +1,38 @@
+{
+  "brief": "Handbook 2.2: When the cheap model wins",
+  "submission": "/home/runner/work/handbook/handbook/chapters/5.2-cheaper-and-faster/solutions/40-flex",
+  "backend": "inprocess",
+  "quality": 23.33,
+  "vendor_name_acc": 23.33,
+  "invoice_number_acc": 23.33,
+  "invoice_date_acc": 23.33,
+  "due_date_acc": 23.33,
+  "currency_acc": 23.33,
+  "subtotal_acc": 23.33,
+  "tax_acc": 23.33,
+  "total_acc": 23.33,
+  "buyer_name_acc": 23.33,
+  "items": 30,
+  "cost_usd": 0.003152,
+  "cost_per_1k_usd": 0.1051,
+  "p50_latency_s": 120,
+  "p95_latency_s": 120,
+  "quality_floor": null,
+  "above_floor": true,
+  "failed_items": 23,
+  "over_budget": false,
+  "model_calls": 135,
+  "models": [
+    "gemini-3.1-flash-lite"
+  ],
+  "tokens": {
+    "prompt": 6391,
+    "completion": 1036,
+    "cached": 0
+  },
+  "tiers": {},
+  "errors": {
+    "item_timeout": 23
+  },
+  "scored": true
+}
