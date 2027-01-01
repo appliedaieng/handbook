@@ -2,8 +2,6 @@
 
 Answer customer questions from a help centre, cite the articles you used, and measure the three parts separately: did the search find the right article, is the answer right, and do the citations hold up.
 
-> **Draft, not published.** Steps 0 and 1 (search only, no model) are measured and reproducible with `run_all.sh`. Steps 10 and 11 need `run_model.sh` on Gemini 3.5 Flash-Lite (free tier).
-
 ## 1. The task
 
 > Larkspur's support team wants a help bot that answers customers from the
@@ -68,29 +66,35 @@ Step 1 drops the three articles marked "replaced" before building the search ind
 
 For pasting one article, this barely matters: no replaced article was ever the top result, and the one question that changed moved because the index's word statistics shifted. It matters for the next step. In step 0, a replaced article was among the top 5 for 8 of the 40 questions, and a model reads all five. For "Does SSO work with Microsoft on the Team plan?", the second result was the old article that says SSO was on Team. Cleaning the index is a one-line fix that takes a wrong answer off the table before any model sees it.
 
-<!-- MEASURE: fill 5.2 and 5.3 from results/*.json after run_model.sh -->
-
 ### 5.2 A model writes the answer from the top 5, and cites them
 
 Step 10 sends the question and step 1's top 5 articles, each with its id, to the model. The rules: use only the articles, cite every article used, never use a replaced one, and say "The help centre doesn't cover that." when the articles don't answer the question.
 
 | Step 10, test | Quality | Facts | Citation precision | Abstain | Cost per 1,000 | p95 |
 |---|---|---|---|---|---|---|
-| Answer with citations | {q} | {f} | {cp} | {a} | {c} | {p} |
+| Answer with citations | **77.5** (+10.0) | 78.4 | 96.9 | 100 | $0.21 | 7.9 s |
 
-What to look for: recall at 5 is the ceiling. The model can't cite an article the search didn't find, so about 11% of answerable questions are lost before the model writes a word.
+Two things got much better at once. The citations became trustworthy: 96.9% of cited articles support the answer, against 73.0% for pasting the top result. And the bot learned to say "I don't know": all 4 questions the help centre doesn't cover got "The help centre doesn't cover that." with no citation, where the search box answered all 4 with a wrong article. It never cited a replaced article.
+
+Recall at 5 was the ceiling, as expected. The 4 questions whose article the search never found ("Our card bounced", the contractor, the founder leaving, the webhooks question) all got "The help centre doesn't cover that.": honest, but wrong, because the help centre does cover them. Two more were wrong in a way we didn't expect. "Does SSO work with Microsoft on the Team plan?" and "We're 3 people on Team paying monthly. What does that cost?" both had the right articles in the top 5, but each answer needs two articles together (SSO and plans; prices and seats). The model played it safe and said the help centre doesn't cover it.
 
 ### 5.3 Rewrite the search before searching
 
-Step 11 adds one call before the search: the model turns the customer's question into help-centre words ("bounced card" becomes "failed payment, retry, read only"), and the search runs on the question plus those words. Then step 10's answer step.
+Step 11 adds one call before the search: the model turns the customer's question into help-centre words (for "bounced card", words like "failed payment" and "retry"), and the search runs on the question plus those words. Then step 10's answer step.
 
 | Step 11, test | Quality | Recall at 5 | Facts | Citation precision | Abstain | Cost per 1,000 | p95 |
 |---|---|---|---|---|---|---|---|
-| Rewrite, then search | {q} | {r5} | {f} | {cp} | {a} | {c} | {p} |
+| Rewrite, then search | **87.5** (+10.0) | 100 | 89.2 | 97.2 | 100 | $0.30 | 32.0 s |
 
+Recall at 5 went from 89.2 to 100: every answerable question now finds a supporting article in the top 5, and the card, contractor, founder and webhooks questions are answered and cited. The four uncovered questions still get "doesn't cover that". The cost is one more short call per question, about 40% more, $0.30 per 1,000 questions.
+
+p95 rose from 7.9 to 32.0 seconds, and that one needs care. The median went from 0.9 to 3.6 seconds, as two calls should, but three questions took 32 to 45 seconds because the free tier paused or refused calls and the harness retried (89 calls for 40 questions, where 80 were needed). On a paid tier the slow end would look much closer to step 10's. The lesson for a real launch: measure latency on the tier you'll ship on.
+
+What's left: the two questions that need two articles together, one answer about the Gantt chart that says "no" but doesn't point to the timeline view, and two misses that are our own scoring, in section 6.
 ## 6. What went wrong
 
 - **Our fact checks are easy to pass by pasting.** "Facts" only checks that the right words appear. Step 0 pastes a whole article, so any fact stated in it counts, even though the customer still has to read the article to find it. That's part of why a search box scores 65. We kept the check simple and say so; chapter 1.3 shows how to check answers with a judge you've tested.
+- **Our scorer is stricter than a reader.** Two of step 11's five misses are ours. "Ownership can be transferred" fails the fact check because the check wants the word "transfer", and "transferred" isn't that word. The answer about removing a seat mid-month also cites the article on removing a member, which does support it, but our labels list only the seats article, so citation precision counts it as wrong. We left both as they are: changing the labels after seeing the answers would be tuning the test to the system. A fairer check would accept word forms and a wider list of supporting articles, decided before the run.
 - **Dev was too easy to learn from.** All 11 answerable dev questions found their article in the top 3, so dev gave no hint of the vocabulary problem the test set showed. A dev set has to be as hard as the real questions, or it can't guide you.
 
 ## 7. Your turn
@@ -100,7 +104,7 @@ Write five questions a real customer might ask about a product you know, with th
 ## 8. Last tested
 
 ```
-Last tested: 27 December 2026 (steps 0 and 1)
+Last tested: 30 December 2026 (steps 10 and 11); 27 December 2026 (steps 0 and 1)
 Models: none for steps 0 and 1; gemini-3.5-flash-lite (Google free tier, temperature 0) for steps 10 and 11
 Harness: copy in harness/ (see harness/VERSION)
 Results: results/*.json and results/*.preds.jsonl in this folder
