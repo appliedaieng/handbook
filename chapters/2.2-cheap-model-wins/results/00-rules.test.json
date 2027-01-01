@@ -1,0 +1,32 @@
+{
+  "brief": "Handbook 2.2: When the cheap model wins",
+  "submission": "/home/claude/handbook/chapters/2.2-cheap-model-wins/solutions/00-rules",
+  "backend": "inprocess",
+  "quality": 49.48,
+  "vendor_name_acc": 72.0,
+  "invoice_number_acc": 50.0,
+  "invoice_date_acc": 48.0,
+  "due_date_acc": 59.33,
+  "currency_acc": 100.0,
+  "subtotal_acc": 8.67,
+  "tax_acc": 0.0,
+  "total_acc": 54.67,
+  "buyer_name_acc": 52.67,
+  "items": 150,
+  "cost_usd": 0.0,
+  "cost_per_1k_usd": 0.0,
+  "p50_latency_s": 0.0,
+  "p95_latency_s": 0.0,
+  "quality_floor": null,
+  "above_floor": true,
+  "failed_items": 0,
+  "over_budget": false,
+  "model_calls": 0,
+  "models": [],
+  "tokens": {
+    "prompt": 0,
+    "completion": 0
+  },
+  "errors": {},
+  "scored": true
+}
