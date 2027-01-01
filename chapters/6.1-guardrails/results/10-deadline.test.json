@@ -1,0 +1,32 @@
+{
+  "brief": "Handbook 6.1: Guardrails and graceful failure",
+  "submission": "/home/claude/handbook/chapters/6.1-guardrails/solutions/10-deadline",
+  "backend": "inprocess",
+  "quality": 86.64,
+  "category_macro_f1": 84.4,
+  "priority_score": 90.0,
+  "items": 200,
+  "cost_usd": 0.04565,
+  "cost_per_1k_usd": 0.2283,
+  "p50_latency_s": 0.822,
+  "p95_latency_s": 4.744,
+  "quality_floor": null,
+  "above_floor": true,
+  "failed_items": 12,
+  "over_budget": false,
+  "model_calls": 240,
+  "models": [
+    "gemini-3.5-flash-lite"
+  ],
+  "tokens": {
+    "prompt": 116168,
+    "completion": 4320,
+    "cached": 0
+  },
+  "tiers": {},
+  "errors": {
+    "schema": 12
+  },
+  "first_error": "schema: missing field 'category'",
+  "scored": true
+}

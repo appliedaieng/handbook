@@ -29,6 +29,10 @@ def _print_report(r: dict) -> None:
     print(f"  cost           ${r['cost_usd']:.4f} total, ${r['cost_per_1k_usd']:.4f} per 1,000 items")
     print(f"  latency        p50 {r['p50_latency_s']:.3f}s   p95 {r['p95_latency_s']:.3f}s")
     print(f"  model calls    {r['model_calls']}   failed items {r['failed_items']}")
+    if r.get("failed_call_statuses"):
+        why = {"429": "rate limit", "503": "provider busy", "502": "provider unreachable", "500": "provider error"}
+        print("  failed calls   " + ", ".join(f"{n} x HTTP {k}" + (f" ({why[k]})" if k in why else "")
+                                          for k, n in r["failed_call_statuses"].items()))
     if r["errors"]:
         print(f"  errors         {r['errors']}")
         if r.get("first_error"):

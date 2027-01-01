@@ -77,6 +77,7 @@ def _inprocess(submission, rows, llm, item_timeout, total_timeout, stop, ledger=
 def _usage(calls) -> dict:
     ok = [c for c in calls if c.get("status", 200) < 400]
     return {"calls": len(calls), "failed_calls": len(calls) - len(ok),
+            "failed_statuses": sorted(c["status"] for c in calls if c.get("status", 200) >= 400),
             "prompt_tokens": sum(c.get("prompt_tokens", 0) for c in ok),
             "completion_tokens": sum(c.get("completion_tokens", 0) for c in ok),
             "cached_tokens": sum(c.get("cached_tokens", 0) for c in ok),
@@ -192,6 +193,7 @@ def run(brief_dir, submission, data=None, backend: str = "inprocess", mock: bool
         "tokens": {"prompt": ledger["prompt_tokens"], "completion": ledger["completion_tokens"],
                    "cached": ledger.get("cached_tokens", 0)},
         "tiers": ledger.get("tiers", {}),
+        "failed_call_statuses": ledger.get("error_statuses", {}),
         "errors": _error_counts(records),
         # For the person running it locally. Never posted: submissions.score keeps a fixed list of fields.
         "first_error": next((r["error"][:300] for r in records if r["error"]), None),

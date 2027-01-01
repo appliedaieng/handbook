@@ -25,6 +25,7 @@ Run alone (as in the docker backend):
 """
 from __future__ import annotations
 
+import collections
 import json
 import math
 import threading
@@ -84,6 +85,8 @@ class Ledger:
                           for t in sorted({c["tier"] for c in self.calls if c.get("tier")})},
                 "over_budget": self.over_budget,
                 "errors": sum(1 for c in self.calls if c.get("status", 200) >= 400),
+                "error_statuses": {str(k): v for k, v in sorted(collections.Counter(
+                    c["status"] for c in self.calls if c.get("status", 200) >= 400).items())},
                 "models": sorted({c["model"] for c in self.calls if c.get("model") and c.get("status", 200) < 400}),
             }
 

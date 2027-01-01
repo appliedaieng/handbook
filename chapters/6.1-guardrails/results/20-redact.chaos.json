@@ -1,0 +1,17 @@
+{
+ "requests": 251,
+ "faults": {
+  "hang": 12,
+  "busy": 12,
+  "rate_limit": 12,
+  "prose": 4,
+  "refusal": 5,
+  "slow": 8
+ },
+ "pii_seen": {
+  "email": 0,
+  "phone": 0,
+  "card": 0
+ },
+ "requests_with_pii": 0
+}

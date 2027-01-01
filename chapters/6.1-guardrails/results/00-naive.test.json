@@ -1,0 +1,33 @@
+{
+  "brief": "Handbook 6.1: Guardrails and graceful failure",
+  "submission": "/home/claude/handbook/chapters/6.1-guardrails/solutions/00-naive",
+  "backend": "inprocess",
+  "quality": 84.31,
+  "category_macro_f1": 82.84,
+  "priority_score": 86.5,
+  "items": 200,
+  "cost_usd": 0.042044,
+  "cost_per_1k_usd": 0.2102,
+  "p50_latency_s": 0.821,
+  "p95_latency_s": 30,
+  "quality_floor": null,
+  "above_floor": true,
+  "failed_items": 20,
+  "over_budget": false,
+  "model_calls": 222,
+  "models": [
+    "gemini-3.5-flash-lite"
+  ],
+  "tokens": {
+    "prompt": 106980,
+    "completion": 3980,
+    "cached": 0
+  },
+  "tiers": {},
+  "errors": {
+    "item_timeout": 11,
+    "schema": 9
+  },
+  "first_error": "item_timeout",
+  "scored": true
+}
