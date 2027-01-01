@@ -64,6 +64,7 @@ def body_from_readme(text, meta, folder):
     # end matter
     sign = 'Written by the editors.'
     body = body.replace('\n' + sign + '\n', '\n')
+    body = link_chapters(body, meta['chapter'])
     url = f"{SITE}/handbook/{meta['slug']}/"
     faq = '\n'.join(f"**{x['q']}**  \n{x['a']}\n" for x in meta['faq'])
     body += (f"\n## Questions\n\n{faq}\n"
@@ -76,6 +77,31 @@ def body_from_readme(text, meta, folder):
              f"\"{meta['title']}.\" *The appliedaiengineer.ai Handbook*, chapter {meta['chapter']}. {url}\n\n"
              f"{sign}\n")
     return body
+
+
+def link_chapters(body, own):
+    """Link the first mention of each other live chapter ("chapter 1.1") to its page,
+    outside code, headings, quotes and tables, so readers and search engines can follow it."""
+    live = {}
+    for f in ROOT.glob('chapters/*/site.json'):
+        m = json.loads(f.read_text())
+        live[m['chapter']] = f"/handbook/{m['slug']}/"
+    done, out, fence = {own}, [], False
+    for line in body.split('\n'):
+        if line.startswith('```'):
+            fence = not fence
+        if fence or line.startswith(('#', '>', '|', '    ')):
+            out.append(line)
+            continue
+        def sub(m):
+            no = m.group(2)
+            if no in done or no not in live:
+                return m.group(0)
+            done.add(no)
+            return f"[{m.group(0)}]({live[no]})"
+        parts = re.split(r'(`[^`]*`|\[[^\]]*\]\([^)]*\))', line)  # leave inline code and links alone
+        out.append(''.join(x if i % 2 else re.sub(r'\b([Cc]hapter) (\d\.\d)\b', sub, x) for i, x in enumerate(parts)))
+    return '\n'.join(out)
 
 
 def frontmatter(meta, words, colab=None):

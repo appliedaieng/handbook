@@ -4,7 +4,7 @@
   "part": "Structured extraction",
   "order": 1,
   "title": "Structured extraction that holds up",
-  "description": "Pull nine fields from invoices in four languages, field by field. Regex 44.6, formats fixed in code 51.1, a model with a JSON schema 100.0.",
+  "description": "Pull nine fields from invoices in four languages. Regex 44.6, formats fixed in code 51.1, a model with a JSON schema 100.0 at $0.52 per 1,000.",
   "lead": "Extract nine fields from scanned invoices in four languages, fix formats in code, let a model read, and add a check that catches wrong totals before they reach the books.",
   "answer": [
     "Measure accuracy per field, not per document, and parse dates and amounts in code. The same regex went from **44.6** to **51.1** only by passing values through one normalise() function.",
