@@ -9,7 +9,7 @@ import json
 
 from make_notebooks import REPO, ROOT, SETUP, KEY, FOOTER, SITE, code, header, md, seen
 
-CH, NO, TITLE, SLUG = "6.1-guardrails", "6.1", "Guardrails and graceful failure", "production/guardrails"
+CH, NO, TITLE, SLUG = "6.1-guardrails", "6.1", "Guardrails and graceful failure", "shipping/guardrails"
 MOCK = '{"category": "bug", "priority": "P3"}'
 
 

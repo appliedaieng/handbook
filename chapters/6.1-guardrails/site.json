@@ -1,0 +1,39 @@
+{
+  "slug": "shipping/guardrails",
+  "chapter": "6.1",
+  "part": "Shipping",
+  "order": 1,
+  "title": "Guardrails and graceful failure",
+  "description": "A ticket triager against a provider that hangs, rate-limits and answers in prose. Four small guards: quality 84.3 to 91.0, slowest ticket 30 s to 8 s, personal data sent 120 to 0.",
+  "lead": "Run a ticket triager against a stand-in provider that fails on purpose, add one guard at a time, and measure what each fixes: a deadline, a fallback, answer checks and redaction.",
+  "answer": [
+    "Retries handle the errors a provider reports; they do nothing for a call that never comes back or comes back with prose. A **4-second deadline** with one more try took our slowest ticket from **30 s to 8 s**, and counting only valid labels, with a rules fallback, left **no ticket unanswered**. Quality went from **84.3 to 91.0**, against a ceiling of 92.6.",
+    "Redacting emails, phone numbers and card numbers before the call took personal data sent to the provider from **120 to 0** without moving quality. In the Handbook's own runs on Gemini's free tier, about **1 call in 100** took over 30 seconds."
+  ],
+  "learn": [
+    "How to test a system against failure on purpose",
+    "Why a reply isn't an answer until you check it",
+    "How to measure that personal data stays out"
+  ],
+  "need": [
+    "Python 3.11, nothing to install",
+    "No key: the main steps use a stand-in provider",
+    "Prepares you for private hiring briefs"
+  ],
+  "tested": "2027-01-01",
+  "models": "Stand-in provider (lib/chaos.py); real-model check on Gemini 3.5 Flash-Lite, 4 Jan 2027",
+  "faq": [
+    {
+      "q": "Don't the OpenAI-style clients already retry?",
+      "a": "They retry errors the provider reports, such as 429 and 503, and in our runs every one of those got through. They don't help with a call that hangs, or a reply in prose, which left 20 of 200 tickets unanswered."
+    },
+    {
+      "q": "How long should a model call's deadline be?",
+      "a": "Above your normal p95 and well below what a person notices. Our calls' p95 was 2.6 seconds, so we used 4 seconds and one more try. Set it from your own latencies."
+    },
+    {
+      "q": "Does redacting personal data hurt quality?",
+      "a": "Not when no label depends on it. Replacing emails, phone numbers and card numbers with placeholders left quality at 91.0 and sent none to the provider. Count what reaches the provider; don't assume the patterns work."
+    }
+  ]
+}
