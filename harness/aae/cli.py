@@ -126,6 +126,11 @@ def main(argv=None) -> None:
     mh.add_argument("--n", type=int, default=300)
     mh.add_argument("--out", required=True)
 
+    sb = sub.add_parser("seal-bank", help="editors: seal a brief's held-out wording bank with its vault public key")
+    sb.add_argument("--brief", required=True)
+    sb.add_argument("--bank", required=True, help="the plain bank JSON, kept out of the repo")
+    sb.add_argument("--public-key", required=True)
+
     ks = sub.add_parser("keys", help="editors: sealed member keys")
     ks.add_argument("action", choices=["new"])
 
@@ -237,7 +242,16 @@ def main(argv=None) -> None:
         seed = os.environ.get("AAE_SECRET_SEED")
         if not seed:
             sys.exit("set AAE_SECRET_SEED (a long random string kept in the scoring repo's secrets)")
-        print(json.dumps(make_hidden(a.brief, seed, a.n, a.out)))
+        print(json.dumps(make_hidden(a.brief, seed, a.n, a.out,
+                                     vault_private_key=os.environ.get("AAE_VAULT_PRIVATE_KEY"))))
+    elif a.cmd == "seal-bank":
+        from .hidden import BANK_FILE, bank_aad
+        from .keyvault import seal
+        brief = Path(a.brief)
+        key = json.loads((brief / "brief.json").read_text())["key"]
+        bank = json.loads(Path(a.bank).read_text())  # must parse: a broken bank would break scoring
+        (brief / BANK_FILE).write_text(seal(a.public_key, json.dumps(bank), bank_aad(key)) + "\n")
+        print(f"sealed {a.bank} into {brief / BANK_FILE} for {key}")
     elif a.cmd == "keys":
         from .keyvault import new_keypair
         priv, pub = new_keypair()

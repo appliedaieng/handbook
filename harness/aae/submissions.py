@@ -217,7 +217,7 @@ def handle(body: str, author: str, issue: int, briefs_root: Path, results_path: 
             if not seed:
                 raise RuntimeError("scoring isn't set up for this brief yet (no secret seed)")
             hidden = work / "hidden.jsonl"
-            make_hidden(sub["brief_dir"], seed, 300, hidden)
+            make_hidden(sub["brief_dir"], seed, 300, hidden, vault_private_key=_secret("AAE_VAULT_PRIVATE_KEY", required=False))
             result = score(sub, hidden, "public", backend=backend)
         finally:
             shutil.rmtree(work, ignore_errors=True)
@@ -274,7 +274,7 @@ def close_brief(results_path: Path, bodies_dir: Path, brief_key: str, briefs_roo
             sub["submission_dir"] = clone(pick["repo"], pick["commit"], work / "submission")
             from .hidden import make_hidden
             hidden = work / "hidden.jsonl"
-            make_hidden(brief["dir"], seed, 300, hidden)
+            make_hidden(brief["dir"], seed, 300, hidden, vault_private_key=_secret("AAE_VAULT_PRIVATE_KEY", required=False))
             result = score(sub, hidden, "private", backend=backend)
             status = "scored" if result.get("scored") else "over_budget"
         except Rejected as e:
