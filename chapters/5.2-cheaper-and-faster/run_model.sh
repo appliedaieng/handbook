@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The model steps. About 480 calls to gemini-3.1-flash-lite in all.
+# The model steps. About 450 calls to gemini-3.1-flash-lite and 30 to gemini-3.6-flash.
 #   export AAE_UPSTREAM_API_KEY=...            # a free Gemini key works
 #   export AAE_UPSTREAM_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai
 #   export AAE_MODEL=gemini-3.1-flash-lite
