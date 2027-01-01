@@ -1,0 +1,2 @@
+# 5 Jan 2027
+4.1-tool-calling-and-mcp | 13-rules 20-mcp

@@ -1,2 +1,3 @@
 # 3 Jan 2027: chapter 3.2's model steps.
 3.2-when-retrieval-fails | 10-embeddings 11-hybrid 12-rerank 13-rewrite 20-answer
+4.1-tool-calling-and-mcp | 00-no-tools 10-terse-tools

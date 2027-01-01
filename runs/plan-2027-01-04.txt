@@ -1,0 +1,2 @@
+# 4 Jan 2027
+4.1-tool-calling-and-mcp | 11-good-descriptions 12-error-messages
