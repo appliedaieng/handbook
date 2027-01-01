@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The model steps. About 450 calls to gemini-3.1-flash-lite and 30 to gemini-3.6-flash.
+# The model steps. About 360 calls to gemini-3.1-flash-lite and 30 to gemini-3.6-flash.
 #   export AAE_UPSTREAM_API_KEY=...            # a free Gemini key works
 #   export AAE_UPSTREAM_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai
 #   export AAE_MODEL=gemini-3.1-flash-lite
@@ -20,7 +20,7 @@ for s in ${AAE_STEPS:-10-values-only 20-cache 30-examples-prompt 40-flex}; do
     10-values-only)     run "$s" "$C22/data/test.jsonl" test ;;
     20-cache)           run "$s" data/traffic.jsonl traffic ;;
     30-examples-prompt) run "$s" "$C22/data/test.jsonl" test30 30 ;;
-    40-flex)            run "$s" "$C22/data/test.jsonl" test ;;
+    40-flex)            run "$s" "$C22/data/test.jsonl" test30 30 ;;
   esac
 done
 python tools/table.py

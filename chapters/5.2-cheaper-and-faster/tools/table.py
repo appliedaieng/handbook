@@ -14,7 +14,7 @@ ROWS = [(C22 / "10-flash-lite-31.test.json", "Start: 2.2 step 10", "150 test"),
         (HERE / "results" / "10-values-only.test.json", "10 Values only", "150 test"),
         (HERE / "results" / "20-cache.traffic.json", "20 Cache", "180 traffic"),
         (HERE / "results" / "30-examples-prompt.test30.json", "30 Examples prompt", "30 test"),
-        (HERE / "results" / "40-flex.test.json", "40 Flex tier", "150 test")]
+        (HERE / "results" / "40-flex.test30.json", "40 Flex tier", "30 test")]
 
 print(f"{'Step':22}{'Set':>13}{'Quality':>9}{'Calls':>7}{'In/call':>9}{'Out/call':>10}{'Cached':>8}"
       f"{'$ per 1k':>10}{'p95':>8}")
