@@ -31,6 +31,9 @@ def _print_report(r: dict) -> None:
     print(f"  model calls    {r['model_calls']}   failed items {r['failed_items']}")
     if r["errors"]:
         print(f"  errors         {r['errors']}")
+        if r.get("first_error"):
+            print(f"  first error    {r['first_error']}")
+            print("                 (every item's error is in the file --preds writes)")
     if not r["scored"]:
         print(f"  NOT SCORED     {r['note']}")
 
@@ -137,6 +140,13 @@ def main(argv=None) -> None:
     a = ap.parse_args(argv)
     if a.cmd == "run":
         from .runner import run
+        if not a.mock and not (os.environ.get("AAE_UPSTREAM_API_KEY") or os.environ.get("OPENAI_API_KEY")):
+            print("No model key set (AAE_UPSTREAM_API_KEY), so any model call will fail. For a check with no\n"
+                  "key, add --mock. For Google's free key, also set AAE_UPSTREAM_BASE_URL (see the brief).",
+                  file=sys.stderr)
+        elif not a.mock and not os.environ.get("AAE_UPSTREAM_BASE_URL"):
+            print("AAE_UPSTREAM_BASE_URL isn't set, so model calls go to OpenAI. For a Gemini key, set it to\n"
+                  "https://generativelanguage.googleapis.com/v1beta/openai", file=sys.stderr)
         rep = run(a.brief, a.submission, data=a.data, backend=a.backend, mock=a.mock, mock_reply=a.mock_reply,
                   limit=a.limit, budget_usd=a.budget, prices_path=a.prices, preds_path=a.preds, split=a.split)
         _print_report(rep)
@@ -145,7 +155,9 @@ def main(argv=None) -> None:
     elif a.cmd == "models":
         from .prices import load_prices
         for name, p in sorted(load_prices(a.prices).items()):
-            print(f"{name:<32} ${p['input']:>7.3f} in   ${p['output']:>7.3f} out   per 1M tokens")
+            if p.get("listed", True):
+                kind = "embeddings" if p.get("kind") == "embedding" else ""
+                print(f"{name:<32} ${p['input']:>7.3f} in   ${p['output']:>7.3f} out   per 1M tokens  {kind}".rstrip())
     elif a.cmd == "gateway":
         from .gateway import Gateway, GatewayConfig
         from .prices import load_prices

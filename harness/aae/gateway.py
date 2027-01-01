@@ -110,6 +110,14 @@ class GatewayConfig:
         return self.prices[model]
 
 
+# Request fields the gateway passes on. Anything else (a provider's built-in web
+# search, stored completions, several completions per call) is refused, because it
+# could spend money or reach the network outside the caps.
+CHAT_FIELDS = {"model", "messages", "temperature", "top_p", "max_tokens", "max_completion_tokens", "n", "stop",
+               "seed", "response_format", "tools", "tool_choice", "parallel_tool_calls", "presence_penalty",
+               "frequency_penalty", "reasoning_effort", "service_tier", "logprobs", "top_logprobs", "user", "stream"}
+
+
 def estimate_prompt_tokens(body: dict) -> int:
     """A deliberately high estimate (characters / 3) used only to reserve budget.
     The real count from the provider replaces it after the call."""
@@ -272,6 +280,14 @@ def _make_handler(cfg: GatewayConfig, ledger: Ledger):
                 return self._err(400, "bad_json", "body is not JSON")
             if body.get("stream"):
                 return self._err(400, "stream_not_supported", "streaming is off so cost can be measured")
+            extra = sorted(set(body) - CHAT_FIELDS)
+            if extra:
+                return self._err(400, "field_not_allowed",
+                                 f"the gateway doesn't pass these request fields: {', '.join(extra)}")
+            if body.get("n", 1) != 1:
+                return self._err(400, "n_not_allowed", "one completion per call (n = 1), so the cap holds")
+            if any(not isinstance(t, dict) or t.get("type") != "function" for t in body.get("tools") or []):
+                return self._err(400, "tool_not_allowed", "only function tools; provider built-in tools are off")
             model = body.get("model")
             price = cfg.model_price(model)
             if price is None or price.get("kind") == "embedding":

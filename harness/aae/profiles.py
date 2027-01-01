@@ -16,7 +16,7 @@ def resolve(profile: str = "byok", provider: str | None = None, prices: dict | N
     """Return the caps for one run: budget_usd, max_calls, max_output_tokens,
     allowed_models (list or None) and upstream_base_url (or None).
 
-    A brief's own caps (from its config.json "caps") can only make a run
+    A brief's own caps (from its brief.json "caps") can only make a run
     stricter, never looser."""
     data = load_profiles(path)
     if profile not in data["profiles"]:

@@ -107,6 +107,19 @@ def scored_today(results: list[dict], builder: str, brief_key: str, now: datetim
                and r.get("status") == "scored" and str(r.get("submitted_at", "")).startswith(day))
 
 
+_SECRETS: dict[str, str] = {}
+
+
+def _secret(name: str, required: bool = True) -> str:
+    """Read a secret once and take it out of os.environ, so no process started
+    afterwards (git, docker, a build) inherits it. It stays in this process only."""
+    if name in os.environ:  # a value set since the last read wins
+        _SECRETS[name] = os.environ.pop(name)
+    if required and name not in _SECRETS:
+        raise KeyError(name)
+    return _SECRETS.get(name, "")
+
+
 def clone(repo: str, commit: str, dest: Path) -> Path:
     """Shallow-fetch one commit, check the size, drop .git. Never runs repo code."""
     dest.mkdir(parents=True, exist_ok=True)
@@ -139,7 +152,7 @@ def score(sub: dict, hidden_path: Path, split: str, backend: str = "docker") -> 
     from .profiles import load_profiles
     from .runner import run
     try:
-        key = open_sealed(os.environ["AAE_VAULT_PRIVATE_KEY"], sub["sealed_key"],
+        key = open_sealed(_secret("AAE_VAULT_PRIVATE_KEY"), sub["sealed_key"],
                           aad_for(sub["builder"], sub["brief_key"]))
     except ValueError:
         raise Rejected("That sealed key wasn't made for this GitHub account and this brief. "
@@ -194,11 +207,13 @@ def handle(body: str, author: str, issue: int, briefs_root: Path, results_path: 
                            "The limit resets at 00:00 UTC.")
         brief_cfg = json.loads((Path(sub["brief_dir"]) / "brief.json").read_text())
         sub["budget"] = brief_cfg.get("budget_usd", 2.0)
+        for name in ("AAE_VAULT_PRIVATE_KEY", "AAE_SECRET_SEED"):  # out of the environment before git or a build runs
+            _secret(name, required=False)
         work = Path(tempfile.mkdtemp(prefix="aae-sub-"))
         try:
             sub["submission_dir"] = clone(sub["repo"], sub["commit"], work / "submission")
             from .hidden import make_hidden
-            seed = os.environ.get("AAE_SECRET_SEED")
+            seed = _secret("AAE_SECRET_SEED", required=False)
             if not seed:
                 raise RuntimeError("scoring isn't set up for this brief yet (no secret seed)")
             hidden = work / "hidden.jsonl"
@@ -247,7 +262,8 @@ def close_brief(results_path: Path, bodies_dir: Path, brief_key: str, briefs_roo
     now = now or datetime.now(timezone.utc)
     results = [json.loads(l) for l in results_path.read_text().splitlines() if l.strip()]
     brief = next(b for b in briefs_by_name(briefs_root).values() if b["key"] == brief_key)
-    seed = os.environ["AAE_SECRET_SEED"]
+    seed = _secret("AAE_SECRET_SEED")
+    _secret("AAE_VAULT_PRIVATE_KEY", required=False)
     rows = []
     for pick in picks_for_close(results, brief_key):
         body = (bodies_dir / f"{pick['issue']}.md").read_text()

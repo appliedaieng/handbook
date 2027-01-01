@@ -193,6 +193,8 @@ def run(brief_dir, submission, data=None, backend: str = "inprocess", mock: bool
                    "cached": ledger.get("cached_tokens", 0)},
         "tiers": ledger.get("tiers", {}),
         "errors": _error_counts(records),
+        # For the person running it locally. Never posted: submissions.score keeps a fixed list of fields.
+        "first_error": next((r["error"][:300] for r in records if r["error"]), None),
     }
     if ledger["over_budget"]:
         report["scored"] = False
@@ -202,10 +204,18 @@ def run(brief_dir, submission, data=None, backend: str = "inprocess", mock: bool
     return report
 
 
+# Error kinds that reports, comments and the results branch may show. A build can
+# raise an exception with any class name it likes, so anything else is counted as
+# "exception": text a build controls never leaves the harness.
+ERROR_KINDS = {"schema", "item_timeout", "total_time_limit", "budget_exceeded", "protocol_mismatch",
+               "LLMError", "exception", "worker_crashed", "bad_output"}
+
+
 def _error_counts(records) -> dict:
     counts: dict[str, int] = {}
     for r in records:
         if r["error"]:
-            key = r["error"].split(":")[0]
+            key = r["error"].split(":")[0].strip()
+            key = key if key in ERROR_KINDS else "exception"
             counts[key] = counts.get(key, 0) + 1
     return counts
