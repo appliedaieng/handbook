@@ -50,7 +50,7 @@ def _call_with_timeout(fn, args, timeout):
     return box.get("out"), box.get("err"), latency
 
 
-def _inprocess(submission, rows, llm, item_timeout, total_timeout, stop):
+def _inprocess(submission, rows, llm, item_timeout, total_timeout, stop, ledger=None):
     solve = load_solve(str(submission))
     out, deadline = [], time.monotonic() + total_timeout
     # Optional pacing for free-tier keys (handbook runs): at least this many seconds
@@ -66,9 +66,21 @@ def _inprocess(submission, rows, llm, item_timeout, total_timeout, stop):
         elif stop():
             rec["error"] = "budget_exceeded"
         else:
+            n0 = len(ledger.calls) if ledger is not None else 0
             rec["output"], rec["error"], rec["latency_s"] = _call_with_timeout(solve, (row["input"], llm), item_timeout)
+            if ledger is not None:  # what this item's calls used; items run one at a time here
+                rec["usage"] = _usage(ledger.calls[n0:])
         out.append(rec)
     return out
+
+
+def _usage(calls) -> dict:
+    ok = [c for c in calls if c.get("status", 200) < 400]
+    return {"calls": len(calls), "failed_calls": len(calls) - len(ok),
+            "prompt_tokens": sum(c.get("prompt_tokens", 0) for c in ok),
+            "completion_tokens": sum(c.get("completion_tokens", 0) for c in ok),
+            "cost_usd": round(sum(c.get("cost_usd", 0.0) for c in ok), 8),
+            "models": sorted({c["model"] for c in ok if c.get("model")})}
 
 
 def _process_spawn(submission, gateway_url, token):
@@ -131,7 +143,8 @@ def run(brief_dir, submission, data=None, backend: str = "inprocess", mock: bool
                 max_output_tokens=caps["max_output_tokens"], run_id=token[:8]), ledger_path=ledger_path))
             stop = lambda: gw.ledger.over_budget  # noqa: E731
             if backend == "inprocess":
-                records = _inprocess(submission, inputs, Client(gw.url, token), item_timeout, total_timeout, stop)
+                records = _inprocess(submission, inputs, Client(gw.url, token), item_timeout, total_timeout, stop,
+                                     ledger=gw.ledger)
             elif backend == "process":
                 from .protocol import run_items
                 records = run_items(_process_spawn(submission, gw.url, token), inputs, item_timeout, total_timeout,
@@ -152,11 +165,14 @@ def run(brief_dir, submission, data=None, backend: str = "inprocess", mock: bool
             invalid += 1
         preds.append(out)
 
-    if preds_path:  # one line per item, for error analysis: id, output, error, latency. No answers.
+    if preds_path:  # one line per item, for error analysis: id, output, error, latency, usage. No answers.
         with open(preds_path, "w") as f:
             for row, rec, out in zip(rows, records, preds):
-                f.write(json.dumps({"id": row["id"], "output": out, "error": rec["error"],
-                                    "latency_s": round(rec["latency_s"], 4)}) + "\n")
+                line = {"id": row["id"], "output": out, "error": rec["error"],
+                        "latency_s": round(rec["latency_s"], 4)}
+                if "usage" in rec:
+                    line["usage"] = rec["usage"]
+                f.write(json.dumps(line) + "\n")
 
     scores = brief.score(preds, golds)
     report = {

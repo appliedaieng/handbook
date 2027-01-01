@@ -64,19 +64,23 @@
       "input": 0.3,
       "output": 2.5,
       "candidate": true,
-      "note": "27 Dec 2026: price from a third-party summary dated 4 Dec 2026; Google's pricing page copy we could read didn't list it yet. Check before a brief. Free tier available."
+      "note": "Checked on Google's Gemini API pricing page on 1 Jan 2027. Free tier available.",
+      "checked": "2027-01-01"
     },
     "gemini-3.1-flash-lite": {
       "provider": "google",
       "input": 0.25,
       "output": 1.5,
-      "candidate": true
+      "candidate": true,
+      "checked": "2027-01-01"
     },
     "gemini-3.6-flash": {
       "provider": "google",
       "input": 1.5,
       "output": 7.5,
-      "candidate": true
+      "candidate": true,
+      "checked": "2027-01-01",
+      "note": "Checked on Google's Gemini API pricing page on 1 Jan 2027. Was $0.75 in / $3.75 out until 31 Dec 2026; doubled on 1 Jan 2027. Output includes thinking tokens."
     }
   }
 }

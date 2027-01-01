@@ -56,9 +56,12 @@ def _parse(text: str):
 THINKING = {"gemini-3.6-flash": {"reasoning_effort": "low"}}
 
 
-def extract(llm, model: str, doc: str, rules: str = LABELS, max_tokens: int = 300) -> dict:
+def extract(llm, model: str, doc: str, rules: str = LABELS, max_tokens: int = 300,
+            thinking: dict | None = None) -> dict:
+    """thinking: None uses THINKING above; {} sends the model's own default."""
+    extra = THINKING.get(model, {}) if thinking is None else thinking
     resp = llm.chat.completions.create(
-        model=model, temperature=0, max_tokens=max_tokens, **THINKING.get(model, {}),
+        model=model, temperature=0, max_tokens=max_tokens, **extra,
         messages=[{"role": "user", "content": PROMPT.format(rules=rules, doc=doc, keys=", ".join(FIELDS))}],
         response_format={"type": "json_schema",
                          "json_schema": {"name": "invoice", "schema": SCHEMA, "strict": True}},
