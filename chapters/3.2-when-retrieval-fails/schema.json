@@ -1,0 +1,9 @@
+{
+  "type": "object",
+  "required": ["answer", "sources", "retrieved"],
+  "properties": {
+    "answer": {"type": "string"},
+    "sources": {"type": "array", "items": {"type": "string"}},
+    "retrieved": {"type": "array", "items": {"type": "string"}}
+  }
+}
