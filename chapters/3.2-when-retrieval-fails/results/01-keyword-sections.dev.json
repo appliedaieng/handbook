@@ -1,0 +1,33 @@
+{
+  "brief": "Handbook 3.2: When retrieval fails",
+  "submission": "/home/claude/handbook/chapters/3.2-when-retrieval-fails/solutions/01-keyword-sections",
+  "backend": "inprocess",
+  "quality": 71.43,
+  "recall_at_1": 75.0,
+  "recall_at_3": 90.0,
+  "recall_at_5": 90.0,
+  "facts": 75.0,
+  "citation_precision": 75.0,
+  "citation_recall": 75.0,
+  "abstain": 0.0,
+  "stale_cited": 0,
+  "items": 21,
+  "cost_usd": 0.0,
+  "cost_per_1k_usd": 0.0,
+  "p50_latency_s": 0.0,
+  "p95_latency_s": 0.0,
+  "quality_floor": null,
+  "above_floor": true,
+  "failed_items": 0,
+  "over_budget": false,
+  "model_calls": 0,
+  "models": [],
+  "tokens": {
+    "prompt": 0,
+    "completion": 0,
+    "cached": 0
+  },
+  "tiers": {},
+  "errors": {},
+  "scored": true
+}
