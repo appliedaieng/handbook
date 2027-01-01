@@ -32,7 +32,7 @@ python tools/real_latency.py path/to/*.preds.jsonl   # slow calls in your own ru
 
 ## 3. The eval set, and a provider that fails on purpose
 
-The tickets are chapter 1.1's 200 test tickets with personal data written in. About 40% of them (76 of 200) now contain an email address, a phone number or a card number, the way customers write them: "You can reach me at dana.w@outlook.example", "The card we pay with is 4242 4242 4242 4242, in case you need it". Every value is made up: the card numbers are the well-known test numbers, the phone numbers are in ranges kept for fiction. The labels don't change; personal data never decides a label.
+The tickets are chapter 1.1's 200 test tickets with personal data written in. About 40% of them (76 of 200) now contain an email address, a phone number or a card number, the way customers write them: `You can reach me at dana.w@outlook.example`, `The card we pay with is 4242 4242 4242 4242, in case you need it`. Every value is made up: the card numbers are the well-known test numbers, the phone numbers are in ranges kept for fiction. The labels don't change; personal data never decides a label.
 
 You can't make a real provider fail on cue, so `lib/chaos.py` stands in for one. It speaks the same API as Gemini's OpenAI-compatible endpoint, answers with the right labels 90% of the time, and on some calls misbehaves:
 
@@ -119,7 +119,7 @@ clean = dict(item, subject=redact(item["subject"]), body=redact(item["body"]))
 
 `redact()` replaces email addresses, card numbers and phone numbers with `[email]`, `[card]` and `[phone]` before the ticket leaves. Card numbers go first, so the phone pattern can't eat half of one. Personal data sent to the provider: **0**, from 133. Quality: unchanged at 91.0, as it should be, since no label depends on an email address.
 
-Three regular expressions are not a data-protection programme. They catch the formats in our tickets; they don't catch a name, a street address, or a card number written with dots. What they show is the shape of the fix: remove what the task doesn't need before the text leaves, and measure that it's gone, the way the stand-in counts it here. On the real model, step 20 runs on 4 January 2027 to check that quality holds there too (section 8).
+Three regular expressions are not a data-protection programme. They catch the formats in our tickets; they don't catch a name, a street address, or a card number written with dots. What they show is the shape of the fix: remove what the task doesn't need before the text leaves, and measure that it's gone, the way the stand-in counts it here. On the real model, step 20 runs on 4 January 2027 to check that quality holds there too.
 
 ## 6. What went wrong, and the mistakes that make guardrail numbers lie
 
