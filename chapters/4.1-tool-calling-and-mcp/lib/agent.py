@@ -55,7 +55,8 @@ class Local:
         return self.backend.calls
 
 
-def run(llm, task: dict, tools: list, system: str = SYSTEM, errors: str = "message", executor=None) -> dict:
+def run(llm, task: dict, tools: list, system: str = SYSTEM, errors: str = "message", executor=None,
+        temperature: float = 0) -> dict:
     backend = executor or Local(task["world"], errors)
     replies = list(task.get("customer_replies", []))
     messages = [{"role": "system", "content": system},
@@ -63,7 +64,8 @@ def run(llm, task: dict, tools: list, system: str = SYSTEM, errors: str = "messa
     model_calls, final = 0, ""
     while model_calls < MAX_MODEL_CALLS:
         kwargs = {"tools": tools} if tools else {}
-        resp = llm.chat.completions.create(model=MODEL, temperature=0, max_tokens=400, messages=messages, **kwargs)
+        resp = llm.chat.completions.create(model=MODEL, temperature=temperature, max_tokens=400, messages=messages,
+                                              **kwargs)
         model_calls += 1
         msg = resp.choices[0].message
         calls = getattr(msg, "tool_calls", None) or []
@@ -88,6 +90,7 @@ def run(llm, task: dict, tools: list, system: str = SYSTEM, errors: str = "messa
             continue
         break
     return {"reply": final, "actions": backend.actions, "tool_calls": len(backend.calls),
+            "tools_used": [c["tool"] + ("" if c["ok"] else "!" + c.get("code", "")) for c in backend.calls],
             "failed_tool_calls": sum(1 for c in backend.calls if not c["ok"]), "model_calls": model_calls,
             "asked_customer": len(task.get("customer_replies", [])) - len(replies)}
 
