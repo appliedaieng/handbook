@@ -81,7 +81,8 @@ def _usage(calls) -> dict:
             "completion_tokens": sum(c.get("completion_tokens", 0) for c in ok),
             "cached_tokens": sum(c.get("cached_tokens", 0) for c in ok),
             "cost_usd": round(sum(c.get("cost_usd", 0.0) for c in ok), 8),
-            "models": sorted({c["model"] for c in ok if c.get("model")})}
+            "models": sorted({c["model"] for c in ok if c.get("model")}),
+            "tiers": sorted({c["tier"] for c in ok if c.get("tier")})}
 
 
 def _process_spawn(submission, gateway_url, token):
@@ -190,6 +191,7 @@ def run(brief_dir, submission, data=None, backend: str = "inprocess", mock: bool
         "models": ledger.get("models", []),
         "tokens": {"prompt": ledger["prompt_tokens"], "completion": ledger["completion_tokens"],
                    "cached": ledger.get("cached_tokens", 0)},
+        "tiers": ledger.get("tiers", {}),
         "errors": _error_counts(records),
     }
     if ledger["over_budget"]:

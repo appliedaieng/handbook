@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The model steps. About 330 calls to gemini-3.1-flash-lite in all.
+# The model steps. About 480 calls to gemini-3.1-flash-lite in all.
 #   export AAE_UPSTREAM_API_KEY=...            # a free Gemini key works
 #   export AAE_UPSTREAM_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai
 #   export AAE_MODEL=gemini-3.1-flash-lite
@@ -15,11 +15,12 @@ run() {  # step, data file, results name, limit
   python -m aae run ${4:+--limit "$4"} ${AAE_LIMIT:+--limit "$AAE_LIMIT"} --brief "$C22" --submission "solutions/$1" \
     --data "$2" --json "results/$1.$3.json" --preds "results/$1.$3.preds.jsonl" > /dev/null
 }
-for s in ${AAE_STEPS:-10-values-only 20-cache 30-examples-prompt}; do
+for s in ${AAE_STEPS:-10-values-only 20-cache 30-examples-prompt 40-flex}; do
   case "$s" in
     10-values-only)     run "$s" "$C22/data/test.jsonl" test ;;
     20-cache)           run "$s" data/traffic.jsonl traffic ;;
     30-examples-prompt) run "$s" "$C22/data/test.jsonl" test30 30 ;;
+    40-flex)            run "$s" "$C22/data/test.jsonl" test ;;
   esac
 done
 python tools/table.py

@@ -80,6 +80,8 @@ class Ledger:
                 "prompt_tokens": sum(c.get("prompt_tokens", 0) for c in self.calls),
                 "completion_tokens": sum(c.get("completion_tokens", 0) for c in self.calls),
                 "cached_tokens": sum(c.get("cached_tokens", 0) for c in self.calls),
+                "tiers": {t: sum(1 for c in self.calls if c.get("tier") == t)
+                          for t in sorted({c["tier"] for c in self.calls if c.get("tier")})},
                 "over_budget": self.over_budget,
                 "errors": sum(1 for c in self.calls if c.get("status", 200) >= 400),
                 "models": sorted({c["model"] for c in self.calls if c.get("model") and c.get("status", 200) < 400}),
@@ -251,8 +253,13 @@ def _make_handler(cfg: GatewayConfig, ledger: Ledger):
                 details = usage.get("prompt_tokens_details") or {}
                 cached = int(details.get("cached_tokens", 0) or 0) if isinstance(details, dict) else 0
                 cost = cost_usd(price, pt, ct, cached) if status < 400 else 0.0
+                # A provider's cheaper tier (Gemini's "flex": half price, slower) counts only
+                # when the reply says that tier served it, never because it was asked for.
+                tier = resp.get("service_tier") if isinstance(resp.get("service_tier"), str) else None
+                cost *= (price.get("tiers") or {}).get(tier, 1.0)
                 ledger.add({"ts": time.time(), "run_id": cfg.run_id, "model": model, "status": status,
-                            "prompt_tokens": pt, "completion_tokens": ct, "cached_tokens": cached, "cost_usd": cost,
+                            "prompt_tokens": pt, "completion_tokens": ct, "cached_tokens": cached,
+                            "tier": tier, "cost_usd": cost,
                             "reserved_usd": round(worst, 6), "latency_s": round(latency, 4)})
             finally:
                 ledger.release(worst)

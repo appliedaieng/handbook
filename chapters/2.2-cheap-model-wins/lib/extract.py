@@ -57,9 +57,10 @@ THINKING = {"gemini-3.6-flash": {"reasoning_effort": "low"}}
 
 
 def extract(llm, model: str, doc: str, rules: str = LABELS, max_tokens: int = 300,
-            thinking: dict | None = None) -> dict:
-    """thinking: None uses THINKING above; {} sends the model's own default."""
-    extra = THINKING.get(model, {}) if thinking is None else thinking
+            extra: dict | None = None) -> dict:
+    """extra: more request fields. None sends THINKING's setting for the model;
+    {} sends nothing extra, so the model thinks as much as it likes by default."""
+    extra = THINKING.get(model, {}) if extra is None else extra
     resp = llm.chat.completions.create(
         model=model, temperature=0, max_tokens=max_tokens, **extra,
         messages=[{"role": "user", "content": PROMPT.format(rules=rules, doc=doc, keys=", ".join(FIELDS))}],

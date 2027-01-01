@@ -14,4 +14,4 @@ MODEL = "gemini-3.6-flash"
 
 
 def solve(item: dict, llm) -> dict:
-    return extract(llm, MODEL, item["document"], thinking={})
+    return extract(llm, MODEL, item["document"], extra={})
