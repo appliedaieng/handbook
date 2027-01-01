@@ -1,0 +1,33 @@
+{
+  "brief": "Handbook 3.1: RAG with citations, measured",
+  "submission": "/home/runner/work/handbook/handbook/chapters/3.1-rag-with-citations/solutions/10-answer-with-citations",
+  "backend": "inprocess",
+  "quality": 100.0,
+  "recall_at_1": 63.64,
+  "recall_at_3": 100.0,
+  "recall_at_5": 100.0,
+  "facts": 100.0,
+  "citation_precision": 100.0,
+  "citation_recall": 100.0,
+  "abstain": 100.0,
+  "stale_cited": 0,
+  "items": 12,
+  "cost_usd": 0.002633,
+  "cost_per_1k_usd": 0.2194,
+  "p50_latency_s": 0.564,
+  "p95_latency_s": 10.626,
+  "quality_floor": null,
+  "above_floor": true,
+  "failed_items": 0,
+  "over_budget": false,
+  "model_calls": 12,
+  "models": [
+    "gemini-3.5-flash-lite"
+  ],
+  "tokens": {
+    "prompt": 4502,
+    "completion": 513
+  },
+  "errors": {},
+  "scored": true
+}

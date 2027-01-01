@@ -2,8 +2,6 @@
 
 Read every wrong answer before you change anything, sort them into groups, and fix the biggest group first. Here 33 of 40 failures turn out to be one mistake, and 5 more aren't the model's fault at all.
 
-> **Draft, not published.** Sections 3 and 4 are measured and reproducible with `run_all.sh` (no key), from chapter 1.1's saved model run. Sections 5 and 6 need `run_model.sh` on Gemini 3.5 Flash-Lite (free tier).
-
 ## 1. The task
 
 > Chapter 1.1 ended with one prompt that triages Larkspur's support tickets
@@ -67,18 +65,25 @@ Step 11 (`solutions/11-decide-priority-in-code`) changes what we ask. The model 
 
 It also caps the answer at 64 tokens, as chapter 0.2 recommends.
 
-<!-- MEASURE: fill from results/*.json after run_model.sh -->
-
 | Step | Fresh 30 (never read) | First 50 (read) | Generated 200 (read) | Cost per 1,000 | p95 |
 |---|---|---|---|---|---|
-| Step 10, one prompt | {q10f} | 94.4 | 95.0 | {c10} | {p10} |
-| Step 11, blocking in code | **{q11f}** | {q11a} | {q11t} | {c11} | {p11} |
+| Step 10, one prompt | 92.8 | 94.4 | 95.0 | $0.22 | 8.6 s |
+| Step 11, blocking in code | **100.0** | 97.2 | 99.7 | $0.24 | 5.5 s |
 
-{One paragraph: what changed, whether the gain on the fresh 30 is bigger than chance (tools/bootstrap from 1.1), what it cost.}
+On the 30 tickets nobody had read, step 10 got 7 wrong, and 6 of those were the same mistake as before: a priority one level too high ("the search box loses my text when I switch tabs" called P2 when the runbook says P3). Step 11 got all 30 right. Thirty tickets is a small set: `tools/bootstrap.py` from chapter 1.1 puts step 10's score anywhere from 86.6 to 98.0. Step 11's 100 is above even the top of that range, and it gained on the two sets we had read too, 94.4 to 97.2 and 95.0 to 99.7, so the gain is real, not luck. It cost about 8% more per ticket, because the answer now carries one more field, and it was faster at the slow end: p95 fell from 8.6 to 5.5 seconds. Measured on 29 and 30 December 2026 with Gemini 3.5 Flash-Lite on the free tier.
 
 ## 6. Check the fix didn't break something else
 
-{Run tools/groups.py on step 11's failures: did "priority too high" shrink, and did "priority too low" appear? Fill from results.}
+A fix can trade one mistake for another. If the model now says "not blocking" too easily, a new group appears: priority too **low**. `tools/groups.py` on step 11's answers for all 280 tickets:
+
+| Group | Step 10 (250 tickets, chapter 1.1) | Step 11 (280 tickets) |
+|---|---|---|
+| Priority too high | 33 | 0 |
+| Priority too low | 0 | 0 |
+| Bug called an outage | 5 | 1 |
+| Category mix-ups between how-to, sign-in and feature request | 2 | 2 |
+
+The big group is gone, and no "too low" group took its place. Three failures are left, each a different reason, so none is worth a change yet. One is the unclear outage rule from section 4, which only a clearer rule fixes. The other two are questions that sound like requests: "I'd like to add a 'client name' column. Possible?" is a how-to, and "Can we force everyone to sign out of all devices?" is a sign-in question. Both were called feature requests.
 
 ## 7. What went wrong
 
@@ -92,8 +97,8 @@ Run `tools/failure_sheet.py` on your own system's failures, or on step 11's, and
 ## 9. Last tested
 
 ```
-Last tested: 27 December 2026 (sections 3 and 4)
-Models: gemini-3.5-flash-lite (Google free tier, temperature 0), chapter 1.1's step 10 results for sections 3 and 4
+Last tested: 30 December 2026 (sections 5 and 6); 27 December 2026 (sections 3 and 4)
+Models: gemini-3.5-flash-lite (Google free tier, temperature 0); sections 3 and 4 read chapter 1.1's step 10 results
 Harness: copy in harness/ (see harness/VERSION)
 Results: results/*.json in this folder; chapter 1.1's results/ for sections 3 and 4
 ```
