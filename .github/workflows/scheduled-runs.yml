@@ -41,6 +41,11 @@ jobs:
           if [ -z "$AAE_UPSTREAM_API_KEY" ]; then echo "The GEMINI_API_KEY secret isn't set."; exit 1; fi
           git config user.name "appliedaiengineer.ai runs"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Run each day's plan once: GitHub's schedule can fire late, and a run started by
+          # hand must not be repeated by the schedule on a used-up free allowance.
+          TAG="ran-$(date -u +%F)"
+          if git ls-remote --exit-code --tags origin "$TAG" >/dev/null; then echo "Today's plan already ran ($TAG)."; exit 0; fi
+          git tag "$TAG" && git push -q origin "$TAG"
           grep -v '^\s*#' "$PLAN" | grep -v '^\s*$' | while IFS='|' read -r chapter steps; do
             chapter="$(echo "$chapter" | xargs)"; steps="$(echo "$steps" | xargs)"
             echo "::group::$chapter $steps"
