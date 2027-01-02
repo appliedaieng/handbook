@@ -1,0 +1,162 @@
+{
+ "10-flash-lite-31": {
+  "name": "3.1 Flash-Lite",
+  "measured": null,
+  "estimates": {
+   "e00_napkin": {
+    "per_1k": 0.6062500000000001,
+    "prompt_tokens": 625.0,
+    "completion_tokens": 300,
+    "calls_per_item": 1.0
+   },
+   "e10_tokens_per_call": {
+    "per_1k": 0.38668749999999996,
+    "prompt_tokens": 779.35,
+    "completion_tokens": 127.9,
+    "calls_per_item": 1.0
+   },
+   "e20_cost_per_item": {
+    "per_1k": 0.38668749999999996,
+    "calls_per_item": 1,
+    "prompt_tokens": 779.35,
+    "completion_tokens": 127.9
+   },
+   "e30_range": {
+    "per_1k": 0.38668749999999996,
+    "calls_per_item": 1,
+    "prompt_tokens": 779.35,
+    "completion_tokens": 127.9,
+    "low": 0.3802375,
+    "high": 0.39294999999999997
+   }
+  }
+ },
+ "11-flash-lite-35": {
+  "name": "3.5 Flash-Lite",
+  "measured": null,
+  "estimates": {
+   "e00_napkin": {
+    "per_1k": 0.9375,
+    "prompt_tokens": 625.0,
+    "completion_tokens": 300,
+    "calls_per_item": 1.0
+   },
+   "e10_tokens_per_call": {
+    "per_1k": 0.5536800000000001,
+    "prompt_tokens": 779.35,
+    "completion_tokens": 127.95,
+    "calls_per_item": 1.0
+   },
+   "e20_cost_per_item": {
+    "per_1k": 0.55368,
+    "calls_per_item": 1,
+    "prompt_tokens": 779.35,
+    "completion_tokens": 127.95
+   },
+   "e30_range": {
+    "per_1k": 0.55368,
+    "calls_per_item": 1,
+    "prompt_tokens": 779.35,
+    "completion_tokens": 127.95,
+    "low": 0.54411,
+    "high": 0.56287
+   }
+  }
+ },
+ "12-flash-36": {
+  "name": "3.6 Flash",
+  "measured": null,
+  "estimates": {
+   "e00_napkin": {
+    "per_1k": 3.1875,
+    "prompt_tokens": 625.0,
+    "completion_tokens": 300,
+    "calls_per_item": 1.0
+   },
+   "e10_tokens_per_call": {
+    "per_1k": 0.0,
+    "prompt_tokens": 0.0,
+    "completion_tokens": 0.0,
+    "calls_per_item": 1.0
+   },
+   "e20_cost_per_item": {
+    "per_1k": 0,
+    "calls_per_item": 4.95,
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+   },
+   "e30_range": {
+    "per_1k": 0,
+    "calls_per_item": 4.95,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "low": 0,
+    "high": 0
+   }
+  }
+ },
+ "20-cascade": {
+  "name": "Cascade",
+  "measured": null,
+  "estimates": {
+   "e00_napkin": {
+    "per_1k": 0.6062500000000001,
+    "prompt_tokens": 625.0,
+    "completion_tokens": 300,
+    "calls_per_item": 1.0
+   },
+   "e10_tokens_per_call": {
+    "per_1k": 0.38668749999999996,
+    "prompt_tokens": 779.35,
+    "completion_tokens": 127.9,
+    "calls_per_item": 1.0
+   },
+   "e20_cost_per_item": {
+    "per_1k": 0.38668749999999996,
+    "calls_per_item": 1.4,
+    "prompt_tokens": 779.35,
+    "completion_tokens": 127.9
+   },
+   "e30_range": {
+    "per_1k": 0.38668749999999996,
+    "calls_per_item": 1.4,
+    "prompt_tokens": 779.35,
+    "completion_tokens": 127.9,
+    "low": 0.38025,
+    "high": 0.39297499999999996
+   }
+  }
+ },
+ "21-short-rules": {
+  "name": "Short rules",
+  "measured": null,
+  "estimates": {
+   "e00_napkin": {
+    "per_1k": 0.5389375000000001,
+    "prompt_tokens": 355.75,
+    "completion_tokens": 300,
+    "calls_per_item": 1.0
+   },
+   "e10_tokens_per_call": {
+    "per_1k": 0.3045375,
+    "prompt_tokens": 451.35,
+    "completion_tokens": 127.8,
+    "calls_per_item": 1.0
+   },
+   "e20_cost_per_item": {
+    "per_1k": 0.3045375,
+    "calls_per_item": 1,
+    "prompt_tokens": 451.35,
+    "completion_tokens": 127.8
+   },
+   "e30_range": {
+    "per_1k": 0.3045375,
+    "calls_per_item": 1,
+    "prompt_tokens": 451.35,
+    "completion_tokens": 127.8,
+    "low": 0.29823750000000004,
+    "high": 0.31086250000000004
+   }
+  }
+ }
+}

@@ -1,0 +1,42 @@
+{
+  "brief": "Handbook 2.2: When the cheap model wins",
+  "submission": "/home/runner/work/handbook/handbook/chapters/2.2-cheap-model-wins/solutions/20-cascade",
+  "backend": "inprocess",
+  "quality": 87.78,
+  "vendor_name_acc": 90.0,
+  "invoice_number_acc": 90.0,
+  "invoice_date_acc": 80.0,
+  "due_date_acc": 80.0,
+  "currency_acc": 90.0,
+  "subtotal_acc": 90.0,
+  "tax_acc": 90.0,
+  "total_acc": 90.0,
+  "buyer_name_acc": 90.0,
+  "items": 20,
+  "cost_usd": 0.007734,
+  "cost_per_1k_usd": 0.3867,
+  "p50_latency_s": 0.733,
+  "p95_latency_s": 120,
+  "quality_floor": null,
+  "above_floor": true,
+  "failed_items": 2,
+  "over_budget": false,
+  "model_calls": 29,
+  "models": [
+    "gemini-3.1-flash-lite"
+  ],
+  "tokens": {
+    "prompt": 15587,
+    "completion": 2558,
+    "cached": 0
+  },
+  "tiers": {},
+  "failed_call_statuses": {
+    "429": 9
+  },
+  "errors": {
+    "item_timeout": 2
+  },
+  "first_error": "item_timeout",
+  "scored": true
+}

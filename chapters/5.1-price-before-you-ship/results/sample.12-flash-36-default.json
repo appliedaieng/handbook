@@ -1,0 +1,40 @@
+{
+  "brief": "Handbook 2.2: When the cheap model wins",
+  "submission": "/home/runner/work/handbook/handbook/chapters/5.1-price-before-you-ship/systems/12-flash-36-default",
+  "backend": "inprocess",
+  "quality": 0.0,
+  "vendor_name_acc": 0.0,
+  "invoice_number_acc": 0.0,
+  "invoice_date_acc": 0.0,
+  "due_date_acc": 0.0,
+  "currency_acc": 0.0,
+  "subtotal_acc": 0.0,
+  "tax_acc": 0.0,
+  "total_acc": 0.0,
+  "buyer_name_acc": 0.0,
+  "items": 20,
+  "cost_usd": 0.0,
+  "cost_per_1k_usd": 0.0,
+  "p50_latency_s": 120,
+  "p95_latency_s": 120,
+  "quality_floor": null,
+  "above_floor": true,
+  "failed_items": 20,
+  "over_budget": false,
+  "model_calls": 99,
+  "models": [],
+  "tokens": {
+    "prompt": 0,
+    "completion": 0,
+    "cached": 0
+  },
+  "tiers": {},
+  "failed_call_statuses": {
+    "429": 99
+  },
+  "errors": {
+    "item_timeout": 20
+  },
+  "first_error": "item_timeout",
+  "scored": true
+}

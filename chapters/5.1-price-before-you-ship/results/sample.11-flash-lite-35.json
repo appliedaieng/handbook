@@ -1,0 +1,38 @@
+{
+  "brief": "Handbook 2.2: When the cheap model wins",
+  "submission": "/home/runner/work/handbook/handbook/chapters/2.2-cheap-model-wins/solutions/11-flash-lite-35",
+  "backend": "inprocess",
+  "quality": 97.22,
+  "vendor_name_acc": 100.0,
+  "invoice_number_acc": 100.0,
+  "invoice_date_acc": 90.0,
+  "due_date_acc": 90.0,
+  "currency_acc": 100.0,
+  "subtotal_acc": 95.0,
+  "tax_acc": 100.0,
+  "total_acc": 100.0,
+  "buyer_name_acc": 100.0,
+  "items": 20,
+  "cost_usd": 0.011074,
+  "cost_per_1k_usd": 0.5537,
+  "p50_latency_s": 0.688,
+  "p95_latency_s": 0.855,
+  "quality_floor": null,
+  "above_floor": true,
+  "failed_items": 0,
+  "over_budget": false,
+  "model_calls": 20,
+  "models": [
+    "gemini-3.5-flash-lite"
+  ],
+  "tokens": {
+    "prompt": 15587,
+    "completion": 2559,
+    "cached": 0
+  },
+  "tiers": {},
+  "failed_call_statuses": {},
+  "errors": {},
+  "first_error": null,
+  "scored": true
+}
