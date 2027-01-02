@@ -15,22 +15,29 @@
   "items": 150,
   "cost_usd": 0.058692,
   "cost_per_1k_usd": 0.3913,
-  "p50_latency_s": 0.717,
-  "p95_latency_s": 3.309,
+  "p50_latency_s": 0.724,
+  "p95_latency_s": 3.139,
   "quality_floor": null,
   "above_floor": true,
   "failed_items": 5,
   "over_budget": false,
-  "model_calls": 180,
+  "model_calls": 178,
   "models": [
     "gemini-3.1-flash-lite"
   ],
   "tokens": {
     "prompt": 119276,
-    "completion": 19249
+    "completion": 19249,
+    "cached": 0
+  },
+  "tiers": {},
+  "failed_call_statuses": {
+    "429": 25,
+    "503": 3
   },
   "errors": {
     "item_timeout": 5
   },
+  "first_error": "item_timeout",
   "scored": true
 }

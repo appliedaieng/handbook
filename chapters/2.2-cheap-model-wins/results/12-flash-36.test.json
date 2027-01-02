@@ -2,36 +2,45 @@
   "brief": "Handbook 2.2: When the cheap model wins",
   "submission": "/home/runner/work/handbook/handbook/chapters/2.2-cheap-model-wins/solutions/12-flash-36",
   "backend": "inprocess",
-  "quality": 10.67,
-  "vendor_name_acc": 10.67,
-  "invoice_number_acc": 10.67,
-  "invoice_date_acc": 10.67,
-  "due_date_acc": 10.67,
-  "currency_acc": 10.67,
-  "subtotal_acc": 10.67,
-  "tax_acc": 10.67,
-  "total_acc": 10.67,
-  "buyer_name_acc": 10.67,
+  "quality": 9.33,
+  "vendor_name_acc": 9.33,
+  "invoice_number_acc": 9.33,
+  "invoice_date_acc": 9.33,
+  "due_date_acc": 9.33,
+  "currency_acc": 9.33,
+  "subtotal_acc": 9.33,
+  "tax_acc": 9.33,
+  "total_acc": 9.33,
+  "buyer_name_acc": 9.33,
   "items": 150,
-  "cost_usd": 0.034862,
-  "cost_per_1k_usd": 0.2324,
+  "cost_usd": 0.03293,
+  "cost_per_1k_usd": 0.2195,
   "p50_latency_s": 120,
   "p95_latency_s": 120,
   "quality_floor": null,
   "above_floor": true,
-  "failed_items": 134,
+  "failed_items": 136,
   "over_budget": false,
-  "model_calls": 144,
+  "model_calls": 197,
   "models": [
     "gemini-3.6-flash"
   ],
   "tokens": {
-    "prompt": 13681,
-    "completion": 1912
+    "prompt": 12938,
+    "completion": 1803,
+    "cached": 0
+  },
+  "tiers": {},
+  "failed_call_statuses": {
+    "429": 170,
+    "502": 5,
+    "503": 6
   },
   "errors": {
-    "item_timeout": 26,
-    "total_time_limit": 108
+    "item_timeout": 38,
+    "LLMError": 2,
+    "total_time_limit": 96
   },
+  "first_error": "item_timeout",
   "scored": true
 }
